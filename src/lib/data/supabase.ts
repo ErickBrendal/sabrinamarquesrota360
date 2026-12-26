@@ -3,7 +3,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { createAdminClient } from '../supabase/admin';
 import { hashToken, newToken, safeEqualHex } from '../security/token';
 import type { KbItem } from '../kb/seed';
-import type { LeadRow, Repo, ResultRow, SessionRow } from './types';
+import type { CheckinRow, EventRow, LeadActivity, LeadRow, RadarEventRow, Repo, ResultRow, SessionRow } from './types';
+import { isV2 } from '../rota/compat';
 import { computeStats } from './stats';
 
 // Repositório Supabase (service role, somente no servidor). RLS protege o acesso direto.
@@ -21,8 +22,20 @@ const toResult = (r: Row): ResultRow => ({
 });
 const toLead = (r: Row): LeadRow => ({
   id: r.id, sessionId: r.session_id, firstName: r.first_name, email: r.email, whatsapp: r.whatsapp, preferredChannel: r.preferred_channel,
-  interest: r.interest, status: r.status, notes: r.notes, createdAt: r.created_at,
+  interest: r.interest, status: r.status, notes: r.notes, createdAt: r.created_at, need: r.need ?? null, origin: r.origin ?? null,
+  routeInterest: r.route_interest ?? null, maturity: r.maturity ?? null, owner: r.owner ?? null, nextStep: r.next_step ?? null,
+  nextStepAt: r.next_step_at ?? null, lostReason: r.lost_reason ?? null, shareDiagnosis: !!r.share_diagnosis, promoConsent: !!r.promo_consent,
 });
+const toEvent = (r: Row): EventRow => ({
+  id: r.id, at: r.at, name: r.name, journeyId: r.journey_id, sessionId: r.session_id, methodologyVersion: r.methodology_version, source: r.source,
+  device: r.device ?? 'desconhecido', block: r.block, route: r.route, variant: r.variant, fallback: r.fallback, durationMs: r.duration_ms, isDemo: r.is_demo, props: r.props ?? {},
+});
+const toRadarEvent = (r: Row): RadarEventRow => ({
+  id: r.id, sourceId: r.source_id, detectedAt: r.detected_at, kind: r.kind, excerpt: r.excerpt, reviewStatus: r.review_status, reviewNote: r.review_note,
+  workflow: r.workflow ?? 'identificado', region: r.region, summary: r.summary, changeDetected: r.change_detected, routesImpacted: r.routes_impacted ?? [],
+  productsImpacted: r.products_impacted ?? [], owner: r.owner, publishedAt: r.published_at, effectiveAt: r.effective_at, version: r.version ?? 1,
+});
+const uuidOrNull = (x: string) => (/^[0-9a-f-]{36}$/.test(x) ? x : null);
 const toKb = (r: Row): KbItem => ({ ...r, rotas: r.rotas ?? [] } as KbItem);
 
 export function supabaseRepo(): Repo {
@@ -56,14 +69,19 @@ export function supabaseRepo(): Repo {
       const r = await auth(id, token);
       if (!r) return null;
       const e = res.engine;
+      const v2 = isV2(e);
       const { data, error } = await db.from('diagnostic_results').upsert({
         session_id: id, methodology_version: res.methodologyVersion, agent_version: res.agentVersion, engine: e, diagnostico: res.diagnostico ?? {},
-        source: res.source, fallback_reason: res.fallbackReason, primary_route: e.primary?.route ?? null, secondary_route: e.secondary?.route ?? null,
-        confidence: e.confidence, readiness: e.readiness,
+        source: res.source, fallback_reason: res.fallbackReason,
+        primary_route: v2 ? e.topAffinity : e.primary?.route ?? null, secondary_route: v2 ? e.complementary : e.secondary?.route ?? null,
+        start_route: v2 ? e.startNow : e.primary?.route ?? null, confidence: e.confidence, readiness: v2 ? e.readinessLevel : e.readiness,
       }, { onConflict: 'session_id' }).select('id').single();
       if (error) throw error;
       if (e.routes.length) {
-        await db.from('route_scores').upsert(e.routes.map((x) => ({ result_id: data.id, route: x.route, score: x.score, band: x.band, eligibility: x.eligibility })));
+        const rows: Row[] = v2
+          ? e.routes.map((x) => ({ result_id: data.id, route: x.route, score: x.affinity ?? 0, band: x.affinityBand ?? 'sem dados', eligibility: x.eligibility, readiness: x.readiness, ebook_score: x.ebook.score, methodology_schema: 2 }))
+          : e.routes.map((x) => ({ result_id: data.id, route: x.route, score: x.score, band: x.band, eligibility: x.eligibility }));
+        await db.from('route_scores').upsert(rows);
       }
       await db.from('diagnostic_sessions').update({ status: 'completed', completed_at: new Date().toISOString() }).eq('id', id);
       return data.id;
@@ -75,19 +93,65 @@ export function supabaseRepo(): Repo {
     },
     async deleteSession(id, token) {
       if (!(await auth(id, token))) return false;
-      await db.from('leads').delete().eq('session_id', id);
+      await db.from('leads').delete().eq('session_id', id); // atividades caem em cascata
       await db.from('diagnostic_results').delete().eq('session_id', id);
+      await db.from('checkins').delete().eq('session_id', id);
+      await db.from('mission_progress').delete().eq('session_id', id);
+      await db.from('events').update({ session_id: null }).eq('session_id', id);
       await db.from('tiktok_connections').delete().eq('session_id', id);
       await db.from('diagnostic_sessions').update({ status: 'deleted', answers: {}, last_question: null }).eq('id', id);
       return true;
     },
     async createLead(id, token, l) {
       if (!(await auth(id, token))) return false;
-      const { error } = await db.from('leads').insert({ session_id: id, first_name: l.firstName, email: l.email, whatsapp: l.whatsapp, preferred_channel: l.preferredChannel, interest: l.interest, consent_text_version: l.consentTextVersion });
+      const { error } = await db.from('leads').insert({
+        session_id: id, first_name: l.firstName, email: l.email, whatsapp: l.whatsapp, preferred_channel: l.preferredChannel, interest: l.interest,
+        consent_text_version: l.consentTextVersion, status: 'contato_solicitado', need: l.need ?? null, origin: l.origin ?? null, route_interest: l.routeInterest ?? null,
+        maturity: l.maturity ?? null, share_diagnosis: !!l.shareDiagnosis, promo_consent: !!l.promoConsent,
+      });
       if (!error) await db.from('consents').insert({ session_id: id, kind: 'marketing_contact', granted: true, text_version: l.consentTextVersion });
       return !error;
     },
-    async recordUsage(u) { await db.from('api_usage').insert({ model: u.model, source: u.source, fallback_reason: u.fallbackReason, input_tokens: u.inputTokens, output_tokens: u.outputTokens, latency_ms: u.latencyMs }); },
+    async recordUsage(u) { await db.from('api_usage').insert({ model: u.model, source: u.source, fallback_reason: u.fallbackReason, input_tokens: u.inputTokens, output_tokens: u.outputTokens, latency_ms: u.latencyMs, agent_version: u.agentVersion ?? null, cost_usd: u.costUsd ?? null }); },
+    async listUsage(f) {
+      let q = db.from('api_usage').select('at, source, cost_usd, latency_ms, fallback_reason').limit(50000);
+      if (f.from) q = q.gte('at', f.from);
+      if (f.to) q = q.lte('at', f.to);
+      const { data } = await q;
+      return (data ?? []).map((r) => ({ at: r.at, source: r.source, costUsd: r.cost_usd === null ? null : Number(r.cost_usd), latencyMs: r.latency_ms, fallbackReason: r.fallback_reason }));
+    },
+    async countAiCalls(since) { const { count } = await db.from('api_usage').select('id', { count: 'exact', head: true }).eq('source', 'ia').gte('at', since); return count ?? 0; },
+    async trackEvent(e) {
+      await db.from('events').insert({ name: e.name, journey_id: e.journeyId, session_id: e.sessionId, methodology_version: e.methodologyVersion, source: e.source, device: e.device, block: e.block, route: e.route, variant: e.variant, fallback: e.fallback, duration_ms: e.durationMs, is_demo: e.isDemo, props: e.props });
+    },
+    async listEvents(f) {
+      let q = db.from('events').select('*').order('at', { ascending: true }).limit(50000);
+      if (!f.includeDemo) q = q.eq('is_demo', false);
+      if (f.from) q = q.gte('at', f.from);
+      if (f.to) q = q.lte('at', f.to);
+      const { data } = await q;
+      return (data ?? []).map(toEvent);
+    },
+    async setMission(id, token, missionId, status) {
+      if (!(await auth(id, token))) return false;
+      const { error } = await db.from('mission_progress').upsert({ session_id: id, mission_id: missionId, status, updated_at: new Date().toISOString() });
+      return !error;
+    },
+    async listMissions(id, token) {
+      if (!(await auth(id, token))) return null;
+      const { data } = await db.from('mission_progress').select('*').eq('session_id', id);
+      return (data ?? []).map((r) => ({ missionId: r.mission_id, status: r.status, updatedAt: r.updated_at }));
+    },
+    async addCheckin(id, token, c) {
+      if (!(await auth(id, token))) return false;
+      const { error } = await db.from('checkins').insert({ session_id: id, executed: c.executed, difficulty: c.difficulty, availability_change: c.availabilityChange, observed: c.observed, next_step: c.nextStep, quadro: c.quadro });
+      return !error;
+    },
+    async listCheckins(id, token): Promise<CheckinRow[] | null> {
+      if (!(await auth(id, token))) return null;
+      const { data } = await db.from('checkins').select('*').eq('session_id', id).order('created_at', { ascending: true });
+      return (data ?? []).map((r) => ({ id: r.id, createdAt: r.created_at, executed: r.executed, difficulty: r.difficulty, availabilityChange: r.availability_change, observed: r.observed, nextStep: r.next_step, quadro: r.quadro ?? {} }));
+    },
     async audit(actor, action, entity, entityId, meta) { await db.from('audit_events').insert({ actor, action, entity, entity_id: entityId, meta: meta ?? {} }); },
     async adminListSessions(f) {
       let q = db.from('diagnostic_sessions').select('*, diagnostic_results(primary_route, source)').neq('status', 'deleted').order('created_at', { ascending: false }).limit(f.limit ?? 200);
@@ -113,6 +177,28 @@ export function supabaseRepo(): Repo {
       return computeStats((ss ?? []).map((x) => toSession({ ...x, answers: {} })), (rr ?? []).map((x) => ({ engine: x.engine } as ResultRow)), count ?? 0,
         (uu ?? []).map((u) => ({ source: u.source, inputTokens: u.input_tokens, outputTokens: u.output_tokens })));
     },
+    async adminGetLead(id) {
+      const { data: l } = await db.from('leads').select('*').eq('id', id).maybeSingle();
+      if (!l) return null;
+      // Diagnóstico só é visível à equipe com autorização explícita da pessoa (share_diagnosis).
+      const { data: r } = l.share_diagnosis && l.session_id ? await db.from('diagnostic_results').select('*').eq('session_id', l.session_id).maybeSingle() : { data: null };
+      return { lead: { ...toLead(l), primaryRoute: r?.primary_route ?? null }, result: r ? toResult(r) : null };
+    },
+    async adminPatchLead(id, p) {
+      const row: Row = {};
+      if (p.status) row.status = p.status;
+      if (p.owner !== undefined) row.owner = p.owner ? uuidOrNull(p.owner) : null;
+      if (p.nextStep !== undefined) row.next_step = p.nextStep;
+      if (p.nextStepAt !== undefined) row.next_step_at = p.nextStepAt;
+      if (p.lostReason !== undefined) row.lost_reason = p.lostReason;
+      if (p.need !== undefined) row.need = p.need;
+      await db.from('leads').update(row).eq('id', id);
+    },
+    async addLeadActivity(a) { await db.from('lead_activities').insert({ lead_id: a.leadId, kind: a.kind, text: a.text, due_at: a.dueAt, done: a.done ?? false, actor: a.actor }); },
+    async listLeadActivities(leadId): Promise<LeadActivity[]> {
+      const { data } = await db.from('lead_activities').select('*').eq('lead_id', leadId).order('created_at', { ascending: false });
+      return (data ?? []).map((r) => ({ id: r.id, leadId: r.lead_id, kind: r.kind, text: r.text, dueAt: r.due_at, done: r.done, actor: r.actor, createdAt: r.created_at }));
+    },
     async adminListLeads() {
       const { data } = await db.from('leads').select('*').order('created_at', { ascending: false }).limit(500);
       const ids = [...new Set((data ?? []).map((r) => r.session_id).filter(Boolean))];
@@ -135,11 +221,29 @@ export function supabaseRepo(): Repo {
       ]);
       return {
         sources: (s ?? []).map((r) => ({ id: r.id, titulo: r.titulo, url: r.url, kbId: r.kb_id, lastHash: r.last_hash, lastStatus: r.last_status, lastCheckedAt: r.last_checked_at, lastChangedAt: r.last_changed_at })),
-        events: (e ?? []).map((r) => ({ id: r.id, sourceId: r.source_id, detectedAt: r.detected_at, kind: r.kind, excerpt: r.excerpt, reviewStatus: r.review_status, reviewNote: r.review_note })),
+        events: (e ?? []).map(toRadarEvent),
       };
     },
     async upsertRadarSource(r) { await db.from('radar_sources').upsert({ id: r.id, titulo: r.titulo, url: r.url, kb_id: r.kbId, last_hash: r.lastHash, last_status: r.lastStatus, last_checked_at: r.lastCheckedAt, last_changed_at: r.lastChangedAt }); },
     async addRadarEvent(e) { await db.from('radar_events').insert({ source_id: e.sourceId, kind: e.kind, excerpt: e.excerpt }); },
+    async patchRadarEvent(id, p, actor) {
+      const { data: cur } = await db.from('radar_events').select('version').eq('id', id).maybeSingle();
+      const row: Row = { version: (cur?.version ?? 1) + 1 };
+      if (p.workflow) { row.workflow = p.workflow; row.review_status = p.workflow === 'descartado' ? 'ignorado' : ['revisado', 'aprovado', 'publicado', 'aplicado'].includes(p.workflow) ? 'revisado' : 'pendente'; row.reviewed_by = uuidOrNull(actor); }
+      if (p.summary !== undefined) row.summary = p.summary;
+      if (p.changeDetected !== undefined) row.change_detected = p.changeDetected;
+      if (p.routesImpacted) row.routes_impacted = p.routesImpacted;
+      if (p.productsImpacted) row.products_impacted = p.productsImpacted;
+      if (p.region !== undefined) row.region = p.region;
+      if (p.publishedAt !== undefined) row.published_at = p.publishedAt;
+      if (p.effectiveAt !== undefined) row.effective_at = p.effectiveAt;
+      if (p.reviewNote !== undefined) row.review_note = p.reviewNote;
+      await db.from('radar_events').update(row).eq('id', id);
+    },
+    async listKbVersions(id) {
+      const { data } = await db.from('kb_item_versions').select('versao, snapshot, changed_at').eq('kb_id', id).order('versao', { ascending: false });
+      return (data ?? []).map((r) => ({ versao: r.versao, snapshot: r.snapshot as KbItem, changedAt: r.changed_at }));
+    },
     async reviewRadarEvent(id, status, note, actor) { await db.from('radar_events').update({ review_status: status, review_note: note, reviewed_by: /^[0-9a-f-]{36}$/.test(actor) ? actor : null }).eq('id', id); },
     async getActiveMethodology() { const { data } = await db.from('methodology_versions').select('content').eq('status', 'active').maybeSingle(); return data?.content ?? null; },
     async listMethodologies() { const { data } = await db.from('methodology_versions').select('version,status,created_at,published_at').order('created_at', { ascending: false }); return (data ?? []).map((r) => ({ version: r.version, status: r.status, createdAt: r.created_at, publishedAt: r.published_at })); },
