@@ -1,6 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { ResultRow } from '@/lib/data/types';
+import type { EngineResult } from '@/lib/rota/types';
+import type { Diagnostico } from '@/lib/ai/schema';
 import type { Eligibility } from '@/lib/rota/types';
 import { Compass } from '@/components/shell/Compass';
 import { RouteRadar } from './RouteRadar';
@@ -15,13 +17,12 @@ const ELIG: Record<Eligibility, { t: string; c: string }> = {
 const CONF = { alta: 'Confiança alta', media: 'Confiança média', baixa: 'Confiança baixa' };
 const READY = { inicial: 'Inicial', em_desenvolvimento: 'Em desenvolvimento', pronto_para_testar: 'Pronto para testar', avancado: 'Avançado' };
 
-export function Result({ api, onRestart }: { api: DiagnosticApi; onRestart: () => void }) {
-  const [data, setData] = useState<{ result: ResultRow; verified: unknown | null } | null | undefined>(undefined);
+/** Resultado da metodologia v1 (diagnósticos emitidos antes da v2): preservado sem recálculo. */
+export function ResultV1({ api, onRestart, data: initial }: { api: DiagnosticApi; onRestart: () => void; data: { result: ResultRow; verified: unknown | null } }) {
+  const [data, setData] = useState<{ result: ResultRow; verified: unknown | null } | null>(initial);
   const [deleting, setDeleting] = useState(false);
   const [askDel, setAskDel] = useState(false);
-  useEffect(() => { api.getResult().then(setData).catch(() => setData(null)); }, [api]);
 
-  if (data === undefined) return <p className="text-center text-mist/70">Carregando seu mapa…</p>;
   if (data === null) {
     return (
       <div className="card mx-auto max-w-xl p-8 text-center">
@@ -33,8 +34,8 @@ export function Result({ api, onRestart }: { api: DiagnosticApi; onRestart: () =
     );
   }
   const { result } = data;
-  const e = result.engine;
-  const d = result.diagnostico;
+  const e = result.engine as EngineResult;
+  const d = result.diagnostico as Diagnostico | null;
 
   async function del() {
     if (!askDel) { setAskDel(true); return; }
@@ -77,7 +78,7 @@ export function Result({ api, onRestart }: { api: DiagnosticApi; onRestart: () =
             <p className="mt-5 text-mist/80">{d.rota_principal.justificativa}</p>
             {sec && <p className="mt-4 text-sm text-mist/70"><strong className="text-lilac">Rota complementar: {sec.name} ({sec.score}).</strong> {d.rota_complementar.como_fortalece}</p>}
           </div>
-          <RouteRadar routes={e.routes} primary={prim.route} />
+          <RouteRadar routes={e.routes.map((r) => ({ route: r.route, score: r.score }))} primary={prim.route} />
         </div>
       </section>
 
