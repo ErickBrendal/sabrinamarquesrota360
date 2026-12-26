@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@source "../../demo";
+
+/* Identidade Método ROTA (kit comercial): roxo profundo, lilás, amarelo, névoa. */
+@theme {
+  --color-night: #16112C;
+  --color-deep: #20193F;
+  --color-lilac: #BD9BFF;
+  --color-sun: #FFD60A;
+  --color-mist: #F4F1FF;
+  --color-line: #3A2F66;
+  --font-sans: Poppins, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --container-page: 76rem;
+  --animate-orbit: orbit 60s linear infinite;
+  --animate-orbit-rev: orbit 90s linear infinite reverse;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-needle: needle 9s ease-in-out infinite;
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes needle { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(22deg); } }
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { background: var(--color-night); color: var(--color-mist); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-lilac); color: var(--color-night); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+@utility wrap { margin-inline: auto; max-width: var(--container-page); padding-inline: 1.25rem; @media (width >= 40rem) { padding-inline: 2rem; } }
+@utility eyebrow { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; color: var(--color-lilac); }
+@utility h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
+@utility h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
+@utility lead { font-size: 1.125rem; line-height: 1.65; color: color-mix(in oklab, var(--color-mist) 80%, transparent); }
+@utility card { border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-deep); padding: 1.5rem; }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.5rem; font-size: .875rem; font-weight: 600; transition: filter .15s, background-color .15s, transform .15s;
+  &:focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; }
+  &:disabled { cursor: not-allowed; opacity: .5; } }
+@utility btn-sun { @apply btn; background: var(--color-sun); color: var(--color-night); box-shadow: 0 10px 40px -12px rgb(255 214 10 / .55); &:hover { filter: brightness(1.06); transform: translateY(-1px); } }
+@utility btn-ghost { @apply btn; border: 1px solid color-mix(in oklab, var(--color-lilac) 50%, transparent); color: var(--color-mist); &:hover { background: color-mix(in oklab, var(--color-lilac) 10%, transparent); } }
+@utility chip { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid var(--color-line); padding: .25rem .75rem; font-size: .75rem; font-weight: 500; color: color-mix(in oklab, var(--color-mist) 80%, transparent); }
+@utility field { width: 100%; border-radius: .75rem; border: 1px solid var(--color-line); background: var(--color-night); padding: .75rem 1rem; color: var(--color-mist); font-size: 1rem;
+  &::placeholder { color: color-mix(in oklab, var(--color-mist) 40%, transparent); }
+  &:focus { border-color: var(--color-lilac); outline: none; } }
+@utility rings { background: radial-gradient(circle at center, transparent 0 22%, rgb(189 155 255 / .10) 22.2% 22.6%, transparent 22.8% 38%, rgb(189 155 255 / .08) 38.2% 38.6%, transparent 38.8% 54%, rgb(189 155 255 / .06) 54.2% 54.6%, transparent 54.8% 70%, rgb(189 155 255 / .05) 70.2% 70.6%, transparent 70.8%); }
+@utility glow { background: radial-gradient(60% 60% at 50% 40%, rgb(189 155 255 / .35), transparent 70%); }
+@utility noise { background-image: radial-gradient(rgb(244 241 255 / .06) 1px, transparent 1px); background-size: 22px 22px; }
