@@ -1,4 +1,4 @@
-import type { AnswerValue, Answers, Condition, Methodology, Question } from './types';
+import type { AnswerValue, Answers, Condition, Question, QuestionSet } from './types';
 
 const UNKNOWN_TEXT = /^(ainda\s+)?n[aã]o\s+sei\.?$|^n\/?a$|^-$/i;
 
@@ -18,7 +18,7 @@ export function isUnknown(q: Question | undefined, v: AnswerValue | undefined): 
   return false;
 }
 
-export function evalCondition(c: Condition | undefined, a: Answers, m: Methodology): boolean {
+export function evalCondition(c: Condition | undefined, a: Answers, m: QuestionSet): boolean {
   if (!c) return true;
   if ('all' in c) return c.all.every((x) => evalCondition(x, a, m));
   if ('any' in c) return c.any.some((x) => evalCondition(x, a, m));
@@ -50,7 +50,7 @@ export function evalCondition(c: Condition | undefined, a: Answers, m: Methodolo
  * Perguntas visíveis na ordem, avaliadas de forma incremental:
  * uma pergunta só "enxerga" respostas de perguntas que também estão visíveis.
  */
-export function visibleQuestions(m: Methodology, answers: Answers): Question[] {
+export function visibleQuestions(m: QuestionSet, answers: Answers): Question[] {
   const effective: Answers = {};
   const out: Question[] = [];
   for (const q of m.questions) {
@@ -63,7 +63,7 @@ export function visibleQuestions(m: Methodology, answers: Answers): Question[] {
 }
 
 /** Remove respostas de perguntas que deixaram de ser aplicáveis (HU04) e valores inválidos. */
-export function pruneAnswers(m: Methodology, answers: Answers): Answers {
+export function pruneAnswers(m: QuestionSet, answers: Answers): Answers {
   const vis = visibleQuestions(m, answers);
   const out: Answers = {};
   for (const q of vis) {
@@ -96,19 +96,19 @@ export function sanitizeAnswer(q: Question, v: AnswerValue): AnswerValue | undef
   }
 }
 
-export function nextQuestion(m: Methodology, answers: Answers): Question | null {
+export function nextQuestion(m: QuestionSet, answers: Answers): Question | null {
   const vis = visibleQuestions(m, answers);
   return vis.find((q) => answers[q.id] === undefined) ?? null;
 }
 
-export function progress(m: Methodology, answers: Answers): { answered: number; total: number; pct: number } {
+export function progress(m: QuestionSet, answers: Answers): { answered: number; total: number; pct: number } {
   const vis = visibleQuestions(m, answers);
   const answered = vis.filter((q) => answers[q.id] !== undefined).length;
   return { answered, total: vis.length, pct: vis.length ? Math.round((answered / vis.length) * 100) : 0 };
 }
 
 /** Diagnóstico pode ser concluído quando todas as obrigatórias visíveis foram respondidas (aprofundamentos podem ser pulados). */
-export function canFinish(m: Methodology, answers: Answers): boolean {
+export function canFinish(m: QuestionSet, answers: Answers): boolean {
   if (answers.maior18 === 'nao') return true;
   return visibleQuestions(m, answers).every((q) => q.optional || q.followUp || answers[q.id] !== undefined);
 }

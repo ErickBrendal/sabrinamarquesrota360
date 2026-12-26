@@ -1,0 +1,350 @@
+import type { Signal } from '../types';
+import type { ModalityDefV2 } from './types';
+
+// 12 modalidades de LIVE + 5 de conteúdo gravado. Cada uma traz o "manual de bolso" exigido pelo briefing.
+// Regras de segurança são orientações gerais; requisitos específicos devem ser conferidos nas fontes oficiais.
+
+const S = (q: string, w = 1): Signal => ({ kind: 'scale', q, w });
+const obj = (map: Record<string, number>, w = 1.2): Signal => ({ kind: 'rank', q: 'objetivos', w, map, positions: [1, 0.85, 0.7] });
+const fmt = (map: Record<string, number>, w = 1.2): Signal => ({ kind: 'multi', q: 'formato', w, map });
+const pref = (map: Record<string, number>, w = 1): Signal => ({ kind: 'multi', q: 'preferencias', w, map });
+const val = (map: Record<string, number>, w = 1): Signal => ({ kind: 'multi', q: 'modo_valor', w, map });
+
+const LIVE_SAFETY = [
+  'Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.',
+  'Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.',
+  'Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.',
+];
+
+export const modalitiesV2: ModalityDefV2[] = [
+  {
+    id: 'live_entretenimento', name: 'LIVE de entretenimento', family: 'live', needsCamera: true, complexity: 2, route: 'LIVE',
+    signals: [obj({ entretenimento: 1, fazer_lives: 0.7 }), fmt({ entretenimento: 1 }), val({ entreter: 1 }), S('esc_improvisar'), S('eb_a2')],
+    reasons: [
+      { q: 'modo_valor', values: ['entreter'], text: 'Você disse que gosta de entreter.' },
+      { q: 'esc_improvisar', minScale: 3, text: 'Você improvisa com facilidade.' },
+      { q: 'eb_a2', minScale: 3, text: 'Você gosta de responder perguntas ao vivo.' },
+    ],
+    detail: {
+      knowledge: ['Abertura e ritmo de quadros', 'Leitura do chat', 'Regras de LIVE'],
+      resources: ['Celular na vertical', 'Internet estável', 'Lugar com pouco barulho'],
+      format: '45 a 60 minutos com 3 quadros fixos e interação a cada 5 minutos',
+      exampleTitle: 'Desafio do chat: vocês escolhem, eu faço',
+      structure: ['Abertura com o tema da noite (2 min)', 'Quadro 1 com votação no chat', 'Quadro 2 com perguntas do público', 'Quadro 3 surpresa', 'Encerramento e anúncio da próxima'],
+      difficulties: ['Silêncio quando o chat está vazio', 'Manter energia por muito tempo'],
+      safety: LIVE_SAFETY,
+      indicators: ['Tempo médio de permanência', 'Comentários por minuto', 'Retorno de espectadores'],
+      alternative: 'Grave quadros curtos em vídeo com a mesma dinâmica e chame o público para comentar.',
+    },
+  },
+  {
+    id: 'live_educativa', name: 'LIVE educativa', family: 'live', needsCamera: true, complexity: 2, route: 'LIVE',
+    signals: [obj({ educacional: 1, fazer_lives: 0.6 }), fmt({ educativo: 1, tutoriais: 0.8 }), val({ ensinar: 1 }), S('eb_a1'), S('eb_a2')],
+    reasons: [
+      { q: 'modo_valor', values: ['ensinar'], text: 'Você gosta de ensinar.' },
+      { q: 'eb_a1', minScale: 3, text: 'Você consegue conduzir uma conversa por 30 minutos.' },
+      { q: 'b2_dominio', text: 'Você tem um assunto que domina.' },
+    ],
+    detail: {
+      knowledge: ['O assunto que você domina', 'Como dividir uma aula em passos', 'Regras de LIVE'],
+      resources: ['Celular', 'Roteiro de tópicos', 'Exemplo prático para mostrar'],
+      format: 'Aula aberta de 40 minutos: explicação curta + dúvidas do chat',
+      exampleTitle: 'Tire suas dúvidas sobre [tema] em 40 minutos',
+      structure: ['Promessa da aula (1 min)', '3 passos principais', 'Dúvidas do chat', 'Exercício rápido', 'Resumo e próxima aula'],
+      difficulties: ['Perguntas fora do tema', 'Explicar sem tela de apoio'],
+      safety: [...LIVE_SAFETY, 'Não dê orientação médica, jurídica ou financeira individual.'],
+      indicators: ['Perguntas recebidas', 'Permanência', 'Salvamentos dos cortes'],
+      alternative: 'Publique a aula em série de vídeos curtos e responda dúvidas nos comentários.',
+    },
+  },
+  {
+    id: 'live_janela', name: 'LIVE de janela (convidados)', family: 'live', needsCamera: true, complexity: 3, route: 'LIVE',
+    signals: [obj({ conhecer_pessoas: 1, comunidade: 0.8, fazer_lives: 0.7 }), fmt({ live_janela: 1, conversacao: 0.8 }), val({ conversar: 1 }), S('eb_a1'), S('jan_conduzir')],
+    reasons: [
+      { q: 'formato', values: ['live_janela'], text: 'Você se imagina em LIVE com convidados.' },
+      { q: 'jan_conduzir', minScale: 3, text: 'Você conduz conversa com convidados.' },
+      { q: 'objetivos', values: ['conhecer_pessoas', 'comunidade'], text: 'Seu objetivo envolve pessoas e comunidade.' },
+    ],
+    detail: {
+      knowledge: ['Convite e combinados com convidados', 'Mediação de conversa', 'Recurso de convidados da LIVE'],
+      resources: ['Internet estável', 'Lista de convidados', 'Pauta de perguntas'],
+      format: '60 minutos com 2 a 3 convidados em rodadas de 15 minutos',
+      exampleTitle: 'Roda de conversa: quem começou do zero em [tema]',
+      structure: ['Apresentação da pauta', 'Rodada 1 com convidado', 'Perguntas do chat', 'Rodada 2', 'Encerramento com agradecimento'],
+      difficulties: ['Convidado que não aparece', 'Equilibrar o tempo de fala'],
+      safety: [...LIVE_SAFETY, 'Combine antes o que pode ser dito e respeite quem não quer se expor.'],
+      indicators: ['Permanência', 'Novos seguidores por LIVE', 'Convidados que voltam'],
+      alternative: 'Grave entrevistas curtas por chamada e publique em vídeo.',
+    },
+  },
+  {
+    id: 'live_entrevistas', name: 'LIVE de entrevistas', family: 'live', needsCamera: true, complexity: 3, route: 'LIVE',
+    signals: [obj({ conhecer_pessoas: 0.8, marca_pessoal: 0.6, profissional: 0.6 }), fmt({ entrevistas: 1, conversacao: 0.7 }), S('jan_conduzir'), S('eb_a1'), { kind: 'choice', q: 'roteiro', w: 0.6, map: { roteiro: 90, misto: 80, improviso: 60 } }],
+    reasons: [
+      { q: 'formato', values: ['entrevistas'], text: 'Você se imagina entrevistando pessoas.' },
+      { q: 'roteiro', values: ['roteiro', 'misto'], text: 'Você gosta de preparar um roteiro.' },
+    ],
+    detail: {
+      knowledge: ['Pesquisa sobre o convidado', 'Perguntas abertas', 'Recurso de convidados da LIVE'],
+      resources: ['Pauta impressa ou no celular', 'Internet estável'],
+      format: 'Entrevista de 30 a 45 minutos com perguntas do chat no final',
+      exampleTitle: 'Como [convidado] chegou até [resultado real]',
+      structure: ['Quem é o convidado', '5 perguntas principais', 'Bloco de perguntas do chat', 'Lição prática', 'Agradecimento'],
+      difficulties: ['Respostas curtas demais', 'Atrasos de conexão'],
+      safety: [...LIVE_SAFETY, 'Não divulgue números ou resultados do convidado sem autorização dele.'],
+      indicators: ['Permanência', 'Cortes publicados', 'Comentários com perguntas'],
+      alternative: 'Grave a entrevista por chamada e publique em cortes.',
+    },
+  },
+  {
+    id: 'live_jogos', name: 'LIVE de jogos', family: 'live', needsCamera: false, complexity: 3, route: 'LIVE',
+    signals: [obj({ jogos: 1, entretenimento: 0.5 }, 1.4), fmt({ jogos: 1 }), { kind: 'choice', q: 'jogos', w: 1, map: { sim: 100, as_vezes: 60, nao: 0 } }, { kind: 'choice', q: 'jog_equip', w: 0.8, map: { sim: 100, parcial: 50, nao: 10 } }],
+    reasons: [
+      { q: 'jogos', values: ['sim'], text: 'Você joga com frequência.' },
+      { q: 'jog_equip', values: ['sim'], text: 'Seu equipamento roda o jogo e transmite.' },
+      { q: 'objetivos', values: ['jogos'], text: 'Trabalhar com jogos é um dos seus objetivos.' },
+    ],
+    detail: {
+      knowledge: ['Regras de transmissão de jogos e direitos', 'Narração enquanto joga', 'Moderação de chat'],
+      resources: ['Celular ou computador que rode o jogo e a transmissão', 'Internet estável'],
+      format: 'Sessões de 60 a 90 minutos com o mesmo jogo e horário fixo',
+      exampleTitle: '[Jogo]: subindo de nível com o chat',
+      structure: ['Objetivo da sessão', 'Partidas comentadas', 'Pausa para perguntas', 'Melhor jogada da noite', 'Próximo horário'],
+      difficulties: ['Equipamento travando', 'Chat tóxico em partidas competitivas'],
+      safety: [...LIVE_SAFETY, 'Evite jogos com classificação inadequada para o público e respeite direitos de transmissão.'],
+      indicators: ['Permanência', 'Espectadores que voltam', 'Cortes de melhores jogadas'],
+      alternative: 'Grave jogadas e dicas em vídeos curtos.',
+    },
+  },
+  {
+    id: 'live_atualidades', name: 'LIVE de atualidades', family: 'live', needsCamera: true, complexity: 3, route: 'LIVE',
+    signals: [pref({ noticias: 1, esportes: 0.8, tecnologia: 0.5 }, 1.3), fmt({ conversacao: 0.8, educativo: 0.6 }), S('eb_a1'), S('eb_e2', 0.8)],
+    reasons: [
+      { q: 'preferencias', values: ['noticias', 'esportes'], text: 'Você gosta de notícias ou esportes.' },
+      { q: 'eb_e2', minScale: 3, text: 'Você costuma verificar fatos.' },
+    ],
+    detail: {
+      knowledge: ['Checagem de fontes', 'Política de informações enganosas', 'Separar fato de opinião'],
+      resources: ['Lista de fontes confiáveis', 'Pauta com links'],
+      format: '30 a 45 minutos comentando 3 assuntos da semana com fontes',
+      exampleTitle: 'As 3 notícias de [tema] da semana explicadas',
+      structure: ['Pauta do dia', 'Assunto 1 com fonte', 'Assunto 2', 'Assunto 3', 'O que acompanhar na próxima semana'],
+      difficulties: ['Discussões acaloradas no chat', 'Notícias que mudam durante a LIVE'],
+      safety: [...LIVE_SAFETY, 'Cite a fonte, corrija erros publicamente e não espalhe boatos.'],
+      indicators: ['Permanência', 'Compartilhamentos dos cortes', 'Perguntas qualificadas'],
+      alternative: 'Publique um vídeo semanal de resumo com fontes na legenda.',
+    },
+  },
+  {
+    id: 'live_demonstracao', name: 'LIVE de demonstração', family: 'live', needsCamera: true, complexity: 3, route: 'LIVE',
+    signals: [obj({ demonstrar: 1, afiliado: 0.6 }), fmt({ demonstracao: 1, reviews: 0.8 }), val({ demonstrar: 1 }), S('eb_d1'), S('eb_d2')],
+    reasons: [
+      { q: 'eb_d1', minScale: 3, text: 'Você demonstra produtos com honestidade.' },
+      { q: 'modo_valor', values: ['demonstrar'], text: 'Você gosta de demonstrar e comparar.' },
+    ],
+    detail: {
+      knowledge: ['Características reais do produto', 'Rótulo de conteúdo comercial', 'Responder dúvidas sem exagero'],
+      resources: ['Produto real em mãos', 'Boa iluminação', 'Lista de prós e contras'],
+      format: '30 minutos testando produtos reais e respondendo dúvidas, sem venda',
+      exampleTitle: 'Testando ao vivo: [produto] vale a pena para quem?',
+      structure: ['Para quem é o produto', 'Teste real', 'Prós e contras', 'Dúvidas do chat', 'Para quem não serve'],
+      difficulties: ['Responder sobre algo que você não testou', 'Pressão para "vender"'],
+      safety: [...LIVE_SAFETY, 'Sinalize publicidade quando houver relação comercial e não faça promessas de resultado.'],
+      indicators: ['Perguntas sobre o produto', 'Permanência', 'Salvamentos'],
+      alternative: 'Grave a demonstração em vídeo curto mostrando o produto funcionando.',
+    },
+  },
+  {
+    id: 'live_tecnologia', name: 'LIVE de tecnologia', family: 'live', needsCamera: false, complexity: 3, route: 'LIVE',
+    signals: [obj({ aprender_ia: 1, educacional: 0.5 }), fmt({ tecnologia: 1, tutoriais: 0.7 }), pref({ tecnologia: 1, ia: 1 }), S('eb_e1'), { kind: 'choice', q: 'computador', w: 0.6, map: { sim: 100, nao: 30 } }],
+    reasons: [
+      { q: 'preferencias', values: ['tecnologia', 'ia'], text: 'Você gosta de tecnologia e IA.' },
+      { q: 'eb_e1', minScale: 3, text: 'Você testa ferramentas digitais.' },
+    ],
+    detail: {
+      knowledge: ['Ferramentas que você usa de verdade', 'Explicar sem jargão', 'Privacidade de dados'],
+      resources: ['Computador ou celular com espelhamento de tela', 'Internet estável'],
+      format: 'Laboratório ao vivo de 45 minutos: testar uma ferramenta com o chat',
+      exampleTitle: 'Testando [ferramenta] ao vivo: funciona para [tarefa]?',
+      structure: ['Problema do dia', 'Teste da ferramenta', 'Resultado real', 'Perguntas', 'Quando não usar'],
+      difficulties: ['Ferramenta que falha ao vivo', 'Público com níveis diferentes'],
+      safety: [...LIVE_SAFETY, 'Não mostre senhas, chaves ou dados pessoais na tela.'],
+      indicators: ['Permanência', 'Perguntas', 'Salvamentos dos tutoriais derivados'],
+      alternative: 'Grave tutoriais de tela curtos.',
+    },
+  },
+  {
+    id: 'live_comunidade', name: 'LIVE de comunidade', family: 'live', needsCamera: true, complexity: 2, route: 'LIVE',
+    signals: [obj({ comunidade: 1, conhecer_pessoas: 0.8 }), fmt({ comunidades: 1, conversacao: 0.8 }), val({ conversar: 1 }), { kind: 'choice', q: 'comunidades', w: 0.8, map: { sim: 100, nao: 40 } }, S('eb_a3')],
+    reasons: [
+      { q: 'comunidades', values: ['sim'], text: 'Você já organizou ou moderou comunidades.' },
+      { q: 'modo_valor', values: ['conversar'], text: 'Você gosta de conversar e acolher.' },
+      { q: 'eb_a3', minScale: 3, text: 'Você consegue manter rotina e moderar.' },
+    ],
+    detail: {
+      knowledge: ['Regras de convivência da comunidade', 'Moderação', 'Rituais de encontro'],
+      resources: ['Horário fixo', 'Moderador de confiança, se possível'],
+      format: 'Encontro semanal de 45 a 60 minutos com quadros da comunidade',
+      exampleTitle: 'Encontro da comunidade [nome]: metas da semana',
+      structure: ['Boas-vindas aos novos', 'Rodada de conquistas', 'Tema da semana', 'Perguntas', 'Combinados da próxima'],
+      difficulties: ['Manter a constância', 'Conflitos entre membros'],
+      safety: [...LIVE_SAFETY, 'Tenha regras claras de convivência e respeite a privacidade dos membros.'],
+      indicators: ['Retorno semanal', 'Comentários de membros recorrentes', 'Novos membros'],
+      alternative: 'Use vídeos de resposta a comentários para manter a conversa.',
+    },
+  },
+  {
+    id: 'live_batalhas', name: 'LIVE de batalhas', family: 'live', needsCamera: true, complexity: 4, route: 'LIVE',
+    signals: [obj({ batalhas: 1 }, 1.6), S('bat_respeito', 1.2), S('esc_improvisar'), S('eb_a3')],
+    reasons: [
+      { q: 'objetivos', values: ['batalhas'], text: 'Batalhas estão entre seus objetivos.' },
+      { q: 'bat_respeito', minScale: 3, text: 'Você mantém o respeito mesmo competindo.' },
+    ],
+    detail: {
+      knowledge: ['Regras do recurso de batalhas e de presentes', 'Espírito esportivo', 'Moderação'],
+      resources: ['Internet estável', 'Moderador', 'Rede de criadores parceiros'],
+      format: 'Batalhas curtas dentro de uma LIVE com conteúdo próprio',
+      exampleTitle: 'Noite de desafios amistosos com [parceiro]',
+      structure: ['Conteúdo próprio antes da batalha', 'Regras combinadas com o parceiro', 'Batalha', 'Agradecimento ao público', 'Volta ao conteúdo'],
+      difficulties: ['Pressão por presentes', 'Ambiente competitivo hostil'],
+      safety: [...LIVE_SAFETY, 'Não incentive gastos, não combine trocas artificiais de presentes e não humilhe adversários.'],
+      indicators: ['Permanência fora das batalhas', 'Comentários positivos', 'Retorno'],
+      alternative: 'Use desafios entre criadores em vídeo, sem envolver presentes.',
+    },
+  },
+  {
+    id: 'live_commerce', name: 'LIVE commerce', family: 'live', needsCamera: true, complexity: 4, route: 'SHOP',
+    signals: [obj({ afiliado: 1, demonstrar: 0.8, monetizar: 0.6 }, 1.4), fmt({ shop: 1, demonstracao: 0.8 }), S('eb_d1'), S('eb_d3'), { kind: 'choice', q: 'shop_experiencia', w: 0.8, map: { profissional: 100, informal: 70, nenhuma: 30 } }],
+    reasons: [
+      { q: 'formato', values: ['shop'], text: 'Você se imagina vendendo pelo TikTok Shop.' },
+      { q: 'eb_d3', minScale: 3, text: 'Você acompanha qualidade, regras e pedidos.' },
+      { q: 'shop_experiencia', values: ['profissional', 'informal'], text: 'Você tem experiência com vendas.' },
+    ],
+    detail: {
+      knowledge: ['Regras do TikTok Shop e de conteúdo comercial', 'Produtos da vitrine', 'Atendimento pós-venda'],
+      resources: ['Acesso ao TikTok Shop como afiliado', 'Amostras reais', 'Roteiro por produto'],
+      format: 'Sessões de 60 minutos com 3 a 5 produtos testados',
+      exampleTitle: 'Testei estes 3 [produtos] por uma semana',
+      structure: ['Para quem é a sessão', 'Produto 1: teste real', 'Produto 2', 'Perguntas', 'Resumo honesto: para quem não serve'],
+      difficulties: ['Acesso ainda não liberado', 'Dúvidas sobre trocas e entregas'],
+      safety: [...LIVE_SAFETY, 'Use apenas produtos que você conhece, sem preço enganoso, escassez falsa ou promessa de resultado.'],
+      indicators: ['Cliques em produto', 'Pedidos e devoluções', 'Perguntas respondidas'],
+      alternative: 'Sem acesso ao Shop, faça vídeos de demonstração educativos e confira os requisitos no app, sem simular vendas.',
+    },
+  },
+  {
+    id: 'live_crescimento', name: 'LIVE de crescimento com conteúdo', family: 'live', needsCamera: true, complexity: 3, route: 'LIVE',
+    signals: [obj({ crescer: 1, profissional: 0.7 }), S('eb_c1'), S('eb_c2'), S('eb_a2')],
+    reasons: [
+      { q: 'objetivos', values: ['crescer'], text: 'Crescer é um dos seus objetivos.' },
+      { q: 'eb_c1', minScale: 3, text: 'Você gosta de testar temas e ganchos.' },
+    ],
+    detail: {
+      knowledge: ['Leitura do TikTok Studio', 'Relação entre vídeos e LIVE', 'Interação legítima'],
+      resources: ['Calendário de vídeos', 'Planilha de indicadores'],
+      format: 'LIVE curta (30 min) logo após publicar um vídeo, aprofundando o tema',
+      exampleTitle: 'Bastidores do vídeo de hoje: suas perguntas',
+      structure: ['Gancho do vídeo do dia', 'Aprofundamento', 'Perguntas', 'Chamada para o próximo vídeo'],
+      difficulties: ['Ansiedade por números', 'Comparação com outros criadores'],
+      safety: [...LIVE_SAFETY, 'Nada de seguir-para-seguir, compra de engajamento ou grupos de troca de curtidas.'],
+      indicators: ['Novos seguidores vindos da LIVE', 'Retenção dos vídeos ligados', 'Comentários'],
+      alternative: 'Use respostas em vídeo a comentários para aprofundar os temas.',
+    },
+  },
+  // ---------- Conteúdo gravado ----------
+  {
+    id: 'conteudo_educativo', name: 'Vídeos educativos', family: 'conteudo', needsCamera: true, complexity: 1, route: 'CONTENT',
+    signals: [obj({ educacional: 1, nicho: 0.6, marca_pessoal: 0.6 }), fmt({ educativo: 1 }), val({ ensinar: 1 }), S('eb_b3')],
+    reasons: [
+      { q: 'modo_valor', values: ['ensinar'], text: 'Você gosta de ensinar.' },
+      { q: 'eb_b3', minScale: 3, text: 'Você quer transformar dúvidas em séries.' },
+    ],
+    detail: {
+      knowledge: ['Gancho nos 3 primeiros segundos', 'Explicar uma ideia por vídeo'],
+      resources: ['Celular', 'Lista de dúvidas reais do público'],
+      format: 'Série de vídeos de 30 a 60 segundos, uma dúvida por vídeo',
+      exampleTitle: 'Você ainda faz isso errado em [tema]?',
+      structure: ['Gancho com a dúvida', 'Resposta em 3 passos', 'Exemplo', 'Chamada para o próximo da série'],
+      difficulties: ['Querer explicar tudo em um vídeo só'],
+      safety: ['Cite fontes quando necessário e não dê orientação individual em saúde, direito ou finanças.'],
+      indicators: ['Retenção', 'Salvamentos', 'Compartilhamentos'],
+      alternative: 'Use texto na tela e narração se não quiser aparecer.',
+    },
+  },
+  {
+    id: 'entretenimento_curto', name: 'Entretenimento em vídeo', family: 'conteudo', needsCamera: true, complexity: 2, route: 'CONTENT',
+    signals: [obj({ entretenimento: 1 }), fmt({ entretenimento: 1 }), val({ entreter: 1 }), S('eb_b1'), pref({ humor: 1, historias: 0.8, entretenimento: 1 })],
+    reasons: [
+      { q: 'eb_b1', minScale: 3, text: 'Você gosta de criar histórias e entretenimento.' },
+      { q: 'preferencias', values: ['humor', 'historias'], text: 'Humor e histórias estão entre seus temas.' },
+    ],
+    detail: {
+      knowledge: ['Roteiro curto com virada', 'Uso de tendências com originalidade'],
+      resources: ['Celular', 'Ideias anotadas'],
+      format: 'Quadros recorrentes de 15 a 40 segundos',
+      exampleTitle: 'Tipos de pessoas quando [situação do seu nicho]',
+      structure: ['Situação reconhecível', 'Virada', 'Final que convida a comentar'],
+      difficulties: ['Depender só de tendências', 'Manter originalidade'],
+      safety: ['Respeite direitos autorais de músicas e imagens; não faça humor que humilhe pessoas.'],
+      indicators: ['Compartilhamentos', 'Retenção', 'Comentários'],
+      alternative: 'Use animações simples ou bonecos se não quiser aparecer.',
+    },
+  },
+  {
+    id: 'tutoriais_tela', name: 'Tutoriais por gravação de tela', family: 'conteudo', needsCamera: false, complexity: 1, route: 'CONTENT',
+    signals: [fmt({ tutoriais: 1, sem_rosto: 1, tecnologia: 0.8 }), { kind: 'multi', q: 'na_formatos', w: 1.2, map: { tela: 1, narracao: 0.8, texto: 0.7 } }, { kind: 'choice', q: 'exposicao', w: 1, map: { sem_restricao: 40, sem_rosto: 90, nao_aparecer: 100 } }, S('eb_e1')],
+    reasons: [
+      { q: 'exposicao', values: ['sem_rosto', 'nao_aparecer'], text: 'Funciona sem mostrar o rosto.' },
+      { q: 'na_formatos', values: ['tela'], text: 'Você toparia gravar a tela.' },
+    ],
+    detail: {
+      knowledge: ['Gravação de tela do celular ou computador', 'Narração ou legendas'],
+      resources: ['Celular ou computador', 'Fone com microfone (opcional)'],
+      format: 'Tutoriais de 30 a 60 segundos mostrando a tela passo a passo',
+      exampleTitle: 'Como fazer [tarefa] em 3 passos no celular',
+      structure: ['Resultado final primeiro', 'Passo 1', 'Passo 2', 'Passo 3', 'Erro comum a evitar'],
+      difficulties: ['Mostrar dados pessoais sem querer na tela'],
+      safety: ['Esconda notificações, senhas e dados pessoais antes de gravar.'],
+      indicators: ['Salvamentos', 'Retenção', 'Perguntas nos comentários'],
+      alternative: 'É a própria alternativa sem exposição facial.',
+    },
+  },
+  {
+    id: 'reviews_demonstracao', name: 'Reviews e demonstrações', family: 'conteudo', needsCamera: false, complexity: 2, route: 'SHOP',
+    signals: [fmt({ reviews: 1, demonstracao: 1 }), val({ demonstrar: 1 }), S('eb_d1'), S('eb_d2'), pref({ produtos: 1, beleza: 0.7, moda: 0.7, tecnologia: 0.6 })],
+    reasons: [
+      { q: 'eb_d2', minScale: 3, text: 'Você gosta de comparar e responder dúvidas.' },
+      { q: 'formato', values: ['reviews', 'demonstracao'], text: 'Você se imagina fazendo reviews.' },
+    ],
+    detail: {
+      knowledge: ['Teste real antes de recomendar', 'Rótulo de conteúdo comercial'],
+      resources: ['Produto que você já usa', 'Boa luz natural'],
+      format: 'Demonstrações de 20 a 45 segundos: produto funcionando + para quem não serve',
+      exampleTitle: 'Usei [produto] por 7 dias: o que ninguém conta',
+      structure: ['Problema que o produto resolve', 'Teste real', 'Prós', 'Contras', 'Para quem não serve'],
+      difficulties: ['Falar de produto que não testou', 'Viés de quem ganha comissão'],
+      safety: ['Sinalize publicidade quando houver relação comercial e não prometa resultados.'],
+      indicators: ['Salvamentos', 'Perguntas sobre o produto', 'Cliques (quando houver vitrine)'],
+      alternative: 'Funciona sem acesso ao Shop: foque em reviews educativos e confira a elegibilidade no app.',
+    },
+  },
+  {
+    id: 'sem_rosto_narracao', name: 'Vídeos narrados sem aparecer', family: 'conteudo', needsCamera: false, complexity: 1, route: 'CONTENT',
+    signals: [{ kind: 'multi', q: 'na_formatos', w: 1.4, map: { narracao: 1, texto: 0.9, maos: 0.8 } }, { kind: 'choice', q: 'exposicao', w: 1.2, map: { sem_restricao: 20, sem_rosto: 90, nao_aparecer: 100 } }, fmt({ sem_rosto: 1, educativo: 0.6 }), S('eb_b1')],
+    reasons: [
+      { q: 'exposicao', values: ['sem_rosto', 'nao_aparecer'], text: 'Respeita sua preferência de não aparecer.' },
+      { q: 'na_formatos', values: ['narracao', 'texto', 'maos'], text: 'Você toparia narração, texto ou mãos.' },
+    ],
+    detail: {
+      knowledge: ['Roteiro falado', 'Edição com imagens próprias ou licenciadas'],
+      resources: ['Celular', 'Lugar silencioso para gravar a voz'],
+      format: 'Vídeos de 30 a 60 segundos com voz, texto e imagens',
+      exampleTitle: '3 coisas que eu queria saber antes de [tema]',
+      structure: ['Frase de impacto', '3 pontos com imagem', 'Fechamento com pergunta'],
+      difficulties: ['Encontrar imagens que possa usar', 'Voz sem energia'],
+      safety: ['Use imagens próprias ou com licença e rotule conteúdo realista gerado por IA.'],
+      indicators: ['Retenção', 'Compartilhamentos', 'Comentários'],
+      alternative: 'É a própria alternativa sem exposição.',
+    },
+  },
+];
