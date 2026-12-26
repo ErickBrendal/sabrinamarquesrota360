@@ -42,6 +42,9 @@ export interface Question {
   placeholder?: string;
 }
 
+/** Qualquer instrumento com perguntas (v1 ou v2). */
+export interface QuestionSet { questions: Question[] }
+
 export type AnswerValue = string | string[] | number | boolean | null;
 export type Answers = Record<string, AnswerValue>;
 

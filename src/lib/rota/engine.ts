@@ -3,18 +3,18 @@ import { buildPlan } from './plan';
 import { suggestNiches } from './niches';
 import type {
   Answers, BandKey, Confidence, DimensionId, Eligibility, EngineResult, Evidence, Methodology,
-  ModalityScore, Question, RouteDef, RouteScore, Signal,
+  ModalityScore, Question, QuestionSet, RouteDef, RouteScore, Signal,
 } from './types';
 import { DIMENSIONS } from './types';
 
 // Motor determinístico e versionado. A IA nunca altera estes números.
 
-function qOf(m: Methodology, id: string): Question | undefined {
+function qOf(m: QuestionSet, id: string): Question | undefined {
   return m.questions.find((q) => q.id === id);
 }
 
 /** Retorna 0..100 ou null (desconhecido). */
-export function signalValue(m: Methodology, s: Signal, a: Answers): number | null {
+export function signalValue(m: QuestionSet, s: Signal, a: Answers): number | null {
   const q = qOf(m, s.q);
   const v = a[s.q];
   if (isUnknown(q, v)) return null;
@@ -47,7 +47,7 @@ export function signalValue(m: Methodology, s: Signal, a: Answers): number | nul
   }
 }
 
-function weightedAvg(m: Methodology, signals: Signal[], a: Answers): number | null {
+export function weightedAvg(m: QuestionSet, signals: Signal[], a: Answers): number | null {
   let sum = 0;
   let w = 0;
   for (const s of signals) {

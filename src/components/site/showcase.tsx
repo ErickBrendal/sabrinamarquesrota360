@@ -32,18 +32,18 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="chip border-sun/50 text-sun"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#ff3b5c]" />Sabrina ao vivo todos os dias · 19h às 22h30</span>
           </div>
-          <h1 className="h1 mt-6">Descubra a rota certa para <span className="bg-gradient-to-r from-sun to-[#ffe98a] bg-clip-text text-transparent">crescer como criador.</span></h1>
-          <p className="lead mt-6 max-w-xl">A Bússola do Criador 360° analisa seu perfil em cerca de 10 minutos e mostra sua rota principal entre LIVE, CONTENT, GROWTH, SHOP, IA e BUSINESS, com nichos, a live que combina com você e um plano de 7 dias.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/diagnostico" className="btn-sun !px-7 !py-4 !text-base">Fazer meu diagnóstico gratuito →</Link>
-            <Link href="/metodologia" className="btn-ghost !py-4">Ver a metodologia</Link>
+          <h1 className="h1 mt-6">Descubra qual caminho faz sentido para você <span className="text-sun">no TikTok.</span></h1>
+          <p className="lead mt-6 max-w-xl">Encontre seu nicho, conheça seu potencial para lives, conteúdo ou vendas e receba um plano personalizado para começar.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href="/diagnostico" className="btn-sun !px-7 !py-4 !text-base">Descobrir minha rota gratuitamente →</Link>
+            <span className="text-sm text-mist/60">Sem obrigação de contratar a mentoria.</span>
           </div>
           <div className="mt-8 flex items-center gap-4">
             <div className="flex shrink-0 -space-x-3">
               <img src={asset('brand/sabrina-rota.webp')} alt="" className="h-12 w-12 rounded-full ring-2 ring-night" />
               <img src={asset('brand/erick-rota.webp')} alt="" className="h-12 w-12 rounded-full ring-2 ring-night" />
             </div>
-            <p className="text-sm text-mist/70">Com <strong className="text-mist">Sabrina Marques</strong> e <strong className="text-mist">Erick Almeida</strong> · sem cadastro para começar</p>
+            <p className="text-sm text-mist/70">Com <strong className="text-mist">Sabrina Marques</strong> e <strong className="text-mist">Erick Almeida</strong> · sem cadastro, sem telefone para ver o resultado</p>
           </div>
         </div>
 
@@ -69,6 +69,7 @@ export function Hero() {
           <div className="absolute -left-6 top-[80%] z-20 hidden w-44 rounded-2xl border border-line bg-night/90 p-4 shadow-2xl backdrop-blur sm:block">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-lilac">Exemplo de mapa</p>
             <p className="mt-1 text-lg font-bold">Rota LIVE <span className="text-sun">89</span></p>
+            <p className="text-[10px] text-mist/50">afinidade</p>
             {[['LIVE', 89], ['CONTENT', 56], ['GROWTH', 44]].map(([n, v]) => (
               <div key={n} className="mt-2"><div className="flex justify-between text-[10px] text-mist/60"><span>{n}</span><span>{v}</span></div><div className="h-1.5 rounded-full bg-deep"><div className={`h-1.5 rounded-full ${n === 'LIVE' ? 'bg-sun' : 'bg-lilac'}`} style={{ width: `${v}%` }} /></div></div>
             ))}
@@ -172,8 +173,8 @@ export function Dial() {
           <div>
             <p className="eyebrow">Por que 360°?</p>
             <h2 className="h2 mt-3">Em qualquer nicho, da escolha do primeiro tema até a profissionalização.</h2>
-            <p className="lead mt-4">A Bússola olha seis dimensões do seu perfil: objetivos, interesses, comunicação, estrutura, experiência e formato. A pontuação segue regras fixas e versionadas: a mesma resposta dá sempre o mesmo resultado.</p>
-            <Link href="/diagnostico" className="btn-sun mt-8">Girar a minha bússola</Link>
+            <p className="lead mt-4">A Bússola avalia três coisas em cada rota: <strong className="text-mist">afinidade</strong> (combina com você), <strong className="text-mist">prontidão</strong> (dá para executar agora) e <strong className="text-mist">acesso</strong> (o recurso existe para a sua conta). Regras fixas e versionadas: a mesma resposta dá sempre o mesmo resultado.</p>
+            <Link href="/diagnostico" className="btn-ghost mt-8">Descobrir minha rota gratuitamente</Link>
           </div>
           <div className="relative mx-auto aspect-square w-full max-w-xs">
             <TickRing className="absolute inset-0 animate-orbit-rev" />
@@ -200,10 +201,96 @@ export function FinalCtaFaces() {
           </div>
           <h2 className="h2 mx-auto mt-8 max-w-2xl">{SITE.slogan}</h2>
           <p className="lead mx-auto mt-4 max-w-xl">Você não precisa dominar tudo para começar. Descubra qual rota faz sentido agora.</p>
-          <Link href="/diagnostico" className="btn-sun mt-8 !px-8 !py-4 !text-base">Fazer diagnóstico gratuito →</Link>
+          <Link href="/diagnostico" className="btn-sun mt-8 !px-8 !py-4 !text-base">Descobrir minha rota gratuitamente →</Link>
+          <p className="mt-3 text-sm text-mist/60">Sem obrigação de contratar a mentoria.</p>
           <p className="mt-4 text-xs text-mist/50">{SITE.disclaimer}</p>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function Benefits() {
+  const items = [
+    ['Sua rota de maior afinidade', 'Entre LIVE, CONTENT, GROWTH, SHOP, IA e BUSINESS, com a justificativa ligada às suas respostas.'],
+    ['A rota para começar agora', 'Nem sempre é a mesma: consideramos seu tempo, seus recursos e o acesso aos recursos da plataforma.'],
+    ['Nichos para testar', 'Hipóteses com público, problema, formato e viabilidade. Nada de "nicho mágico".'],
+    ['A live que combina com você', 'Entre 12 modalidades, com formato, roteiro inicial, cuidados e alternativa se o recurso não estiver liberado.'],
+    ['Uma primeira missão', 'Algo simples que dá para fazer ainda esta semana, compatível com seu limite de exposição.'],
+    ['Plano de 7 dias e trilhas', 'Passos diários e aulas recomendadas na ROTA Academy, baseadas no e-book oficial.'],
+  ];
+  return (
+    <section className="wrap py-16">
+      <p className="eyebrow">O que você recebe de graça</p>
+      <h2 className="h2 mt-3 max-w-2xl">Um diagnóstico que entrega valor antes de qualquer oferta.</h2>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(([t, d], i) => (
+        <div key={t} className="card"><span className="text-3xl font-extrabold text-sun/90">{String(i + 1).padStart(2, '0')}</span><h3 className="mt-3 text-lg font-semibold">{t}</h3><p className="mt-2 text-sm text-mist/70">{d}</p></div>
+      ))}</div>
+    </section>
+  );
+}
+
+export function ResultPreview() {
+  const bars: [string, number, number][] = [['LIVE', 58, 70], ['CONTENT', 84, 66], ['GROWTH', 49, 40], ['SHOP', 72, 61], ['IA', 45, 63], ['BUSINESS', 31, 36]];
+  return (
+    <section className="wrap py-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div>
+          <p className="eyebrow">Prévia ilustrativa</p>
+          <h2 className="h2 mt-3">É assim que o seu mapa aparece.</h2>
+          <p className="lead mt-4">Primeiro, a resposta que importa: sua rota e uma missão para começar. Depois, se quiser, o mapa completo com as seis rotas, nichos, modalidades de LIVE, plano e trilhas.</p>
+          <p className="mt-4 text-xs text-mist/50">Exemplo com perfil fictício. Pontuações são indicadores autorais de orientação, não probabilidades de sucesso.</p>
+        </div>
+        <div className="card relative overflow-hidden p-6">
+          <p className="text-sm text-mist/70">Existe uma rota que faz sentido para você.</p>
+          <p className="mt-2 text-4xl font-extrabold text-sun">Rota CONTENT</p>
+          <p className="mt-2 text-sm">Seu caminho: transformar conhecimento em conteúdo.</p>
+          <div className="mt-5 space-y-2">{bars.map(([r, a, p]) => (
+            <div key={r} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 text-xs"><span className={r === 'CONTENT' ? 'font-bold text-sun' : ''}>{r}</span>
+              <div className="space-y-1"><div className="h-1.5 rounded-full bg-night"><div className="h-1.5 rounded-full bg-sun" style={{ width: `${a}%` }} /></div><div className="h-1.5 rounded-full bg-night"><div className="h-1.5 rounded-full bg-lilac" style={{ width: `${p}%` }} /></div></div></div>
+          ))}</div>
+          <div className="mt-4 flex gap-4 text-[11px] text-mist/60"><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-sun" />afinidade</span><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-lilac" />prontidão</span><span className="chip !py-0 border-sun/60 text-sun">SHOP: em preparação</span></div>
+          <div className="mt-5 rounded-xl border border-lilac/50 p-3 text-sm"><p className="text-xs font-semibold uppercase text-lilac">Primeira missão</p><p className="mt-1">Grave um vídeo respondendo uma dúvida sobre algo que você conhece.</p></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AiTransparency() {
+  return (
+    <section className="wrap py-16">
+      <div className="card grid gap-8 md:grid-cols-2">
+        <div>
+          <p className="eyebrow">Transparência</p>
+          <h2 className="h2 mt-3">Como usamos inteligência artificial</h2>
+          <p className="mt-4 text-mist/75">A pontuação vem de regras fixas da metodologia ROTA. A IA (ROTA Intelligence) só escreve a explicação personalizada, com base em fontes revisadas, e é conferida pelo sistema: ela não pode mudar nenhum número, inventar regras do TikTok nem prometer resultados. Se a IA estiver fora do ar, você recebe o resultado do mesmo jeito.</p>
+        </div>
+        <ul className="space-y-3 text-sm">
+          {[
+            ['O que vai para a IA', 'Suas respostas sobre perfil e preferências, sem nome, links, e-mail ou telefone.'],
+            ['O que nunca vai', 'Dados de contato, documentos, senhas. A gente não pede nada disso.'],
+            ['Seus dados', 'Guardados por até 180 dias. Você apaga tudo quando quiser, na página do resultado.'],
+            ['Sua conta do TikTok', 'Não acessamos. Um link de perfil não é auditoria. Acessos são sempre "declarados", nunca confirmados por nós.'],
+          ].map(([t, d]) => <li key={t} className="rounded-xl border border-line bg-night/50 p-4"><p className="font-semibold">{t}</p><p className="mt-1 text-mist/70">{d}</p></li>)}
+          <li className="text-xs text-mist/50">Detalhes na <Link href="/privacidade" className="text-lilac underline">política de privacidade</Link>.</li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function OffersTeaser() {
+  return (
+    <section className="wrap py-16">
+      <p className="eyebrow">Serviços e produtos</p>
+      <h2 className="h2 mt-3 max-w-2xl">Quando quiser ir além do gratuito</h2>
+      <div className="mt-8 grid gap-4 md:grid-cols-4">
+        {[['Sessão Zero e consultoria', 'Revisão do seu mapa com a equipe.', '/servicos'], ['Mentoria ROTA', 'Acompanhamento pelas 4 etapas.', '/servicos'], ['ROTA Academy', 'Trilhas do e-book por rota.', '/academy'], ['Semana da Vitrine', 'Sete dias para preparar a vitrine.', '/semana-da-vitrine']].map(([t, d, h]) => (
+          <Link key={t} href={h} className="card block transition hover:border-lilac"><h3 className="font-semibold">{t}</h3><p className="mt-2 text-sm text-mist/70">{d}</p><p className="mt-3 text-sm text-lilac">Conhecer →</p></Link>
+        ))}
+      </div>
+      <p className="mt-4 text-xs text-mist/50">Valores sob consulta. Nenhuma compra é necessária para receber o diagnóstico.</p>
     </section>
   );
 }

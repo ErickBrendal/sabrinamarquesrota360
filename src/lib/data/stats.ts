@@ -1,5 +1,7 @@
 import type { ResultRow, SessionRow, Stats } from './types';
 import { methodologyV1 } from '../rota/methodology.v1';
+import { methodologyV2 } from '../rota/v2/methodology.v2';
+import { challengesOf, nichesOf, primaryRouteOf } from '../rota/compat';
 
 // Indicadores agregados (HU15). Sem dados pessoais: só contagens.
 export function computeStats(sessions: SessionRow[], results: ResultRow[], leads: number, usage: { source: string; inputTokens?: number; outputTokens?: number }[]): Stats {
@@ -9,14 +11,14 @@ export function computeStats(sessions: SessionRow[], results: ResultRow[], leads
   const niches = new Map<string, number>();
   const challenges = new Map<string, number>();
   for (const r of results) {
-    const p = r.engine.primary?.route;
+    const p = primaryRouteOf(r.engine);
     if (p) byRoute[p] = (byRoute[p] ?? 0) + 1;
-    for (const n of r.engine.niches) niches.set(n.name, (niches.get(n.name) ?? 0) + 1);
-    for (const c of r.engine.challenges) challenges.set(c, (challenges.get(c) ?? 0) + 1);
+    for (const n of nichesOf(r.engine)) niches.set(n, (niches.get(n) ?? 0) + 1);
+    for (const c of challengesOf(r.engine)) challenges.set(c, (challenges.get(c) ?? 0) + 1);
   }
   const abandon = new Map<string, number>();
   for (const s of live.filter((x) => x.status !== 'completed' && x.lastQuestion)) abandon.set(s.lastQuestion!, (abandon.get(s.lastQuestion!) ?? 0) + 1);
-  const label = (id: string) => methodologyV1.questions.find((q) => q.id === id)?.label ?? id;
+  const label = (id: string) => (methodologyV2.questions.find((q) => q.id === id) ?? methodologyV1.questions.find((q) => q.id === id))?.label ?? id;
   const top = (m: Map<string, number>, f = (x: string) => x) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => ({ name: f(k), n }));
   const fallback = usage.filter((u) => u.source === 'fallback').length;
   return {

@@ -16,7 +16,7 @@ o usuário recebe a explicação automática do próprio motor.
 npm install
 cp .env.example .env.local      # tudo pode ficar vazio no início
 npm run dev                     # http://localhost:3000
-npm test                        # 46 testes (motor, IA, segurança, radar)
+npm test                        # 93 testes (motores v1 e v2, agentes, segurança, analytics, radar)
 npx tsc --noEmit; npx eslint src demo; npm run build
 ```
 Sem Supabase, o app usa um banco **em memória** (dados somem ao reiniciar). Sem `OPENAI_API_KEY`, o resultado usa a explicação automática.
@@ -44,11 +44,22 @@ src/lib/data/                        persistência "server-only" (Supabase ou me
 src/lib/actions/admin.ts             server actions do painel ("use server")
 src/lib/types/database.ts            tipos das tabelas (regerar com o CLI do Supabase)
 src/lib/env.ts                       nomes das variáveis e feature flags
-src/lib/rota/ · ai/ · kb/ · radar/ · tiktok/   motor, agente, base, radar, Login Kit
+src/lib/rota/ (v1) · rota/v2/ · ai/ · ai/v2/      motores e agentes (v1 preservada, v2 ativa)
+src/lib/analytics · academy · vitrine · radar · tiktok   eventos, trilhas, Semana da Vitrine, Radar, Login Kit
 supabase/                            migração e seed
 docs/                                publicação, PRD, arquitetura, matriz, segurança, manutenção, backlog
 demo/                                demonstração estática (mesmos componentes e motor)
 ```
 
 ## Documentação
-Comece por `docs/00-publicacao.md` (GitHub + Vercel) e `docs/01-PRD.md`.
+| Doc | Conteúdo |
+|---|---|
+| 00-publicacao | GitHub + Vercel + Supabase, passo a passo |
+| 01-PRD · 03-historias · 17-auditoria-inicial | Produto, histórias e linha de base |
+| 18-status-das-funcionalidades | O que está pronto, parcial, bloqueado ou depende de validação humana |
+| 04-arquitetura · 05-fluxograma · 06-matriz-de-pontuacao | Arquitetura, fluxo do questionário, matriz v2 e equivalência com o e-book |
+| 19-elegibilidade · 20-agentes · 21-apis | Estados de acesso, ROTA Intelligence, APIs e server actions |
+| 07-modelo-de-dados · 16-catalogo-eventos | Dicionário de dados e eventos de analytics |
+| 09-seguranca · 12-testes · 22-decisoes-tecnicas | Segurança, relatório de testes, ADRs |
+| 10-guia-de-manutencao · 11-backlog | Operação, backlog e roadmap 30/60/90 |
+| evidencias/ | Capturas de tela (celular e desktop) |

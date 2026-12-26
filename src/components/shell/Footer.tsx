@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE } from '@/config/site';
+import { FOOTER_NAV } from '@/lib/nav';
 
 export function Footer() {
   return (
@@ -10,16 +11,9 @@ export function Footer() {
           <p className="mt-1">{SITE.slogan}</p>
           <p className="mt-4 max-w-md text-xs">{SITE.disclaimer}</p>
         </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/diagnostico">Bússola do Criador 360°</Link>
-          <Link href="/metodologia">Metodologia ROTA</Link>
-          <Link href="/produtos">Produtos</Link>
-        </div>
-        <div className="flex flex-col gap-2">
-          <Link href="/privacidade">Privacidade</Link>
-          <Link href="/termos">Termos de uso</Link>
-          <Link href="/resultado">Meu resultado</Link>
-        </div>
+        {FOOTER_NAV.map((col, i) => (
+          <div key={i} className="flex flex-col gap-2">{col.map((l) => <Link key={l.href} href={l.href} className="hover:text-mist">{l.label}</Link>)}</div>
+        ))}
       </div>
     </footer>
   );

@@ -30,7 +30,7 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 
 ## 3. Supabase
 1. Criar projeto (região São Paulo).
-2. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql` e depois `supabase/seed.sql`.
+2. **Backup** (Database → Backups) antes de qualquer migração. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql`, depois `0002_rota360_evolucao_v2.sql` (somente aditiva) e por fim `supabase/seed.sql` (metodologia 2.0.0 ativa, 1.0.0 arquivada). Aplique primeiro em um projeto de homologação.
 3. Rodar o **Security Advisor** do Supabase.
 4. Authentication → criar os usuários da equipe; inserir em `public.staff` (`role` = `admin` ou `mentor`).
 
@@ -48,9 +48,12 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 | OPENAI_API_KEY | todos (secreta) | recomendada |
 | OPENAI_MODEL | todos | opcional (gpt-5-mini) |
 | CRON_SECRET | Production (secreta) | sim, para o Radar |
+| AI_DAILY_LIMIT / AI_MONTHLY_LIMIT | todos | recomendado (padrão 300 / 5000) |
+| OPENAI_PRICE_INPUT_PER_1M / OPENAI_PRICE_OUTPUT_PER_1M | todos | para o painel calcular custo (valores da tabela oficial vigente) |
+| ROTA_VIVA | Preview: 1 · Production: quando aprovado | não |
 | TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET / TIKTOK_REDIRECT_URI / TOKEN_ENCRYPTION_KEY | Production | só após aprovação no TikTok |
 
-Não defina `ADMIN_DEV_TOKEN` nem `ALLOW_MEMORY_DB` na Vercel.
+Não defina `ADMIN_DEV_TOKEN` nem `ALLOW_MEMORY_DB` na Vercel. Em Preview, os eventos são marcados como demonstração automaticamente (`VERCEL_ENV`).
 
 4. Deploy. O `vercel.json` agenda o Radar 1x/dia (`/api/cron/radar`).
 

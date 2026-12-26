@@ -17,3 +17,7 @@
 | HU13 | Quero apagar meus dados | Exclusão de respostas, resultado, contato e conexão TikTok | `DELETE /api/diagnostico/result` |
 | HU14 | Como equipe, quero saber quando o TikTok mudar regras | Radar diário, evento para revisão, item da base vai para "revisar" | `radar/check.ts`, testes do radar |
 | HU15 | Como criador, quero (se eu quiser) usar meus números reais | Conexão oficial via Login Kit, opcional, com consentimento do TikTok | `tiktok/loginkit.ts` (flag) |
+
+
+## Histórias do briefing v2 (US01–US12)
+Critérios de aceite e testes correspondentes em `12-testes.md`. Status de cada funcionalidade em `18-status-das-funcionalidades.md`.

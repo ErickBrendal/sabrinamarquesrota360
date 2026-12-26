@@ -3,7 +3,7 @@ import type { Answers, Methodology, RouteId } from './types';
 // Sugestões determinísticas de nicho = público + problema + ângulo.
 // A IA pode refinar com as respostas discursivas, mas nunca inventar experiências.
 
-const ANGLE: Record<RouteId, string> = {
+export const ANGLE: Record<RouteId, string> = {
   LIVE: 'ao vivo, com conversa e comunidade',
   CONTENT: 'em vídeos curtos e séries',
   GROWTH: 'com testes e leitura de indicadores',
@@ -12,7 +12,7 @@ const ANGLE: Record<RouteId, string> = {
   BUSINESS: 'com autoridade e serviços',
 };
 
-const TOPIC: Record<string, { name: string; audience: string }> = {
+export const TOPIC: Record<string, { name: string; audience: string }> = {
   tecnologia: { name: 'Tecnologia descomplicada', audience: 'pessoas que se sentem perdidas com apps e aparelhos' },
   ia: { name: 'IA prática no dia a dia', audience: 'iniciantes e pequenos empreendedores que querem ganhar tempo' },
   beleza: { name: 'Beleza real e acessível', audience: 'quem quer rotinas simples e honestas' },
@@ -33,7 +33,7 @@ const TOPIC: Record<string, { name: string; audience: string }> = {
   conversas: { name: 'Papo e amizade', audience: 'quem busca companhia e boas conversas' },
 };
 
-const FREE_TIME_TO_TOPIC: Record<string, string> = {
+export const FREE_TIME_TO_TOPIC: Record<string, string> = {
   jogos: 'games', conversar: 'conversas', estudar: 'educacao', cozinhar: 'culinaria', compras: 'produtos',
   series: 'entretenimento', tecnologia: 'tecnologia', exercicio: 'estilo_vida',
 };

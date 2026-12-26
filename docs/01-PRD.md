@@ -15,6 +15,9 @@ Adultos (18+) no Brasil que criam ou querem criar conteúdo no TikTok. Menores r
 - Taxa de fallback da IA < 10% com chave configurada.
 - Zero recomendações de LIVE/monetização para menores ou para quem não quer aparecer (testes automáticos).
 
+## Evolução v0.2.0 (metodologia 2.0.0)
+Ver `18-status-das-funcionalidades.md` para o status item a item do prompt mestre de evolução.
+
 ## Escopo entregue (v0.1)
 | Área | Entregue |
 |---|---|
