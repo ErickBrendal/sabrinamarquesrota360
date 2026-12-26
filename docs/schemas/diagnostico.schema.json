@@ -1,0 +1,377 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resumo_perfil",
+    "rota_principal",
+    "rota_complementar",
+    "scores_rotas",
+    "nichos_recomendados",
+    "publico_inicial",
+    "modalidades_recomendadas",
+    "melhor_live",
+    "evidencias_respostas",
+    "pontos_fortes",
+    "pontos_desenvolvimento",
+    "nivel_preparacao",
+    "grau_confianca",
+    "restricoes_elegibilidade",
+    "plano_sete_dias",
+    "perguntas_pendentes",
+    "fontes_consultadas",
+    "aviso_diagnostico_preliminar"
+  ],
+  "properties": {
+    "resumo_perfil": {
+      "type": "string",
+      "maxLength": 900
+    },
+    "rota_principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rota",
+        "score",
+        "justificativa"
+      ],
+      "properties": {
+        "rota": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "CONTENT",
+            "GROWTH",
+            "SHOP",
+            "IA",
+            "BUSINESS"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "justificativa": {
+          "type": "string",
+          "maxLength": 600
+        }
+      }
+    },
+    "rota_complementar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rota",
+        "score",
+        "como_fortalece"
+      ],
+      "properties": {
+        "rota": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "CONTENT",
+            "GROWTH",
+            "SHOP",
+            "IA",
+            "BUSINESS"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "como_fortalece": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "scores_rotas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rota",
+          "score"
+        ],
+        "properties": {
+          "rota": {
+            "type": "string",
+            "enum": [
+              "LIVE",
+              "CONTENT",
+              "GROWTH",
+              "SHOP",
+              "IA",
+              "BUSINESS"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "nichos_recomendados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nome",
+          "justificativa",
+          "publico_inicial"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "justificativa": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "publico_inicial": {
+            "type": "string",
+            "maxLength": 240
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "publico_inicial": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "modalidades_recomendadas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "modalidade",
+          "motivo",
+          "elegibilidade"
+        ],
+        "properties": {
+          "modalidade": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "elegibilidade": {
+            "type": "string",
+            "enum": [
+              "disponivel",
+              "depende_de_acesso",
+              "nao_recomendado_agora",
+              "desconhecida"
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 3
+    },
+    "melhor_live": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "live_adequada_agora",
+        "modalidade",
+        "motivo",
+        "formato",
+        "dinamica",
+        "preparacao",
+        "alternativa"
+      ],
+      "properties": {
+        "live_adequada_agora": {
+          "type": "boolean"
+        },
+        "modalidade": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "motivo": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "formato": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "dinamica": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preparacao": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "alternativa": {
+          "type": "string",
+          "maxLength": 400
+        }
+      }
+    },
+    "evidencias_respostas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pergunta",
+          "resposta",
+          "sustenta"
+        ],
+        "properties": {
+          "pergunta": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "resposta": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "sustenta": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 10
+    },
+    "pontos_fortes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "pontos_desenvolvimento": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "nivel_preparacao": {
+      "type": "string",
+      "enum": [
+        "inicial",
+        "em_desenvolvimento",
+        "pronto_para_testar",
+        "avancado"
+      ]
+    },
+    "grau_confianca": {
+      "type": "string",
+      "enum": [
+        "alta",
+        "media",
+        "baixa"
+      ]
+    },
+    "restricoes_elegibilidade": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      },
+      "minItems": 0,
+      "maxItems": 6
+    },
+    "plano_sete_dias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dia",
+          "titulo",
+          "acao"
+        ],
+        "properties": {
+          "dia": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "acao": {
+            "type": "string",
+            "maxLength": 300
+          }
+        }
+      },
+      "minItems": 7,
+      "maxItems": 7
+    },
+    "perguntas_pendentes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "minItems": 0,
+      "maxItems": 5
+    },
+    "fontes_consultadas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titulo",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "titulo": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      },
+      "minItems": 0,
+      "maxItems": 8
+    },
+    "aviso_diagnostico_preliminar": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}
