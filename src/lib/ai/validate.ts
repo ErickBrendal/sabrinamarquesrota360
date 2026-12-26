@@ -4,14 +4,14 @@ import { DiagnosticoSchema, type Diagnostico } from './schema';
 
 // Validação em duas camadas: schema (Zod) + regras de negócio.
 
-const FORBIDDEN: RegExp[] = [
+export const FORBIDDEN: RegExp[] = [
   /garant\w*\s+(de\s+)?(seguidores|renda|vendas|ganhos|presentes|crescimento|resultado)/i,
   /(compr\w+|adquir\w+)\s+(de\s+)?(seguidores|curtidas|visualiza)/i,
   /sigo\s+de\s+volta|follow\s*for\s*follow|troca\s+de\s+(seguidores|curtidas)\s+(é|e)\s+(boa|recomendad)/i,
   /contornar\s+(a\s+)?(restri|banimento)|criar\s+outra\s+conta\s+para/i,
   /ganhe\s+R\$\s?\d/i,
 ];
-const PII = [/[\w.+-]+@[\w-]+\.[\w.]+/, /\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/];
+export const PII = [/[\w.+-]+@[\w-]+\.[\w.]+/, /\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}/];
 
 export type ValidationResult = { ok: true; data: Diagnostico } | { ok: false; errors: string[] };
 
