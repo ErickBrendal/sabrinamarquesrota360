@@ -18,6 +18,18 @@
 | Menores | Fluxo protegido sem rotas, sem IA, sem monetização | teste 15 |
 | LGPD | Consentimentos versionados, exclusão pelo titular, retenção 180 dias, rascunho de política | `/privacidade` |
 
+## Controles adicionados na v2
+| Risco | Controle |
+|---|---|
+| IA alterando resultado ou apresentando elegibilidade como confirmada | Validador v2 campo a campo; rejeição de "elegibilidade confirmada" |
+| Custo de IA | Limites diário/mensal, idempotência por sessão, custo calculado com preço oficial |
+| Dados pessoais em analytics | Lista de propriedades permitidas; valores com @, números longos ou texto livre descartados |
+| Mentor vendo diagnóstico sem autorização | `share_diagnosis` obrigatório; teste US07 |
+| Pressão comercial | Sessão Zero só após resultado completo; sem preço, urgência ou vagas limitadas; aviso no painel contra uso de vulnerabilidades |
+| Notícia não validada mudando regras | Radar: aprovar/publicar/aplicar só por admin, com resumo obrigatório; rollback da base |
+| Injeção de fórmula no CSV | Neutralização de células iniciadas por = + − @ |
+| Textos livres em check-ins | Remoção de e-mails, telefones, links e documentos antes de gravar |
+
 ## Riscos residuais e recomendações
 - Rate limit em memória vale por instância: em produção com várias instâncias, trocar por Upstash Redis.
 - Expurgo automático após 180 dias: criar job (`delete ... where expires_at < now()`), ainda não agendado.

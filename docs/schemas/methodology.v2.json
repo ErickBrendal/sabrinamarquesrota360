@@ -1,0 +1,4492 @@
+{
+  "schema": 2,
+  "id": "rota-bussola",
+  "version": "2.0.0",
+  "publishedAt": "2026-12-26",
+  "affinityWeights": {
+    "ebook": 45,
+    "objetivos": 30,
+    "interesses": 25
+  },
+  "startBlend": {
+    "affinity": 60,
+    "readiness": 40
+  },
+  "nearTie": 5,
+  "bands": [
+    {
+      "min": 75,
+      "label": "Afinidade forte",
+      "key": "alta"
+    },
+    {
+      "min": 55,
+      "label": "Afinidade promissora",
+      "key": "promissora"
+    },
+    {
+      "min": 35,
+      "label": "Pode ser desenvolvida",
+      "key": "desenvolvimento"
+    },
+    {
+      "min": 0,
+      "label": "Baixa afinidade agora",
+      "key": "baixa"
+    }
+  ],
+  "ebookBands": [
+    {
+      "min": 9,
+      "label": "Forte afinidade"
+    },
+    {
+      "min": 5,
+      "label": "Rota de desenvolvimento"
+    },
+    {
+      "min": 0,
+      "label": "Baixa aderência"
+    }
+  ],
+  "questions": [
+    {
+      "id": "nome",
+      "block": 1,
+      "type": "text",
+      "label": "Como prefere ser chamado?",
+      "optional": true,
+      "placeholder": "Apelido ou primeiro nome",
+      "help": "Só aparece no seu resultado. Não é enviado à IA."
+    },
+    {
+      "id": "maior18",
+      "block": 1,
+      "type": "single",
+      "label": "Você tem 18 anos ou mais?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "help": "Lives, presentes e TikTok Shop são recursos para adultos. Nesta fase, a Bússola é para maiores de 18 anos."
+    },
+    {
+      "id": "momento",
+      "block": 1,
+      "type": "single",
+      "label": "Qual frase descreve melhor o seu momento?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "explorando",
+          "label": "Estou explorando, ainda sem rumo"
+        },
+        {
+          "value": "comecando",
+          "label": "Quero começar a publicar com constância"
+        },
+        {
+          "value": "organizando",
+          "label": "Já publico e quero organizar minha estratégia"
+        },
+        {
+          "value": "profissionalizando",
+          "label": "Quero profissionalizar e gerar oportunidades"
+        }
+      ]
+    },
+    {
+      "id": "tempo_criando",
+      "block": 1,
+      "type": "single",
+      "label": "Há quanto tempo você cria conteúdo?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "nunca",
+          "label": "Ainda não comecei"
+        },
+        {
+          "value": "menos6m",
+          "label": "Menos de 6 meses"
+        },
+        {
+          "value": "6a12m",
+          "label": "6 a 12 meses"
+        },
+        {
+          "value": "1a2a",
+          "label": "1 a 2 anos"
+        },
+        {
+          "value": "mais2a",
+          "label": "Mais de 2 anos"
+        }
+      ]
+    },
+    {
+      "id": "objetivos",
+      "block": 1,
+      "type": "rank",
+      "label": "Escolha até 3 objetivos, em ordem de prioridade",
+      "max": 3,
+      "options": [
+        {
+          "value": "nicho",
+          "label": "Descobrir meu nicho"
+        },
+        {
+          "value": "crescer",
+          "label": "Crescer no TikTok"
+        },
+        {
+          "value": "comunidade",
+          "label": "Construir uma comunidade"
+        },
+        {
+          "value": "conhecer_pessoas",
+          "label": "Conhecer novas pessoas"
+        },
+        {
+          "value": "fazer_lives",
+          "label": "Fazer lives"
+        },
+        {
+          "value": "entretenimento",
+          "label": "Trabalhar com entretenimento"
+        },
+        {
+          "value": "batalhas",
+          "label": "Fazer batalhas"
+        },
+        {
+          "value": "educacional",
+          "label": "Produzir conteúdo educacional"
+        },
+        {
+          "value": "demonstrar",
+          "label": "Demonstrar produtos"
+        },
+        {
+          "value": "afiliado",
+          "label": "Trabalhar como afiliado"
+        },
+        {
+          "value": "monetizar",
+          "label": "Monetizar conteúdo"
+        },
+        {
+          "value": "marca_pessoal",
+          "label": "Desenvolver uma marca pessoal"
+        },
+        {
+          "value": "divulgar_negocio",
+          "label": "Divulgar meu negócio"
+        },
+        {
+          "value": "aprender_ia",
+          "label": "Aprender inteligência artificial"
+        },
+        {
+          "value": "jogos",
+          "label": "Trabalhar com jogos"
+        },
+        {
+          "value": "profissional",
+          "label": "Tornar-me criador profissional"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Toque na ordem: o primeiro é o mais importante."
+    },
+    {
+      "id": "expectativa_meses",
+      "block": 1,
+      "type": "single",
+      "label": "O que seria um bom resultado nos próximos 3 meses?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Pense em processo, não em números garantidos.",
+      "options": [
+        {
+          "value": "clareza",
+          "label": "Ter clareza de nicho e formato"
+        },
+        {
+          "value": "rotina",
+          "label": "Manter uma rotina de publicação"
+        },
+        {
+          "value": "comunidade",
+          "label": "Ter uma comunidade que interage"
+        },
+        {
+          "value": "primeiras_vendas",
+          "label": "Testar as primeiras vendas ou parcerias"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "id": "preferencias",
+      "block": 2,
+      "type": "multi",
+      "label": "Sobre quais temas você gostaria de falar?",
+      "options": [
+        {
+          "value": "tecnologia",
+          "label": "Tecnologia"
+        },
+        {
+          "value": "ia",
+          "label": "Inteligência artificial"
+        },
+        {
+          "value": "beleza",
+          "label": "Beleza"
+        },
+        {
+          "value": "moda",
+          "label": "Moda"
+        },
+        {
+          "value": "games",
+          "label": "Games"
+        },
+        {
+          "value": "musica",
+          "label": "Música"
+        },
+        {
+          "value": "culinaria",
+          "label": "Culinária"
+        },
+        {
+          "value": "humor",
+          "label": "Humor"
+        },
+        {
+          "value": "historias",
+          "label": "Histórias"
+        },
+        {
+          "value": "entretenimento",
+          "label": "Entretenimento"
+        },
+        {
+          "value": "educacao",
+          "label": "Educação"
+        },
+        {
+          "value": "carreira",
+          "label": "Carreira"
+        },
+        {
+          "value": "empreendedorismo",
+          "label": "Empreendedorismo"
+        },
+        {
+          "value": "noticias",
+          "label": "Notícias"
+        },
+        {
+          "value": "esportes",
+          "label": "Esportes"
+        },
+        {
+          "value": "produtos",
+          "label": "Produtos"
+        },
+        {
+          "value": "estilo_vida",
+          "label": "Estilo de vida"
+        },
+        {
+          "value": "conversas",
+          "label": "Conversas e amizades"
+        },
+        {
+          "value": "outros",
+          "label": "Outros"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Pode escolher vários. Combinações são bem-vindas."
+    },
+    {
+      "id": "preferencias_outro",
+      "block": 2,
+      "type": "text",
+      "label": "Outro tema ou combinação que você imagina?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "placeholder": "Ex.: culinária fitness para quem trabalha fora"
+    },
+    {
+      "id": "b2_dominio",
+      "block": 2,
+      "type": "text",
+      "label": "Que assuntos você domina ou poderia explicar para alguém?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "placeholder": "Pode escrever \"ainda não sei\""
+    },
+    {
+      "id": "b2_problemas",
+      "block": 2,
+      "type": "text",
+      "label": "Que problema você sabe resolver para outras pessoas?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "modo_valor",
+      "block": 2,
+      "type": "multi",
+      "label": "Como você gosta de gerar valor para as pessoas?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "ensinar",
+          "label": "Ensinando"
+        },
+        {
+          "value": "entreter",
+          "label": "Entretendo"
+        },
+        {
+          "value": "demonstrar",
+          "label": "Demonstrando e comparando"
+        },
+        {
+          "value": "conversar",
+          "label": "Conversando e acolhendo"
+        },
+        {
+          "value": "inspirar",
+          "label": "Inspirando com a minha história"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "id": "aprender",
+      "block": 2,
+      "type": "text",
+      "label": "Que assunto você gostaria de aprender junto com o público?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "exposicao",
+      "block": 3,
+      "type": "single",
+      "label": "Como você se sente em relação a aparecer?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sem_restricao",
+          "label": "Posso aparecer normalmente"
+        },
+        {
+          "value": "sem_rosto",
+          "label": "Prefiro não mostrar o rosto"
+        },
+        {
+          "value": "nao_aparecer",
+          "label": "Não quero aparecer de forma alguma"
+        }
+      ]
+    },
+    {
+      "id": "esc_camera",
+      "block": 3,
+      "type": "scale",
+      "label": "Conforto em falar olhando para a câmera",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "exposicao",
+            "op": "eq",
+            "value": "sem_restricao"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eb_a1",
+      "block": 3,
+      "type": "scale",
+      "label": "A1. Consigo conduzir uma conversa por 30 minutos.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_a2",
+      "block": 3,
+      "type": "scale",
+      "label": "A2. Gosto de responder perguntas ao vivo.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "esc_improvisar",
+      "block": 3,
+      "type": "scale",
+      "label": "Facilidade para improvisar",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "roteiro",
+      "block": 3,
+      "type": "single",
+      "label": "Você prefere seguir um roteiro ou improvisar?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "roteiro",
+          "label": "Prefiro roteiro"
+        },
+        {
+          "value": "misto",
+          "label": "Um pouco de cada"
+        },
+        {
+          "value": "improviso",
+          "label": "Prefiro improvisar"
+        }
+      ]
+    },
+    {
+      "id": "jogos",
+      "block": 3,
+      "type": "single",
+      "label": "Você joga videogame ou jogos de celular com frequência?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim, com frequência"
+        },
+        {
+          "value": "as_vezes",
+          "label": "Às vezes"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "comunidades",
+      "block": 3,
+      "type": "single",
+      "label": "Já organizou ou moderou grupos e comunidades?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "eb_d2",
+      "block": 3,
+      "type": "scale",
+      "label": "D2. Gosto de comparar características e responder dúvidas.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "horas",
+      "block": 4,
+      "type": "single",
+      "label": "Quanto tempo por semana você pode dedicar?",
+      "options": [
+        {
+          "value": "ate2",
+          "label": "Até 2 horas por semana"
+        },
+        {
+          "value": "3a5",
+          "label": "3 a 5 horas"
+        },
+        {
+          "value": "6a10",
+          "label": "6 a 10 horas"
+        },
+        {
+          "value": "11a20",
+          "label": "11 a 20 horas"
+        },
+        {
+          "value": "mais20",
+          "label": "Mais de 20 horas"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "periodos",
+      "block": 4,
+      "type": "multi",
+      "label": "Em quais períodos você costuma ter tempo?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "manha",
+          "label": "Manhã"
+        },
+        {
+          "value": "tarde",
+          "label": "Tarde"
+        },
+        {
+          "value": "noite",
+          "label": "Noite"
+        },
+        {
+          "value": "fds",
+          "label": "Fins de semana"
+        }
+      ]
+    },
+    {
+      "id": "celular",
+      "block": 4,
+      "type": "single",
+      "label": "Seu celular grava com qualidade razoável?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "parcial",
+          "label": "Mais ou menos"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "help": "Não é preciso comprar nada para começar."
+    },
+    {
+      "id": "computador",
+      "block": 4,
+      "type": "single",
+      "label": "Você tem computador?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "conexao",
+      "block": 4,
+      "type": "single",
+      "label": "Sua internet é estável?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "instavel",
+          "label": "Às vezes cai"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "ambiente",
+      "block": 4,
+      "type": "single",
+      "label": "Tem um lugar para gravar com pouco barulho?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "parcial",
+          "label": "Às vezes"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "edicao_conhece",
+      "block": 4,
+      "type": "single",
+      "label": "Como está sua familiaridade com edição de vídeo?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Edito bem"
+        },
+        {
+          "value": "basico",
+          "label": "Sei o básico"
+        },
+        {
+          "value": "nao",
+          "label": "Não sei editar"
+        }
+      ]
+    },
+    {
+      "id": "moderador",
+      "block": 4,
+      "type": "single",
+      "label": "Tem alguém que poderia ajudar a moderar uma live?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "exposicao",
+            "op": "neq",
+            "value": "nao_aparecer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sem_investimento",
+      "block": 4,
+      "type": "single",
+      "label": "Prefere começar sem investir dinheiro?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_a3",
+      "block": 4,
+      "type": "scale",
+      "label": "A3. Posso manter uma rotina de transmissões e moderar interações.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "exposicao",
+            "op": "neq",
+            "value": "nao_aparecer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eb_b2",
+      "block": 4,
+      "type": "scale",
+      "label": "B2. Consigo gravar e editar regularmente.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "tem_tiktok",
+      "block": 5,
+      "type": "single",
+      "label": "Você já tem perfil no TikTok?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "perfil_link",
+      "block": 5,
+      "type": "text",
+      "label": "Nome de usuário (opcional)",
+      "optional": true,
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      },
+      "help": "Referência declarada. Não acessamos sua conta e um link não equivale a uma auditoria.",
+      "placeholder": "@seuperfil"
+    },
+    {
+      "id": "frequencia",
+      "block": 5,
+      "type": "single",
+      "label": "Com que frequência você publica?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "nao_publica",
+          "label": "Quase não publico"
+        },
+        {
+          "value": "semanal",
+          "label": "1 a 2 vezes por semana"
+        },
+        {
+          "value": "3a5",
+          "label": "3 a 5 vezes por semana"
+        },
+        {
+          "value": "diaria",
+          "label": "Todo dia"
+        }
+      ]
+    },
+    {
+      "id": "ja_fez_live",
+      "block": 5,
+      "type": "single",
+      "label": "Já fez lives?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "acesso_live",
+      "block": 5,
+      "type": "single",
+      "label": "Hoje você tem acesso ao recurso LIVE?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim, tenho acesso"
+        },
+        {
+          "value": "nao",
+          "label": "Ainda não tenho"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      },
+      "help": "Confira no app. O acesso depende de requisitos da plataforma que podem mudar."
+    },
+    {
+      "id": "acesso_shop",
+      "block": 5,
+      "type": "single",
+      "label": "Tem acesso ao TikTok Shop como criador afiliado?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim, tenho acesso"
+        },
+        {
+          "value": "nao",
+          "label": "Ainda não tenho"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "usa_studio",
+      "block": 5,
+      "type": "single",
+      "label": "Usa o TikTok Studio para ver seus números?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conhece_indicadores",
+      "block": 5,
+      "type": "single",
+      "label": "Você entende indicadores como retenção e alcance?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "pouco",
+          "label": "Um pouco"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "restricoes",
+      "block": 5,
+      "type": "single",
+      "label": "Recebeu alguma restrição ou aviso de violação recentemente?",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Não sei",
+          "unknown": true
+        }
+      ],
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "tem_tiktok",
+            "op": "eq",
+            "value": "sim"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eb_c2",
+      "block": 5,
+      "type": "scale",
+      "label": "C2. Consigo acompanhar indicadores uma vez por semana.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_c3",
+      "block": 5,
+      "type": "scale",
+      "label": "C3. Tenho disciplina para registrar resultados e mudar de hipótese.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "formato",
+      "block": 6,
+      "type": "multi",
+      "label": "Em quais formatos você se imagina?",
+      "options": [
+        {
+          "value": "educativo",
+          "label": "Conteúdo educativo"
+        },
+        {
+          "value": "entretenimento",
+          "label": "Entretenimento"
+        },
+        {
+          "value": "reviews",
+          "label": "Reviews"
+        },
+        {
+          "value": "tutoriais",
+          "label": "Tutoriais"
+        },
+        {
+          "value": "conversacao",
+          "label": "Conversação"
+        },
+        {
+          "value": "live_janela",
+          "label": "LIVE de janela (com convidados)"
+        },
+        {
+          "value": "entrevistas",
+          "label": "Entrevistas"
+        },
+        {
+          "value": "jogos",
+          "label": "Jogos"
+        },
+        {
+          "value": "demonstracao",
+          "label": "Demonstração de produtos"
+        },
+        {
+          "value": "shop",
+          "label": "TikTok Shop"
+        },
+        {
+          "value": "sem_rosto",
+          "label": "Produção sem mostrar o rosto"
+        },
+        {
+          "value": "tecnologia",
+          "label": "Conteúdo de tecnologia"
+        },
+        {
+          "value": "comunidades",
+          "label": "Comunidades"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Escolha quantos quiser."
+    },
+    {
+      "id": "eb_b1",
+      "block": 6,
+      "type": "scale",
+      "label": "B1. Gosto de criar histórias, tutoriais ou entretenimento.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_b3",
+      "block": 6,
+      "type": "scale",
+      "label": "B3. Quero transformar dúvidas e experiências em séries.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_c1",
+      "block": 6,
+      "type": "scale",
+      "label": "C1. Tenho interesse em testar temas e ganchos.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_e1",
+      "block": 6,
+      "type": "scale",
+      "label": "E1. Gosto de aprender e testar ferramentas digitais.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_e2",
+      "block": 6,
+      "type": "scale",
+      "label": "E2. Consigo verificar fatos e corrigir saídas de IA.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_e3",
+      "block": 6,
+      "type": "scale",
+      "label": "E3. Posso usar automação sem enganar o público nem violar privacidade.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "interesse_monetizar",
+      "block": 7,
+      "type": "single",
+      "label": "Monetizar faz parte dos seus planos?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "agora",
+          "label": "Sim, quero começar a testar"
+        },
+        {
+          "value": "futuro",
+          "label": "Sim, mais para frente"
+        },
+        {
+          "value": "nao_prioridade",
+          "label": "Não é prioridade"
+        }
+      ]
+    },
+    {
+      "id": "shop_experiencia",
+      "block": 7,
+      "type": "single",
+      "label": "Qual sua experiência com vendas ou atendimento?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "nenhuma",
+          "label": "Nenhuma"
+        },
+        {
+          "value": "informal",
+          "label": "Já vendi de forma informal"
+        },
+        {
+          "value": "profissional",
+          "label": "Trabalhei com vendas ou atendimento"
+        }
+      ]
+    },
+    {
+      "id": "produtos_proprios",
+      "block": 7,
+      "type": "single",
+      "label": "Você tem produtos ou serviços próprios?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "produtos",
+          "label": "Produtos"
+        },
+        {
+          "value": "servicos",
+          "label": "Serviços"
+        },
+        {
+          "value": "ambos",
+          "label": "Ambos"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "afiliados",
+      "block": 7,
+      "type": "single",
+      "label": "Tem interesse em indicar produtos de outras marcas como afiliado?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "talvez",
+          "label": "Talvez"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        }
+      ]
+    },
+    {
+      "id": "eb_d1",
+      "block": 7,
+      "type": "scale",
+      "label": "D1. Posso demonstrar produtos honestamente.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_d3",
+      "block": 7,
+      "type": "scale",
+      "label": "D3. Consigo acompanhar qualidade, regras e pedidos sem prometer resultados.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_f1",
+      "block": 7,
+      "type": "scale",
+      "label": "F1. Sei identificar necessidades de um público.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_f2",
+      "block": 7,
+      "type": "scale",
+      "label": "F2. Tenho interesse em oferta, posicionamento e atendimento.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "eb_f3",
+      "block": 7,
+      "type": "scale",
+      "label": "F3. Consigo controlar custos, receitas e obrigações.",
+      "help": "0 = não tenho interesse ou condição · 1 = pouco · 2 = em desenvolvimento · 3 = consigo · 4 = totalmente. Seja realista, não aspiracional.",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "desafios",
+      "block": 8,
+      "type": "rank",
+      "label": "Quais são seus maiores desafios hoje?",
+      "max": 3,
+      "options": [
+        {
+          "value": "nicho",
+          "label": "Não sei qual nicho escolher"
+        },
+        {
+          "value": "vergonha",
+          "label": "Tenho vergonha de aparecer"
+        },
+        {
+          "value": "edicao",
+          "label": "Não sei editar vídeos"
+        },
+        {
+          "value": "frequencia",
+          "label": "Não consigo manter frequência"
+        },
+        {
+          "value": "audiencia_live",
+          "label": "Minhas lives têm pouca audiência"
+        },
+        {
+          "value": "interacao",
+          "label": "Não sei interagir"
+        },
+        {
+          "value": "produtos",
+          "label": "Não sei escolher produtos"
+        },
+        {
+          "value": "monetizar",
+          "label": "Não sei monetizar"
+        },
+        {
+          "value": "indicadores",
+          "label": "Não sei interpretar indicadores"
+        },
+        {
+          "value": "diretrizes",
+          "label": "Tenho medo de violar diretrizes"
+        },
+        {
+          "value": "estrutura",
+          "label": "Não possuo estrutura técnica"
+        },
+        {
+          "value": "ia",
+          "label": "Não sei utilizar inteligência artificial"
+        },
+        {
+          "value": "posicionamento",
+          "label": "Tenho dificuldade de posicionamento"
+        },
+        {
+          "value": "outro",
+          "label": "Outro"
+        }
+      ],
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Até 3, em ordem."
+    },
+    {
+      "id": "desafios_outro",
+      "block": 8,
+      "type": "text",
+      "label": "Quer detalhar algum desafio?",
+      "optional": true,
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      }
+    },
+    {
+      "id": "apoio",
+      "block": 8,
+      "type": "single",
+      "label": "Que tipo de apoio faria mais diferença agora?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "sozinho",
+          "label": "Um plano claro para seguir sozinho"
+        },
+        {
+          "value": "conteudo",
+          "label": "Materiais e aulas"
+        },
+        {
+          "value": "acompanhamento",
+          "label": "Acompanhamento de perto"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Ainda não sei",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "id": "aprendizado",
+      "block": 8,
+      "type": "multi",
+      "label": "Como você prefere aprender?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "options": [
+        {
+          "value": "video",
+          "label": "Vídeos curtos"
+        },
+        {
+          "value": "leitura",
+          "label": "Leitura"
+        },
+        {
+          "value": "ao_vivo",
+          "label": "Aulas e lives"
+        },
+        {
+          "value": "pratica",
+          "label": "Praticando com desafios"
+        }
+      ]
+    },
+    {
+      "id": "acompanhamento",
+      "block": 8,
+      "type": "single",
+      "label": "Gostaria de receber acompanhamento da equipe ROTA no futuro?",
+      "showIf": {
+        "q": "maior18",
+        "op": "eq",
+        "value": "sim"
+      },
+      "help": "Sua resposta não altera o resultado. O diagnóstico é entregue por completo de qualquer forma.",
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "talvez",
+          "label": "Talvez"
+        },
+        {
+          "value": "nao",
+          "label": "Não, obrigado"
+        }
+      ]
+    },
+    {
+      "id": "desc_tempo_livre",
+      "block": 9,
+      "type": "multi",
+      "followUp": true,
+      "label": "Quando tem tempo livre, o que você mais faz?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "q": "preferencias",
+                  "op": "answered"
+                }
+              },
+              {
+                "q": "objetivos",
+                "op": "includes",
+                "value": "nao_sei"
+              }
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "jogos",
+          "label": "Jogo"
+        },
+        {
+          "value": "conversar",
+          "label": "Converso com amigos"
+        },
+        {
+          "value": "estudar",
+          "label": "Estudo"
+        },
+        {
+          "value": "cozinhar",
+          "label": "Cozinho"
+        },
+        {
+          "value": "compras",
+          "label": "Pesquiso produtos"
+        },
+        {
+          "value": "series",
+          "label": "Vejo séries e filmes"
+        },
+        {
+          "value": "tecnologia",
+          "label": "Mexo com tecnologia"
+        },
+        {
+          "value": "exercicio",
+          "label": "Faço exercício"
+        }
+      ]
+    },
+    {
+      "id": "jog_estilo",
+      "block": 9,
+      "type": "single",
+      "followUp": true,
+      "label": "Como você gostaria de jogar com público?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "any": [
+              {
+                "q": "jogos",
+                "op": "in",
+                "value": [
+                  "sim",
+                  "as_vezes"
+                ]
+              },
+              {
+                "q": "objetivos",
+                "op": "includes",
+                "value": "jogos"
+              }
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "conversa",
+          "label": "Jogar conversando com o chat"
+        },
+        {
+          "value": "dicas",
+          "label": "Dar dicas e tutoriais"
+        },
+        {
+          "value": "competitivo",
+          "label": "Partidas competitivas"
+        },
+        {
+          "value": "comunidade",
+          "label": "Jogar com seguidores"
+        }
+      ]
+    },
+    {
+      "id": "jog_equip",
+      "block": 9,
+      "type": "single",
+      "followUp": true,
+      "label": "Seu equipamento roda o jogo e transmite ao mesmo tempo?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "jogos",
+            "op": "in",
+            "value": [
+              "sim",
+              "as_vezes"
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "sim",
+          "label": "Sim"
+        },
+        {
+          "value": "parcial",
+          "label": "Com dificuldade"
+        },
+        {
+          "value": "nao",
+          "label": "Não"
+        },
+        {
+          "value": "nao_sei",
+          "label": "Não sei",
+          "unknown": true
+        }
+      ]
+    },
+    {
+      "id": "jan_conduzir",
+      "block": 9,
+      "type": "scale",
+      "followUp": true,
+      "label": "Conseguiria conduzir uma conversa com convidados por 30 minutos?",
+      "showIf": {
+        "all": [
+          {
+            "all": [
+              {
+                "q": "maior18",
+                "op": "eq",
+                "value": "sim"
+              },
+              {
+                "q": "exposicao",
+                "op": "neq",
+                "value": "nao_aparecer"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "q": "objetivos",
+                "op": "includes",
+                "value": [
+                  "fazer_lives",
+                  "conhecer_pessoas"
+                ]
+              },
+              {
+                "q": "formato",
+                "op": "includes",
+                "value": [
+                  "live_janela",
+                  "entrevistas"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bat_respeito",
+      "block": 9,
+      "type": "scale",
+      "followUp": true,
+      "label": "Consegue manter um ambiente respeitoso mesmo competindo?",
+      "showIf": {
+        "all": [
+          {
+            "all": [
+              {
+                "q": "maior18",
+                "op": "eq",
+                "value": "sim"
+              },
+              {
+                "q": "exposicao",
+                "op": "neq",
+                "value": "nao_aparecer"
+              }
+            ]
+          },
+          {
+            "q": "objetivos",
+            "op": "includes",
+            "value": "batalhas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edu_formato",
+      "block": 9,
+      "type": "multi",
+      "followUp": true,
+      "optional": true,
+      "label": "Como você ensinaria?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "any": [
+              {
+                "q": "modo_valor",
+                "op": "includes",
+                "value": "ensinar"
+              },
+              {
+                "q": "formato",
+                "op": "includes",
+                "value": [
+                  "educativo",
+                  "tutoriais"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "passo",
+          "label": "Passo a passo"
+        },
+        {
+          "value": "perguntas",
+          "label": "Respondendo perguntas"
+        },
+        {
+          "value": "erros",
+          "label": "Mostrando erros comuns"
+        },
+        {
+          "value": "casos",
+          "label": "Contando casos reais"
+        }
+      ]
+    },
+    {
+      "id": "shop_categoria",
+      "block": 9,
+      "type": "text",
+      "followUp": true,
+      "optional": true,
+      "label": "Que tipo de produto você demonstraria com honestidade?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "any": [
+              {
+                "q": "objetivos",
+                "op": "includes",
+                "value": [
+                  "demonstrar",
+                  "afiliado"
+                ]
+              },
+              {
+                "q": "formato",
+                "op": "includes",
+                "value": [
+                  "demonstracao",
+                  "shop"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "low_freq",
+      "block": 9,
+      "type": "single",
+      "followUp": true,
+      "label": "Com pouco tempo, qual frequência parece sustentável?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "horas",
+            "op": "eq",
+            "value": "ate2"
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "1",
+          "label": "1 publicação por semana"
+        },
+        {
+          "value": "2",
+          "label": "2 por semana"
+        },
+        {
+          "value": "3",
+          "label": "3 por semana"
+        }
+      ]
+    },
+    {
+      "id": "na_formatos",
+      "block": 9,
+      "type": "multi",
+      "followUp": true,
+      "label": "Sem aparecer, quais formatos você toparia?",
+      "showIf": {
+        "all": [
+          {
+            "q": "maior18",
+            "op": "eq",
+            "value": "sim"
+          },
+          {
+            "q": "exposicao",
+            "op": "in",
+            "value": [
+              "sem_rosto",
+              "nao_aparecer"
+            ]
+          }
+        ]
+      },
+      "options": [
+        {
+          "value": "narracao",
+          "label": "Narração em off"
+        },
+        {
+          "value": "tela",
+          "label": "Gravação de tela"
+        },
+        {
+          "value": "maos",
+          "label": "Mãos e produto"
+        },
+        {
+          "value": "texto",
+          "label": "Vídeos com texto e imagens"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "LIVE",
+      "name": "Rota LIVE",
+      "short": "Interação, transmissão, relacionamento e comunidade.",
+      "focusMetric": "Permanência e retorno do público",
+      "complexity": 3,
+      "competency": false,
+      "ebookItems": [
+        "eb_a1",
+        "eb_a2",
+        "eb_a3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "fazer_lives": 1,
+              "comunidade": 0.8,
+              "conhecer_pessoas": 0.8,
+              "batalhas": 0.9,
+              "entretenimento": 0.6,
+              "jogos": 0.6
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "formato",
+            "w": 1.2,
+            "map": {
+              "live_janela": 1,
+              "conversacao": 0.9,
+              "entrevistas": 0.9,
+              "comunidades": 0.8,
+              "jogos": 0.7,
+              "entretenimento": 0.5
+            }
+          },
+          {
+            "kind": "multi",
+            "q": "modo_valor",
+            "w": 0.8,
+            "map": {
+              "conversar": 1,
+              "entreter": 0.8
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 1,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "celular",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "conexao",
+          "w": 1.2,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "ambiente",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "moderador",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "nao": 45
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "ja_fez_live",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "nao": 35
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "esc_camera",
+          "w": 1
+        }
+      ],
+      "access": {
+        "q": "acesso_live",
+        "label": "acesso ao recurso LIVE",
+        "personalLimit": {
+          "q": "exposicao",
+          "values": [
+            "nao_aparecer"
+          ],
+          "reason": "Você prefere não aparecer, então LIVE não é recomendada agora."
+        }
+      }
+    },
+    {
+      "id": "CONTENT",
+      "name": "Rota CONTENT",
+      "short": "Produção de conteúdo, comunicação e entretenimento.",
+      "focusMetric": "Retenção e compartilhamentos",
+      "complexity": 1,
+      "competency": false,
+      "ebookItems": [
+        "eb_b1",
+        "eb_b2",
+        "eb_b3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "educacional": 0.9,
+              "entretenimento": 0.9,
+              "marca_pessoal": 0.8,
+              "nicho": 0.7,
+              "crescer": 0.7,
+              "profissional": 0.7
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "formato",
+            "w": 1.2,
+            "map": {
+              "educativo": 1,
+              "entretenimento": 1,
+              "tutoriais": 0.9,
+              "reviews": 0.7,
+              "sem_rosto": 0.8,
+              "tecnologia": 0.6
+            }
+          },
+          {
+            "kind": "multi",
+            "q": "modo_valor",
+            "w": 0.8,
+            "map": {
+              "ensinar": 0.9,
+              "entreter": 1,
+              "inspirar": 0.8
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 1,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "celular",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "edicao_conhece",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "ambiente",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "frequencia",
+          "w": 1,
+          "map": {
+            "nao_publica": 15,
+            "semanal": 50,
+            "3a5": 80,
+            "diaria": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "tempo_criando",
+          "w": 0.8,
+          "map": {
+            "nunca": 10,
+            "menos6m": 35,
+            "6a12m": 55,
+            "1a2a": 75,
+            "mais2a": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "GROWTH",
+      "name": "Rota GROWTH",
+      "short": "Experimentos, indicadores e desenvolvimento de audiência.",
+      "focusMetric": "Conversão em seguidores relevantes",
+      "complexity": 2,
+      "competency": true,
+      "ebookItems": [
+        "eb_c1",
+        "eb_c2",
+        "eb_c3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "crescer": 1,
+              "profissional": 0.9,
+              "nicho": 0.6,
+              "monetizar": 0.5
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "preferencias",
+            "w": 0.6,
+            "map": {
+              "carreira": 0.6,
+              "empreendedorismo": 0.6,
+              "tecnologia": 0.5
+            }
+          },
+          {
+            "kind": "multi",
+            "q": "modo_valor",
+            "w": 0.4,
+            "map": {
+              "ensinar": 0.4,
+              "demonstrar": 0.4
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "usa_studio",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "nao": 25
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "conhece_indicadores",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "frequencia",
+          "w": 1,
+          "map": {
+            "nao_publica": 15,
+            "semanal": 50,
+            "3a5": 80,
+            "diaria": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 0.6,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "tempo_criando",
+          "w": 0.6,
+          "map": {
+            "nunca": 10,
+            "menos6m": 35,
+            "6a12m": 55,
+            "1a2a": 75,
+            "mais2a": 90
+          }
+        }
+      ]
+    },
+    {
+      "id": "SHOP",
+      "name": "Rota SHOP",
+      "short": "Demonstração de produtos, comércio e afiliados.",
+      "focusMetric": "Cliques, pedidos e qualidade da experiência",
+      "complexity": 3,
+      "competency": false,
+      "ebookItems": [
+        "eb_d1",
+        "eb_d2",
+        "eb_d3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "demonstrar": 1,
+              "afiliado": 1,
+              "monetizar": 0.8,
+              "divulgar_negocio": 0.6
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "formato",
+            "w": 1.2,
+            "map": {
+              "demonstracao": 1,
+              "shop": 1,
+              "reviews": 0.8
+            }
+          },
+          {
+            "kind": "multi",
+            "q": "preferencias",
+            "w": 0.6,
+            "map": {
+              "produtos": 1,
+              "beleza": 0.7,
+              "moda": 0.7,
+              "tecnologia": 0.5,
+              "culinaria": 0.5
+            }
+          },
+          {
+            "kind": "choice",
+            "q": "afiliados",
+            "w": 1,
+            "map": {
+              "sim": 100,
+              "talvez": 60,
+              "nao": 10
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "shop_experiencia",
+          "w": 1,
+          "map": {
+            "profissional": 100,
+            "informal": 70,
+            "nenhuma": 30
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 1,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "celular",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "ambiente",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "conexao",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        }
+      ],
+      "access": {
+        "q": "acesso_shop",
+        "label": "acesso ao TikTok Shop como afiliado"
+      }
+    },
+    {
+      "id": "IA",
+      "name": "Rota IA",
+      "short": "Tecnologia, ferramentas digitais, automação e inteligência artificial.",
+      "focusMetric": "Tempo poupado com qualidade e verificação",
+      "complexity": 2,
+      "competency": true,
+      "ebookItems": [
+        "eb_e1",
+        "eb_e2",
+        "eb_e3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "aprender_ia": 1,
+              "profissional": 0.5,
+              "divulgar_negocio": 0.4
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "formato",
+            "w": 1.2,
+            "map": {
+              "tecnologia": 1,
+              "tutoriais": 0.6,
+              "sem_rosto": 0.4
+            }
+          },
+          {
+            "kind": "multi",
+            "q": "preferencias",
+            "w": 1,
+            "map": {
+              "ia": 1,
+              "tecnologia": 0.9
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "computador",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "nao": 35
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "conexao",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "edicao_conhece",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 0.6,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "BUSINESS",
+      "name": "Rota BUSINESS",
+      "short": "Autoridade, serviços, produtos digitais e negócios.",
+      "focusMetric": "Oportunidades qualificadas e margem",
+      "complexity": 3,
+      "competency": true,
+      "ebookItems": [
+        "eb_f1",
+        "eb_f2",
+        "eb_f3"
+      ],
+      "affinity": {
+        "objetivos": [
+          {
+            "kind": "rank",
+            "q": "objetivos",
+            "w": 1,
+            "map": {
+              "divulgar_negocio": 1,
+              "marca_pessoal": 0.8,
+              "profissional": 0.8,
+              "monetizar": 0.7
+            },
+            "positions": [
+              1,
+              0.85,
+              0.7
+            ]
+          }
+        ],
+        "interesses": [
+          {
+            "kind": "multi",
+            "q": "preferencias",
+            "w": 1,
+            "map": {
+              "empreendedorismo": 1,
+              "carreira": 0.8
+            }
+          },
+          {
+            "kind": "choice",
+            "q": "produtos_proprios",
+            "w": 1,
+            "map": {
+              "produtos": 100,
+              "servicos": 100,
+              "ambos": 100,
+              "nao": 20
+            }
+          }
+        ]
+      },
+      "readiness": [
+        {
+          "kind": "choice",
+          "q": "produtos_proprios",
+          "w": 1,
+          "map": {
+            "produtos": 90,
+            "servicos": 90,
+            "ambos": 100,
+            "nao": 25
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "shop_experiencia",
+          "w": 1,
+          "map": {
+            "profissional": 100,
+            "informal": 65,
+            "nenhuma": 30
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "conhece_indicadores",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "parcial": 55,
+            "instavel": 45,
+            "basico": 60,
+            "pouco": 50,
+            "nao": 15
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "horas",
+          "w": 0.6,
+          "map": {
+            "ate2": 25,
+            "3a5": 50,
+            "6a10": 75,
+            "11a20": 90,
+            "mais20": 100
+          }
+        }
+      ]
+    }
+  ],
+  "modalities": [
+    {
+      "id": "live_entretenimento",
+      "name": "LIVE de entretenimento",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 2,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "entretenimento": 1,
+            "fazer_lives": 0.7
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "entretenimento": 1
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "entreter": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "esc_improvisar",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a2",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "modo_valor",
+          "values": [
+            "entreter"
+          ],
+          "text": "Você disse que gosta de entreter."
+        },
+        {
+          "q": "esc_improvisar",
+          "minScale": 3,
+          "text": "Você improvisa com facilidade."
+        },
+        {
+          "q": "eb_a2",
+          "minScale": 3,
+          "text": "Você gosta de responder perguntas ao vivo."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Abertura e ritmo de quadros",
+          "Leitura do chat",
+          "Regras de LIVE"
+        ],
+        "resources": [
+          "Celular na vertical",
+          "Internet estável",
+          "Lugar com pouco barulho"
+        ],
+        "format": "45 a 60 minutos com 3 quadros fixos e interação a cada 5 minutos",
+        "exampleTitle": "Desafio do chat: vocês escolhem, eu faço",
+        "structure": [
+          "Abertura com o tema da noite (2 min)",
+          "Quadro 1 com votação no chat",
+          "Quadro 2 com perguntas do público",
+          "Quadro 3 surpresa",
+          "Encerramento e anúncio da próxima"
+        ],
+        "difficulties": [
+          "Silêncio quando o chat está vazio",
+          "Manter energia por muito tempo"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém."
+        ],
+        "indicators": [
+          "Tempo médio de permanência",
+          "Comentários por minuto",
+          "Retorno de espectadores"
+        ],
+        "alternative": "Grave quadros curtos em vídeo com a mesma dinâmica e chame o público para comentar."
+      }
+    },
+    {
+      "id": "live_educativa",
+      "name": "LIVE educativa",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 2,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "educacional": 1,
+            "fazer_lives": 0.6
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "educativo": 1,
+            "tutoriais": 0.8
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "ensinar": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a2",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "modo_valor",
+          "values": [
+            "ensinar"
+          ],
+          "text": "Você gosta de ensinar."
+        },
+        {
+          "q": "eb_a1",
+          "minScale": 3,
+          "text": "Você consegue conduzir uma conversa por 30 minutos."
+        },
+        {
+          "q": "b2_dominio",
+          "text": "Você tem um assunto que domina."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "O assunto que você domina",
+          "Como dividir uma aula em passos",
+          "Regras de LIVE"
+        ],
+        "resources": [
+          "Celular",
+          "Roteiro de tópicos",
+          "Exemplo prático para mostrar"
+        ],
+        "format": "Aula aberta de 40 minutos: explicação curta + dúvidas do chat",
+        "exampleTitle": "Tire suas dúvidas sobre [tema] em 40 minutos",
+        "structure": [
+          "Promessa da aula (1 min)",
+          "3 passos principais",
+          "Dúvidas do chat",
+          "Exercício rápido",
+          "Resumo e próxima aula"
+        ],
+        "difficulties": [
+          "Perguntas fora do tema",
+          "Explicar sem tela de apoio"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Não dê orientação médica, jurídica ou financeira individual."
+        ],
+        "indicators": [
+          "Perguntas recebidas",
+          "Permanência",
+          "Salvamentos dos cortes"
+        ],
+        "alternative": "Publique a aula em série de vídeos curtos e responda dúvidas nos comentários."
+      }
+    },
+    {
+      "id": "live_janela",
+      "name": "LIVE de janela (convidados)",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "conhecer_pessoas": 1,
+            "comunidade": 0.8,
+            "fazer_lives": 0.7
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "live_janela": 1,
+            "conversacao": 0.8
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "conversar": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "jan_conduzir",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "formato",
+          "values": [
+            "live_janela"
+          ],
+          "text": "Você se imagina em LIVE com convidados."
+        },
+        {
+          "q": "jan_conduzir",
+          "minScale": 3,
+          "text": "Você conduz conversa com convidados."
+        },
+        {
+          "q": "objetivos",
+          "values": [
+            "conhecer_pessoas",
+            "comunidade"
+          ],
+          "text": "Seu objetivo envolve pessoas e comunidade."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Convite e combinados com convidados",
+          "Mediação de conversa",
+          "Recurso de convidados da LIVE"
+        ],
+        "resources": [
+          "Internet estável",
+          "Lista de convidados",
+          "Pauta de perguntas"
+        ],
+        "format": "60 minutos com 2 a 3 convidados em rodadas de 15 minutos",
+        "exampleTitle": "Roda de conversa: quem começou do zero em [tema]",
+        "structure": [
+          "Apresentação da pauta",
+          "Rodada 1 com convidado",
+          "Perguntas do chat",
+          "Rodada 2",
+          "Encerramento com agradecimento"
+        ],
+        "difficulties": [
+          "Convidado que não aparece",
+          "Equilibrar o tempo de fala"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Combine antes o que pode ser dito e respeite quem não quer se expor."
+        ],
+        "indicators": [
+          "Permanência",
+          "Novos seguidores por LIVE",
+          "Convidados que voltam"
+        ],
+        "alternative": "Grave entrevistas curtas por chamada e publique em vídeo."
+      }
+    },
+    {
+      "id": "live_entrevistas",
+      "name": "LIVE de entrevistas",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "conhecer_pessoas": 0.8,
+            "marca_pessoal": 0.6,
+            "profissional": 0.6
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "entrevistas": 1,
+            "conversacao": 0.7
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "jan_conduzir",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a1",
+          "w": 1
+        },
+        {
+          "kind": "choice",
+          "q": "roteiro",
+          "w": 0.6,
+          "map": {
+            "roteiro": 90,
+            "misto": 80,
+            "improviso": 60
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "formato",
+          "values": [
+            "entrevistas"
+          ],
+          "text": "Você se imagina entrevistando pessoas."
+        },
+        {
+          "q": "roteiro",
+          "values": [
+            "roteiro",
+            "misto"
+          ],
+          "text": "Você gosta de preparar um roteiro."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Pesquisa sobre o convidado",
+          "Perguntas abertas",
+          "Recurso de convidados da LIVE"
+        ],
+        "resources": [
+          "Pauta impressa ou no celular",
+          "Internet estável"
+        ],
+        "format": "Entrevista de 30 a 45 minutos com perguntas do chat no final",
+        "exampleTitle": "Como [convidado] chegou até [resultado real]",
+        "structure": [
+          "Quem é o convidado",
+          "5 perguntas principais",
+          "Bloco de perguntas do chat",
+          "Lição prática",
+          "Agradecimento"
+        ],
+        "difficulties": [
+          "Respostas curtas demais",
+          "Atrasos de conexão"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Não divulgue números ou resultados do convidado sem autorização dele."
+        ],
+        "indicators": [
+          "Permanência",
+          "Cortes publicados",
+          "Comentários com perguntas"
+        ],
+        "alternative": "Grave a entrevista por chamada e publique em cortes."
+      }
+    },
+    {
+      "id": "live_jogos",
+      "name": "LIVE de jogos",
+      "family": "live",
+      "needsCamera": false,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.4,
+          "map": {
+            "jogos": 1,
+            "entretenimento": 0.5
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "jogos": 1
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "jogos",
+          "w": 1,
+          "map": {
+            "sim": 100,
+            "as_vezes": 60,
+            "nao": 0
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "jog_equip",
+          "w": 0.8,
+          "map": {
+            "sim": 100,
+            "parcial": 50,
+            "nao": 10
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "jogos",
+          "values": [
+            "sim"
+          ],
+          "text": "Você joga com frequência."
+        },
+        {
+          "q": "jog_equip",
+          "values": [
+            "sim"
+          ],
+          "text": "Seu equipamento roda o jogo e transmite."
+        },
+        {
+          "q": "objetivos",
+          "values": [
+            "jogos"
+          ],
+          "text": "Trabalhar com jogos é um dos seus objetivos."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Regras de transmissão de jogos e direitos",
+          "Narração enquanto joga",
+          "Moderação de chat"
+        ],
+        "resources": [
+          "Celular ou computador que rode o jogo e a transmissão",
+          "Internet estável"
+        ],
+        "format": "Sessões de 60 a 90 minutos com o mesmo jogo e horário fixo",
+        "exampleTitle": "[Jogo]: subindo de nível com o chat",
+        "structure": [
+          "Objetivo da sessão",
+          "Partidas comentadas",
+          "Pausa para perguntas",
+          "Melhor jogada da noite",
+          "Próximo horário"
+        ],
+        "difficulties": [
+          "Equipamento travando",
+          "Chat tóxico em partidas competitivas"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Evite jogos com classificação inadequada para o público e respeite direitos de transmissão."
+        ],
+        "indicators": [
+          "Permanência",
+          "Espectadores que voltam",
+          "Cortes de melhores jogadas"
+        ],
+        "alternative": "Grave jogadas e dicas em vídeos curtos."
+      }
+    },
+    {
+      "id": "live_atualidades",
+      "name": "LIVE de atualidades",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "multi",
+          "q": "preferencias",
+          "w": 1.3,
+          "map": {
+            "noticias": 1,
+            "esportes": 0.8,
+            "tecnologia": 0.5
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "conversacao": 0.8,
+            "educativo": 0.6
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_e2",
+          "w": 0.8
+        }
+      ],
+      "reasons": [
+        {
+          "q": "preferencias",
+          "values": [
+            "noticias",
+            "esportes"
+          ],
+          "text": "Você gosta de notícias ou esportes."
+        },
+        {
+          "q": "eb_e2",
+          "minScale": 3,
+          "text": "Você costuma verificar fatos."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Checagem de fontes",
+          "Política de informações enganosas",
+          "Separar fato de opinião"
+        ],
+        "resources": [
+          "Lista de fontes confiáveis",
+          "Pauta com links"
+        ],
+        "format": "30 a 45 minutos comentando 3 assuntos da semana com fontes",
+        "exampleTitle": "As 3 notícias de [tema] da semana explicadas",
+        "structure": [
+          "Pauta do dia",
+          "Assunto 1 com fonte",
+          "Assunto 2",
+          "Assunto 3",
+          "O que acompanhar na próxima semana"
+        ],
+        "difficulties": [
+          "Discussões acaloradas no chat",
+          "Notícias que mudam durante a LIVE"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Cite a fonte, corrija erros publicamente e não espalhe boatos."
+        ],
+        "indicators": [
+          "Permanência",
+          "Compartilhamentos dos cortes",
+          "Perguntas qualificadas"
+        ],
+        "alternative": "Publique um vídeo semanal de resumo com fontes na legenda."
+      }
+    },
+    {
+      "id": "live_demonstracao",
+      "name": "LIVE de demonstração",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "demonstrar": 1,
+            "afiliado": 0.6
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "demonstracao": 1,
+            "reviews": 0.8
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "demonstrar": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d2",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "eb_d1",
+          "minScale": 3,
+          "text": "Você demonstra produtos com honestidade."
+        },
+        {
+          "q": "modo_valor",
+          "values": [
+            "demonstrar"
+          ],
+          "text": "Você gosta de demonstrar e comparar."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Características reais do produto",
+          "Rótulo de conteúdo comercial",
+          "Responder dúvidas sem exagero"
+        ],
+        "resources": [
+          "Produto real em mãos",
+          "Boa iluminação",
+          "Lista de prós e contras"
+        ],
+        "format": "30 minutos testando produtos reais e respondendo dúvidas, sem venda",
+        "exampleTitle": "Testando ao vivo: [produto] vale a pena para quem?",
+        "structure": [
+          "Para quem é o produto",
+          "Teste real",
+          "Prós e contras",
+          "Dúvidas do chat",
+          "Para quem não serve"
+        ],
+        "difficulties": [
+          "Responder sobre algo que você não testou",
+          "Pressão para \"vender\""
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Sinalize publicidade quando houver relação comercial e não faça promessas de resultado."
+        ],
+        "indicators": [
+          "Perguntas sobre o produto",
+          "Permanência",
+          "Salvamentos"
+        ],
+        "alternative": "Grave a demonstração em vídeo curto mostrando o produto funcionando."
+      }
+    },
+    {
+      "id": "live_tecnologia",
+      "name": "LIVE de tecnologia",
+      "family": "live",
+      "needsCamera": false,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "aprender_ia": 1,
+            "educacional": 0.5
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "tecnologia": 1,
+            "tutoriais": 0.7
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "preferencias",
+          "w": 1,
+          "map": {
+            "tecnologia": 1,
+            "ia": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_e1",
+          "w": 1
+        },
+        {
+          "kind": "choice",
+          "q": "computador",
+          "w": 0.6,
+          "map": {
+            "sim": 100,
+            "nao": 30
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "preferencias",
+          "values": [
+            "tecnologia",
+            "ia"
+          ],
+          "text": "Você gosta de tecnologia e IA."
+        },
+        {
+          "q": "eb_e1",
+          "minScale": 3,
+          "text": "Você testa ferramentas digitais."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Ferramentas que você usa de verdade",
+          "Explicar sem jargão",
+          "Privacidade de dados"
+        ],
+        "resources": [
+          "Computador ou celular com espelhamento de tela",
+          "Internet estável"
+        ],
+        "format": "Laboratório ao vivo de 45 minutos: testar uma ferramenta com o chat",
+        "exampleTitle": "Testando [ferramenta] ao vivo: funciona para [tarefa]?",
+        "structure": [
+          "Problema do dia",
+          "Teste da ferramenta",
+          "Resultado real",
+          "Perguntas",
+          "Quando não usar"
+        ],
+        "difficulties": [
+          "Ferramenta que falha ao vivo",
+          "Público com níveis diferentes"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Não mostre senhas, chaves ou dados pessoais na tela."
+        ],
+        "indicators": [
+          "Permanência",
+          "Perguntas",
+          "Salvamentos dos tutoriais derivados"
+        ],
+        "alternative": "Grave tutoriais de tela curtos."
+      }
+    },
+    {
+      "id": "live_comunidade",
+      "name": "LIVE de comunidade",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 2,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "comunidade": 1,
+            "conhecer_pessoas": 0.8
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "comunidades": 1,
+            "conversacao": 0.8
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "conversar": 1
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "comunidades",
+          "w": 0.8,
+          "map": {
+            "sim": 100,
+            "nao": 40
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a3",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "comunidades",
+          "values": [
+            "sim"
+          ],
+          "text": "Você já organizou ou moderou comunidades."
+        },
+        {
+          "q": "modo_valor",
+          "values": [
+            "conversar"
+          ],
+          "text": "Você gosta de conversar e acolher."
+        },
+        {
+          "q": "eb_a3",
+          "minScale": 3,
+          "text": "Você consegue manter rotina e moderar."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Regras de convivência da comunidade",
+          "Moderação",
+          "Rituais de encontro"
+        ],
+        "resources": [
+          "Horário fixo",
+          "Moderador de confiança, se possível"
+        ],
+        "format": "Encontro semanal de 45 a 60 minutos com quadros da comunidade",
+        "exampleTitle": "Encontro da comunidade [nome]: metas da semana",
+        "structure": [
+          "Boas-vindas aos novos",
+          "Rodada de conquistas",
+          "Tema da semana",
+          "Perguntas",
+          "Combinados da próxima"
+        ],
+        "difficulties": [
+          "Manter a constância",
+          "Conflitos entre membros"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Tenha regras claras de convivência e respeite a privacidade dos membros."
+        ],
+        "indicators": [
+          "Retorno semanal",
+          "Comentários de membros recorrentes",
+          "Novos membros"
+        ],
+        "alternative": "Use vídeos de resposta a comentários para manter a conversa."
+      }
+    },
+    {
+      "id": "live_batalhas",
+      "name": "LIVE de batalhas",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 4,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.6,
+          "map": {
+            "batalhas": 1
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "scale",
+          "q": "bat_respeito",
+          "w": 1.2
+        },
+        {
+          "kind": "scale",
+          "q": "esc_improvisar",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a3",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "objetivos",
+          "values": [
+            "batalhas"
+          ],
+          "text": "Batalhas estão entre seus objetivos."
+        },
+        {
+          "q": "bat_respeito",
+          "minScale": 3,
+          "text": "Você mantém o respeito mesmo competindo."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Regras do recurso de batalhas e de presentes",
+          "Espírito esportivo",
+          "Moderação"
+        ],
+        "resources": [
+          "Internet estável",
+          "Moderador",
+          "Rede de criadores parceiros"
+        ],
+        "format": "Batalhas curtas dentro de uma LIVE com conteúdo próprio",
+        "exampleTitle": "Noite de desafios amistosos com [parceiro]",
+        "structure": [
+          "Conteúdo próprio antes da batalha",
+          "Regras combinadas com o parceiro",
+          "Batalha",
+          "Agradecimento ao público",
+          "Volta ao conteúdo"
+        ],
+        "difficulties": [
+          "Pressão por presentes",
+          "Ambiente competitivo hostil"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Não incentive gastos, não combine trocas artificiais de presentes e não humilhe adversários."
+        ],
+        "indicators": [
+          "Permanência fora das batalhas",
+          "Comentários positivos",
+          "Retorno"
+        ],
+        "alternative": "Use desafios entre criadores em vídeo, sem envolver presentes."
+      }
+    },
+    {
+      "id": "live_commerce",
+      "name": "LIVE commerce",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 4,
+      "route": "SHOP",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.4,
+          "map": {
+            "afiliado": 1,
+            "demonstrar": 0.8,
+            "monetizar": 0.6
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "shop": 1,
+            "demonstracao": 0.8
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d3",
+          "w": 1
+        },
+        {
+          "kind": "choice",
+          "q": "shop_experiencia",
+          "w": 0.8,
+          "map": {
+            "profissional": 100,
+            "informal": 70,
+            "nenhuma": 30
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "formato",
+          "values": [
+            "shop"
+          ],
+          "text": "Você se imagina vendendo pelo TikTok Shop."
+        },
+        {
+          "q": "eb_d3",
+          "minScale": 3,
+          "text": "Você acompanha qualidade, regras e pedidos."
+        },
+        {
+          "q": "shop_experiencia",
+          "values": [
+            "profissional",
+            "informal"
+          ],
+          "text": "Você tem experiência com vendas."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Regras do TikTok Shop e de conteúdo comercial",
+          "Produtos da vitrine",
+          "Atendimento pós-venda"
+        ],
+        "resources": [
+          "Acesso ao TikTok Shop como afiliado",
+          "Amostras reais",
+          "Roteiro por produto"
+        ],
+        "format": "Sessões de 60 minutos com 3 a 5 produtos testados",
+        "exampleTitle": "Testei estes 3 [produtos] por uma semana",
+        "structure": [
+          "Para quem é a sessão",
+          "Produto 1: teste real",
+          "Produto 2",
+          "Perguntas",
+          "Resumo honesto: para quem não serve"
+        ],
+        "difficulties": [
+          "Acesso ainda não liberado",
+          "Dúvidas sobre trocas e entregas"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Use apenas produtos que você conhece, sem preço enganoso, escassez falsa ou promessa de resultado."
+        ],
+        "indicators": [
+          "Cliques em produto",
+          "Pedidos e devoluções",
+          "Perguntas respondidas"
+        ],
+        "alternative": "Sem acesso ao Shop, faça vídeos de demonstração educativos e confira os requisitos no app, sem simular vendas."
+      }
+    },
+    {
+      "id": "live_crescimento",
+      "name": "LIVE de crescimento com conteúdo",
+      "family": "live",
+      "needsCamera": true,
+      "complexity": 3,
+      "route": "LIVE",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "crescer": 1,
+            "profissional": 0.7
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "scale",
+          "q": "eb_c1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_c2",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_a2",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "objetivos",
+          "values": [
+            "crescer"
+          ],
+          "text": "Crescer é um dos seus objetivos."
+        },
+        {
+          "q": "eb_c1",
+          "minScale": 3,
+          "text": "Você gosta de testar temas e ganchos."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Leitura do TikTok Studio",
+          "Relação entre vídeos e LIVE",
+          "Interação legítima"
+        ],
+        "resources": [
+          "Calendário de vídeos",
+          "Planilha de indicadores"
+        ],
+        "format": "LIVE curta (30 min) logo após publicar um vídeo, aprofundando o tema",
+        "exampleTitle": "Bastidores do vídeo de hoje: suas perguntas",
+        "structure": [
+          "Gancho do vídeo do dia",
+          "Aprofundamento",
+          "Perguntas",
+          "Chamada para o próximo vídeo"
+        ],
+        "difficulties": [
+          "Ansiedade por números",
+          "Comparação com outros criadores"
+        ],
+        "safety": [
+          "Siga as Diretrizes da Comunidade e as regras de LIVE vigentes; confira a idade mínima e os requisitos no app.",
+          "Nunca peça presentes em troca de favores, nem prometa recompensa por presentes.",
+          "Use moderação e palavras filtradas; remova comentários ofensivos e não exponha dados pessoais de ninguém.",
+          "Nada de seguir-para-seguir, compra de engajamento ou grupos de troca de curtidas."
+        ],
+        "indicators": [
+          "Novos seguidores vindos da LIVE",
+          "Retenção dos vídeos ligados",
+          "Comentários"
+        ],
+        "alternative": "Use respostas em vídeo a comentários para aprofundar os temas."
+      }
+    },
+    {
+      "id": "conteudo_educativo",
+      "name": "Vídeos educativos",
+      "family": "conteudo",
+      "needsCamera": true,
+      "complexity": 1,
+      "route": "CONTENT",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "educacional": 1,
+            "nicho": 0.6,
+            "marca_pessoal": 0.6
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "educativo": 1
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "ensinar": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_b3",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "modo_valor",
+          "values": [
+            "ensinar"
+          ],
+          "text": "Você gosta de ensinar."
+        },
+        {
+          "q": "eb_b3",
+          "minScale": 3,
+          "text": "Você quer transformar dúvidas em séries."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Gancho nos 3 primeiros segundos",
+          "Explicar uma ideia por vídeo"
+        ],
+        "resources": [
+          "Celular",
+          "Lista de dúvidas reais do público"
+        ],
+        "format": "Série de vídeos de 30 a 60 segundos, uma dúvida por vídeo",
+        "exampleTitle": "Você ainda faz isso errado em [tema]?",
+        "structure": [
+          "Gancho com a dúvida",
+          "Resposta em 3 passos",
+          "Exemplo",
+          "Chamada para o próximo da série"
+        ],
+        "difficulties": [
+          "Querer explicar tudo em um vídeo só"
+        ],
+        "safety": [
+          "Cite fontes quando necessário e não dê orientação individual em saúde, direito ou finanças."
+        ],
+        "indicators": [
+          "Retenção",
+          "Salvamentos",
+          "Compartilhamentos"
+        ],
+        "alternative": "Use texto na tela e narração se não quiser aparecer."
+      }
+    },
+    {
+      "id": "entretenimento_curto",
+      "name": "Entretenimento em vídeo",
+      "family": "conteudo",
+      "needsCamera": true,
+      "complexity": 2,
+      "route": "CONTENT",
+      "signals": [
+        {
+          "kind": "rank",
+          "q": "objetivos",
+          "w": 1.2,
+          "map": {
+            "entretenimento": 1
+          },
+          "positions": [
+            1,
+            0.85,
+            0.7
+          ]
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "entretenimento": 1
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "entreter": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_b1",
+          "w": 1
+        },
+        {
+          "kind": "multi",
+          "q": "preferencias",
+          "w": 1,
+          "map": {
+            "humor": 1,
+            "historias": 0.8,
+            "entretenimento": 1
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "eb_b1",
+          "minScale": 3,
+          "text": "Você gosta de criar histórias e entretenimento."
+        },
+        {
+          "q": "preferencias",
+          "values": [
+            "humor",
+            "historias"
+          ],
+          "text": "Humor e histórias estão entre seus temas."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Roteiro curto com virada",
+          "Uso de tendências com originalidade"
+        ],
+        "resources": [
+          "Celular",
+          "Ideias anotadas"
+        ],
+        "format": "Quadros recorrentes de 15 a 40 segundos",
+        "exampleTitle": "Tipos de pessoas quando [situação do seu nicho]",
+        "structure": [
+          "Situação reconhecível",
+          "Virada",
+          "Final que convida a comentar"
+        ],
+        "difficulties": [
+          "Depender só de tendências",
+          "Manter originalidade"
+        ],
+        "safety": [
+          "Respeite direitos autorais de músicas e imagens; não faça humor que humilhe pessoas."
+        ],
+        "indicators": [
+          "Compartilhamentos",
+          "Retenção",
+          "Comentários"
+        ],
+        "alternative": "Use animações simples ou bonecos se não quiser aparecer."
+      }
+    },
+    {
+      "id": "tutoriais_tela",
+      "name": "Tutoriais por gravação de tela",
+      "family": "conteudo",
+      "needsCamera": false,
+      "complexity": 1,
+      "route": "CONTENT",
+      "signals": [
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "tutoriais": 1,
+            "sem_rosto": 1,
+            "tecnologia": 0.8
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "na_formatos",
+          "w": 1.2,
+          "map": {
+            "tela": 1,
+            "narracao": 0.8,
+            "texto": 0.7
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "exposicao",
+          "w": 1,
+          "map": {
+            "sem_restricao": 40,
+            "sem_rosto": 90,
+            "nao_aparecer": 100
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_e1",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "exposicao",
+          "values": [
+            "sem_rosto",
+            "nao_aparecer"
+          ],
+          "text": "Funciona sem mostrar o rosto."
+        },
+        {
+          "q": "na_formatos",
+          "values": [
+            "tela"
+          ],
+          "text": "Você toparia gravar a tela."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Gravação de tela do celular ou computador",
+          "Narração ou legendas"
+        ],
+        "resources": [
+          "Celular ou computador",
+          "Fone com microfone (opcional)"
+        ],
+        "format": "Tutoriais de 30 a 60 segundos mostrando a tela passo a passo",
+        "exampleTitle": "Como fazer [tarefa] em 3 passos no celular",
+        "structure": [
+          "Resultado final primeiro",
+          "Passo 1",
+          "Passo 2",
+          "Passo 3",
+          "Erro comum a evitar"
+        ],
+        "difficulties": [
+          "Mostrar dados pessoais sem querer na tela"
+        ],
+        "safety": [
+          "Esconda notificações, senhas e dados pessoais antes de gravar."
+        ],
+        "indicators": [
+          "Salvamentos",
+          "Retenção",
+          "Perguntas nos comentários"
+        ],
+        "alternative": "É a própria alternativa sem exposição facial."
+      }
+    },
+    {
+      "id": "reviews_demonstracao",
+      "name": "Reviews e demonstrações",
+      "family": "conteudo",
+      "needsCamera": false,
+      "complexity": 2,
+      "route": "SHOP",
+      "signals": [
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "reviews": 1,
+            "demonstracao": 1
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "modo_valor",
+          "w": 1,
+          "map": {
+            "demonstrar": 1
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d1",
+          "w": 1
+        },
+        {
+          "kind": "scale",
+          "q": "eb_d2",
+          "w": 1
+        },
+        {
+          "kind": "multi",
+          "q": "preferencias",
+          "w": 1,
+          "map": {
+            "produtos": 1,
+            "beleza": 0.7,
+            "moda": 0.7,
+            "tecnologia": 0.6
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "q": "eb_d2",
+          "minScale": 3,
+          "text": "Você gosta de comparar e responder dúvidas."
+        },
+        {
+          "q": "formato",
+          "values": [
+            "reviews",
+            "demonstracao"
+          ],
+          "text": "Você se imagina fazendo reviews."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Teste real antes de recomendar",
+          "Rótulo de conteúdo comercial"
+        ],
+        "resources": [
+          "Produto que você já usa",
+          "Boa luz natural"
+        ],
+        "format": "Demonstrações de 20 a 45 segundos: produto funcionando + para quem não serve",
+        "exampleTitle": "Usei [produto] por 7 dias: o que ninguém conta",
+        "structure": [
+          "Problema que o produto resolve",
+          "Teste real",
+          "Prós",
+          "Contras",
+          "Para quem não serve"
+        ],
+        "difficulties": [
+          "Falar de produto que não testou",
+          "Viés de quem ganha comissão"
+        ],
+        "safety": [
+          "Sinalize publicidade quando houver relação comercial e não prometa resultados."
+        ],
+        "indicators": [
+          "Salvamentos",
+          "Perguntas sobre o produto",
+          "Cliques (quando houver vitrine)"
+        ],
+        "alternative": "Funciona sem acesso ao Shop: foque em reviews educativos e confira a elegibilidade no app."
+      }
+    },
+    {
+      "id": "sem_rosto_narracao",
+      "name": "Vídeos narrados sem aparecer",
+      "family": "conteudo",
+      "needsCamera": false,
+      "complexity": 1,
+      "route": "CONTENT",
+      "signals": [
+        {
+          "kind": "multi",
+          "q": "na_formatos",
+          "w": 1.4,
+          "map": {
+            "narracao": 1,
+            "texto": 0.9,
+            "maos": 0.8
+          }
+        },
+        {
+          "kind": "choice",
+          "q": "exposicao",
+          "w": 1.2,
+          "map": {
+            "sem_restricao": 20,
+            "sem_rosto": 90,
+            "nao_aparecer": 100
+          }
+        },
+        {
+          "kind": "multi",
+          "q": "formato",
+          "w": 1.2,
+          "map": {
+            "sem_rosto": 1,
+            "educativo": 0.6
+          }
+        },
+        {
+          "kind": "scale",
+          "q": "eb_b1",
+          "w": 1
+        }
+      ],
+      "reasons": [
+        {
+          "q": "exposicao",
+          "values": [
+            "sem_rosto",
+            "nao_aparecer"
+          ],
+          "text": "Respeita sua preferência de não aparecer."
+        },
+        {
+          "q": "na_formatos",
+          "values": [
+            "narracao",
+            "texto",
+            "maos"
+          ],
+          "text": "Você toparia narração, texto ou mãos."
+        }
+      ],
+      "detail": {
+        "knowledge": [
+          "Roteiro falado",
+          "Edição com imagens próprias ou licenciadas"
+        ],
+        "resources": [
+          "Celular",
+          "Lugar silencioso para gravar a voz"
+        ],
+        "format": "Vídeos de 30 a 60 segundos com voz, texto e imagens",
+        "exampleTitle": "3 coisas que eu queria saber antes de [tema]",
+        "structure": [
+          "Frase de impacto",
+          "3 pontos com imagem",
+          "Fechamento com pergunta"
+        ],
+        "difficulties": [
+          "Encontrar imagens que possa usar",
+          "Voz sem energia"
+        ],
+        "safety": [
+          "Use imagens próprias ou com licença e rotule conteúdo realista gerado por IA."
+        ],
+        "indicators": [
+          "Retenção",
+          "Compartilhamentos",
+          "Comentários"
+        ],
+        "alternative": "É a própria alternativa sem exposição."
+      }
+    }
+  ]
+}

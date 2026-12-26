@@ -1,0 +1,361 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metodologia",
+    "direcionamento",
+    "resumo_perfil",
+    "rota_maior_afinidade",
+    "rota_para_comecar",
+    "competencia_complementar",
+    "avaliacoes",
+    "nichos_candidatos",
+    "posicionamento",
+    "modalidades",
+    "primeira_missao",
+    "plano_sete_dias",
+    "ideias_videos",
+    "indicadores",
+    "restricoes",
+    "fatos_x_hipoteses",
+    "quando_ajuda_humana",
+    "referencias",
+    "aviso"
+  ],
+  "properties": {
+    "metodologia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "versao"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "enum": [
+            "rota-bussola"
+          ]
+        },
+        "versao": {
+          "type": "string"
+        }
+      }
+    },
+    "direcionamento": {
+      "type": "string",
+      "description": "Uma frase curta e personalizada que abre o resultado."
+    },
+    "resumo_perfil": {
+      "type": "string"
+    },
+    "rota_maior_afinidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rota",
+        "justificativa"
+      ],
+      "properties": {
+        "rota": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "CONTENT",
+            "GROWTH",
+            "SHOP",
+            "IA",
+            "BUSINESS"
+          ]
+        },
+        "justificativa": {
+          "type": "string"
+        }
+      }
+    },
+    "rota_para_comecar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rota",
+        "justificativa"
+      ],
+      "properties": {
+        "rota": {
+          "type": "string",
+          "enum": [
+            "LIVE",
+            "CONTENT",
+            "GROWTH",
+            "SHOP",
+            "IA",
+            "BUSINESS"
+          ]
+        },
+        "justificativa": {
+          "type": "string"
+        }
+      }
+    },
+    "competencia_complementar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rota",
+        "como_ajuda"
+      ],
+      "properties": {
+        "rota": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "LIVE",
+            "CONTENT",
+            "GROWTH",
+            "SHOP",
+            "IA",
+            "BUSINESS",
+            null
+          ]
+        },
+        "como_ajuda": {
+          "type": "string"
+        }
+      }
+    },
+    "avaliacoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rota",
+          "afinidade",
+          "prontidao",
+          "elegibilidade"
+        ],
+        "properties": {
+          "rota": {
+            "type": "string",
+            "enum": [
+              "LIVE",
+              "CONTENT",
+              "GROWTH",
+              "SHOP",
+              "IA",
+              "BUSINESS"
+            ]
+          },
+          "afinidade": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "prontidao": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "elegibilidade": {
+            "type": "string",
+            "enum": [
+              "sem_requisito",
+              "acesso_declarado",
+              "em_preparacao",
+              "nao_confirmado",
+              "requer_verificacao",
+              "indisponivel"
+            ]
+          }
+        }
+      }
+    },
+    "nichos_candidatos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "nome",
+          "publico",
+          "problema",
+          "formato",
+          "viabilidade",
+          "status"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "publico": {
+            "type": "string"
+          },
+          "problema": {
+            "type": "string"
+          },
+          "formato": {
+            "type": "string"
+          },
+          "viabilidade": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "hipotese"
+            ]
+          }
+        }
+      }
+    },
+    "posicionamento": {
+      "type": "string"
+    },
+    "modalidades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "motivo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "primeira_missao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titulo",
+        "por_que",
+        "passos",
+        "concluida_quando"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "por_que": {
+          "type": "string"
+        },
+        "passos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "concluida_quando": {
+          "type": "string"
+        }
+      }
+    },
+    "plano_sete_dias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dia",
+          "titulo",
+          "acao"
+        ],
+        "properties": {
+          "dia": {
+            "type": "integer"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "acao": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ideias_videos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "indicadores": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "restricoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fatos_x_hipoteses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fatos",
+        "hipoteses"
+      ],
+      "properties": {
+        "fatos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hipoteses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "quando_ajuda_humana": {
+      "type": "string"
+    },
+    "referencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "titulo",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aviso": {
+      "type": "string"
+    }
+  }
+}
