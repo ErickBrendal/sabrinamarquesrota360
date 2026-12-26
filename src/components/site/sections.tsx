@@ -60,8 +60,8 @@ export function SixRoutes() {
 export function HowItWorks() {
   const steps = [
     ['1', 'Responda com calma', 'Oito blocos curtos, uma pergunta por vez. As próximas perguntas se adaptam às suas respostas. Dá para voltar e revisar.'],
-    ['2', 'Receba o seu mapa', 'Pontuação de 0 a 100 nas seis rotas, rota principal e complementar, até três nichos e as modalidades de live mais coerentes.'],
-    ['3', 'Comece em 7 dias', 'Um plano prático de uma semana, ajustado ao tempo que você tem, com indicadores para acompanhar.'],
+    ['2', 'Receba o seu mapa', 'Afinidade, prontidão e acesso nas seis rotas, a rota para começar agora, nichos para testar e as modalidades de live mais coerentes.'],
+    ['3', 'Cumpra a primeira missão', 'Uma ação simples para esta semana, um plano de 7 dias ajustado ao seu tempo e trilhas da ROTA Academy.'],
   ];
   return (
     <section className="wrap py-16">
@@ -80,7 +80,7 @@ export function HowItWorks() {
         <div className="mt-10 rounded-xl border border-lilac/30 bg-night/60 p-4 text-sm text-mist/70">
           <strong className="text-mist">Transparência:</strong> o diagnóstico usa o que você declara. Ele não acessa sua conta e não é uma auditoria. A pontuação vem de regras fixas e versionadas; a inteligência artificial só explica o resultado, com base em fontes oficiais revisadas.
         </div>
-        <Link href="/diagnostico" className="btn-sun mt-8">Começar agora</Link>
+        <Link href="/diagnostico" className="btn-sun mt-8">Descobrir minha rota gratuitamente</Link>
       </div>
     </section>
   );
@@ -132,6 +132,8 @@ export const FAQ = [
   ['Existe garantia de crescimento?', 'Não. Ninguém pode garantir seguidores, presentes, vendas ou renda. O método organiza testes e decisões com base em evidências.'],
   ['Menores de 18 anos podem participar?', 'Lives, presentes e TikTok Shop são recursos para adultos. Para menores, o diagnóstico não recomenda essas rotas e orienta a conversar com um responsável.'],
   ['Para que servem meus dados?', 'Para gerar seu diagnóstico. Contato só é pedido no final, se você quiser falar com a equipe. Você pode apagar tudo quando quiser.'],
+  ['Quanto tempo leva?', 'Depende das suas respostas: algumas perguntas só aparecem quando fazem sentido. Você pode parar e continuar depois. Vamos publicar o tempo médio quando tivermos medições reais.'],
+  ['A pontuação é uma previsão de sucesso?', 'Não. São indicadores autorais de orientação da metodologia ROTA, não probabilidades de sucesso nem avaliação científica.'],
 ];
 
 export function FaqSection() {
@@ -155,8 +157,8 @@ export function FinalCta() {
     <section className="wrap py-16 text-center">
       <Compass size={56} className="mx-auto" />
       <h2 className="h2 mx-auto mt-6 max-w-2xl">Seu potencial. Sua direção. Sua evolução.</h2>
-      <p className="lead mx-auto mt-4 max-w-xl">Descubra em poucos minutos qual rota faz sentido para você agora.</p>
-      <Link href="/diagnostico" className="btn-sun mt-8">Fazer diagnóstico gratuito</Link>
+      <p className="lead mx-auto mt-4 max-w-xl">Descubra qual rota faz sentido para você agora.</p>
+      <Link href="/diagnostico" className="btn-sun mt-8">Descobrir minha rota gratuitamente</Link>
     </section>
   );
 }

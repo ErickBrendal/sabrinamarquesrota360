@@ -8,3 +8,5 @@ coverage
 *.log
 .tmp
 *.tsbuildinfo
+tsconfig.tsbuildinfo
+.tmp/

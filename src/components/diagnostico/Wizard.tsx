@@ -5,7 +5,8 @@ import { isMinor, nextQuestion, progress, pruneAnswers, visibleQuestions } from 
 import { Compass } from '@/components/shell/Compass';
 import type { DiagnosticApi } from './api';
 
-const BLOCKS: Record<number, string> = { 1: 'Seu perfil', 2: 'Seus objetivos', 3: 'Interesses e repertório', 4: 'Habilidades', 5: 'Estrutura e disponibilidade', 6: 'Experiência na plataforma', 7: 'Preferências de formato', 8: 'Desafios', 9: 'Aprofundando' };
+const BLOCKS_V1: Record<number, string> = { 1: 'Seu perfil', 2: 'Seus objetivos', 3: 'Interesses e repertório', 4: 'Habilidades', 5: 'Estrutura e disponibilidade', 6: 'Experiência na plataforma', 7: 'Preferências de formato', 8: 'Desafios', 9: 'Aprofundando' };
+const BLOCKS_V2: Record<number, string> = { 1: 'Contexto e objetivo', 2: 'Identidade e repertório', 3: 'Comunicação e exposição', 4: 'Recursos e disponibilidade', 5: 'Maturidade digital', 6: 'Afinidade com formatos', 7: 'Potencial comercial', 8: 'Direcionamento', 9: 'Aprofundando' };
 const SCALE = ['Nada', 'Pouco', 'Em desenvolvimento', 'Consigo', 'Totalmente'];
 
 type Phase = 'intro' | 'loading' | 'quiz' | 'review' | 'sending' | 'error';
@@ -18,6 +19,8 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
   const [consent, setConsent] = useState(false);
   const [err, setErr] = useState('');
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startedAt = useRef<number>(0);
+  const lastBlock = useRef<number>(0);
   const meth = m as Methodology | null;
 
   useEffect(() => { api.loadQuestions().then(setM).catch(() => setErr('Não foi possível carregar as perguntas.')); }, [api]);
@@ -25,6 +28,18 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
   const vis = useMemo(() => (meth ? visibleQuestions(meth, answers) : []), [meth, answers]);
   const q = useMemo(() => (meth ? (cursor ? vis.find((x) => x.id === cursor) : null) ?? nextQuestion(meth, answers) : null), [meth, vis, cursor, answers]);
   const pr = meth ? progress(meth, answers) : { pct: 0, answered: 0, total: 0 };
+  const BLOCKS = m && m.version.startsWith('1.') ? BLOCKS_V1 : BLOCKS_V2;
+  const version = m?.version;
+
+  // Funil: bloco visto / concluído (sem respostas, só números do bloco).
+  useEffect(() => {
+    if (phase !== 'quiz' || !q) return;
+    if (q.block !== lastBlock.current) {
+      if (lastBlock.current) api.track('diagnostic_step_completed', { block: lastBlock.current, methodologyVersion: version });
+      lastBlock.current = q.block;
+      api.track('diagnostic_step_viewed', { block: q.block, methodologyVersion: version });
+    }
+  }, [phase, q, api, version]);
 
   const persist = useCallback((a: Answers) => {
     if (saveTimer.current) clearTimeout(saveTimer.current);
@@ -36,6 +51,8 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
     try {
       const s = await api.start(restart);
       setAnswers(s.answers ?? {}); setCursor(null); setPhase('quiz');
+      startedAt.current = Date.now();
+      api.track('diagnostic_started', { methodologyVersion: version, props: { cta: s.resumed ? 'retomou' : 'novo' } });
     } catch (e) { setErr((e as Error).message); setPhase('intro'); }
   }
 
@@ -62,7 +79,10 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
     setPhase('sending'); setErr('');
     try {
       if (saveTimer.current) clearTimeout(saveTimer.current);
-      await api.save(answers); await api.finish(); onDone();
+      await api.save(answers); await api.finish();
+      if (lastBlock.current) api.track('diagnostic_step_completed', { block: lastBlock.current, methodologyVersion: version });
+      api.track('diagnostic_completed', { methodologyVersion: version, durationMs: startedAt.current ? Date.now() - startedAt.current : undefined });
+      onDone();
     } catch (e) { setErr((e as Error).message); setPhase('review'); }
   }
 
@@ -73,11 +93,12 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
       <div className="card mx-auto max-w-2xl p-8">
         <Compass size={56} />
         <h1 className="h2 mt-6">Bússola do Criador 360°</h1>
-        <p className="mt-4 text-mist/80">São perguntas curtas em oito blocos, cerca de 10 minutos. Algumas aparecem só quando fazem sentido para você. Seu progresso é salvo neste navegador e você pode voltar quando quiser.</p>
+        <p className="mt-4 text-mist/80">São perguntas curtas em oito blocos, uma por vez. Algumas só aparecem quando fazem sentido para você. Seu progresso fica salvo e você pode voltar quando quiser.</p>
         <ul className="mt-5 space-y-1 text-sm text-mist/70">
           <li>• Não pedimos CPF, senha, documentos nem endereço.</li>
           <li>• O resultado usa o que você declara. Ele não acessa sua conta.</li>
-          <li>• Pode responder “não sei”: isso não vira nota zero.</li>
+          <li>• Pode responder “ainda não sei”: isso não vira nota zero.</li>
+          <li>• Você recebe o resultado completo sem deixar telefone ou e-mail.</li>
         </ul>
         <label className="mt-6 flex cursor-pointer gap-3 rounded-xl border border-line bg-night/60 p-4 text-sm">
           <input type="checkbox" className="mt-1 h-4 w-4 accent-[#FFD60A]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
@@ -162,7 +183,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
 
 function fmt(q: Question, v: AnswerValue | undefined): string {
   if (v === undefined) return '—';
-  if (v === null) return 'Pulada';
+  if (v === null) return q.type === 'scale' ? 'Ainda não sei' : 'Pulada';
   if (q.type === 'scale') return SCALE[v as number] ?? String(v);
   const lab = (x: string) => q.options?.find((o) => o.value === x)?.label ?? x;
   if (Array.isArray(v)) return v.map(lab).join(', ') || '—';
@@ -196,6 +217,8 @@ function Field({ q, value, onAnswer }: { q: Question; value: AnswerValue | undef
             <span className="text-xl font-bold">{i}</span><span className="text-[11px] leading-tight text-mist/70">{l}</span>
           </button>
         ))}
+        <button role="radio" aria-checked={value === null} onClick={() => onAnswer(null)}
+          className={`col-span-5 rounded-xl border px-4 py-2 text-sm transition ${value === null ? 'border-sun bg-sun/10' : 'border-line bg-night/50 hover:border-lilac'}`}>Ainda não sei</button>
       </div>
     );
   }

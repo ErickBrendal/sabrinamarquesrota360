@@ -21,4 +21,8 @@ export const flags = {
   ai: !!env.openaiKey,
   tiktokLogin: !!(env.tiktokClientKey && env.tiktokClientSecret && env.tiktokRedirectUri && env.tokenEncryptionKey),
   devAdmin: process.env.NODE_ENV !== 'production' && !!env.adminDevToken,
+  /** Rota Viva (missões e check-ins): ligada em desenvolvimento; em produção só com ROTA_VIVA=1. */
+  rotaViva: process.env.ROTA_VIVA === '1' || (process.env.ROTA_VIVA !== '0' && process.env.NODE_ENV !== 'production'),
+  /** Eventos fora da produção são marcados como demonstração e não entram nos indicadores. */
+  analyticsIsDemo: (process.env.VERCEL_ENV ?? (process.env.NODE_ENV === 'production' ? 'production' : 'development')) !== 'production' || process.env.ALLOW_MEMORY_DB === '1',
 };

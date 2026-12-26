@@ -4,8 +4,8 @@
 flowchart LR
   U[Visitante] -->|HTTPS| N[Next.js App Router]
   N -->|cookie httpOnly id.token| API[/Rotas /api/diagnostico/]
-  API --> M[Motor determinístico<br/>src/lib/rota]
-  API --> A[Agente OpenAI<br/>src/lib/ai · só servidor]
+  API --> M[Motor determinístico v2<br/>afinidade · prontidão · elegibilidade<br/>src/lib/rota/v2]
+  API --> A[ROTA Intelligence v2<br/>src/lib/ai/v2 · só servidor]
   A -->|Responses API · JSON Schema strict| O[(OpenAI)]
   A -->|falha/validação| F[Fallback do motor]
   API --> R[(Supabase Postgres + RLS)]
@@ -33,3 +33,18 @@ flowchart LR
 
 ## Variáveis
 Ver `.env.example`. Nenhum valor real é versionado.
+
+
+## Módulos (v2)
+| Módulo | Onde | Estado |
+|---|---|---|
+| Bússola do Criador 360° | `src/lib/rota/v2`, `/diagnostico` | ativo |
+| ROTA Intelligence | `src/lib/ai/v2` | ativo (com chave) ou fallback |
+| Rota Viva | `/minha-rota`, `/api/rota-viva` | flag `ROTA_VIVA` |
+| ROTA Academy | `src/lib/academy`, `/academy` | ativo (conteúdo completo no e-book) |
+| Semana da Vitrine | `src/lib/vitrine`, `/semana-da-vitrine` | ativo (progresso no navegador) |
+| Radar 360° | `src/lib/radar`, painel | ativo |
+| ROTA CRM | painel `crm`, `/admin/leads/[id]` | ativo |
+| ROTA Analytics | `src/lib/analytics`, painel `analytics` | ativo |
+
+Todos compartilham a metodologia versionada (`methodology_versions`); cada resultado guarda a versão de metodologia e de agente com que foi calculado.

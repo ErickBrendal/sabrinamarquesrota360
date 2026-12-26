@@ -2,7 +2,7 @@ import type { Answers, EngineResult, ModalityScore, PlanDay, RouteScore } from '
 
 // Plano inicial de 7 dias: ações simples, concretas e compatíveis com a disponibilidade.
 
-const PLANS: Record<string, [string, string][]> = {
+export const PLANS: Record<string, [string, string][]> = {
   LIVE: [
     ['Prepare o perfil', 'Bio com quem você ajuda, o que entrega e o horário da live. Fixe um vídeo de apresentação.'],
     ['Confira o acesso', 'Veja no app se o recurso LIVE está disponível e revise as regras de LIVE.'],

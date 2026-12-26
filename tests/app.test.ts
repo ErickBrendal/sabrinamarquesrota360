@@ -39,7 +39,7 @@ describe('Contato opcional (teste 14)', () => {
     const a = await repo.createSession({ methodologyVersion: '1.0.0', consentTextVersion: 'v' });
     const engine = runEngine(methodologyV1, PROFILES.especialista_ia);
     await repo.saveResult(a.id, a.token, { methodologyVersion: '1.0.0', agentVersion: 'x', engine, diagnostico: null, source: 'fallback', fallbackReason: null });
-    expect((await repo.getResult(a.id, a.token))?.engine.primary?.route).toBe('IA');
+    const eng = (await repo.getResult(a.id, a.token))!.engine; expect('primary' in eng ? eng.primary?.route : null).toBe('IA');
     expect((await repo.adminListLeads()).length).toBe(before);
   });
 });

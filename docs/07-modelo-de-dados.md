@@ -32,3 +32,22 @@ erDiagram
 | radar_sources / radar_events | hash das páginas e eventos de mudança | revisão humana |
 | api_usage | modelo, tokens, latência, fallback | custo e qualidade |
 | commercial_config | catálogo, preços, links | preço nulo = sob consulta |
+
+
+## Migração 0002 (evolução v2, somente aditiva)
+| Tabela / coluna | Conteúdo | Observações |
+|---|---|---|
+| leads.need, origin, route_interest, maturity | Qualificação da Sessão Zero | Sem dados sensíveis |
+| leads.owner, next_step, next_step_at, lost_reason | Gestão do pipeline | Motivo de perda obrigatório em "não convertido" |
+| leads.share_diagnosis, promo_consent | Consentimentos separados | Diagnóstico só visível com autorização |
+| leads.status | +8 etapas do pipeline v2 | Valores v1 continuam aceitos e são exibidos pelo equivalente |
+| lead_activities | Notas, contatos, tarefas e mudanças de status | Cascata ao excluir o lead |
+| events | Eventos de analytics | journey_id aleatório, is_demo, props filtradas; leitura só admin |
+| api_usage.agent_version, cost_usd | Observabilidade e custo da IA | Custo só com preço oficial configurado |
+| route_scores.readiness, ebook_score, methodology_schema | Avaliações v2 por rota | score = afinidade na v2 |
+| diagnostic_results.start_route | Rota para começar agora | — |
+| mission_progress | Missões iniciadas e concluídas | Por sessão |
+| checkins | Check-ins semanais e Quadro ROTA | Textos passam por remoção de contatos |
+| radar_events.workflow, region, summary, change_detected, routes_impacted, products_impacted, owner, published_at, effective_at, version | Fluxo editorial do Radar 360° | Aprovação só por admin |
+
+Todas as tabelas novas têm RLS habilitado, sem política para `anon`.

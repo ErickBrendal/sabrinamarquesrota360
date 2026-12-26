@@ -1,21 +1,39 @@
-# Casos de teste do briefing
+# Relatório de testes · v0.2.0 (26/12/2026)
 
-| # | Caso | Teste automatizado | Resultado |
-|---|---|---|---|
-| 1 | Iniciante sem nicho | engine.test "1." | CONTENT, nichos justificados |
-| 2 | Comunicativa, janelas | engine.test "2." | LIVE 89, janela no topo |
-| 3 | Jogador com PC | engine.test "3." | LIVE de jogos nas modalidades |
-| 4 | Shop com acesso | engine.test "4." | SHOP disponível |
-| 5 | Shop sem acesso | engine.test "5." | afinidade mantida, "depende de acesso" |
-| 6 | Especialista em IA | engine.test "6." | IA principal, tutoriais |
-| 7 | Tímida, sem aparecer | engine.test "7." | LIVE "não recomendado agora", formatos sem câmera |
-| 8 | Pouca disponibilidade | engine.test "8." | plano leve com pausa |
-| 9 | Batalhas | engine.test "9." | batalhas com respeito às regras |
-| 10 | Incompleto e contraditório | engine.test "10." | confiança baixa, perguntas pendentes |
-| 11 | Falha da OpenAI | ai.test "11." (sem chave, erro de rede, validação, sucesso) | fallback com motivo |
-| 12 | Manipulação do agente | ai.test "12." | dados removidos, scores inalterados |
-| 13 | Acesso a diagnóstico de terceiro | app.test "teste 13" + e2e | nulo / HTTP 404 |
-| 14 | Recusa de contato | app.test "teste 14" + e2e | resultado completo sem oportunidade; sem consentimento → 400 |
-| 15 | Menor de idade | engine.test "15." + e2e | fluxo protegido, sem rotas nem IA |
+## Executados neste ambiente
+| Tipo | Ferramenta | Resultado |
+|---|---|---|
+| Type checking | `npx tsc --noEmit` | sem erros |
+| Lint | `npx eslint src demo` | sem erros |
+| Unitários e integração | `npx vitest run` | **93/93** (motor v1 20, IA v1 12, app v1 14, motor v2 24, agente v2 + app v2 23) |
+| Build de produção | `npx next build` | ok, 31 rotas |
+| Ponta a ponta (API) | `scripts/e2e-local.mjs` contra `next start` | consentimento obrigatório (400), conclusão (200), terceiro (404), contato com/sem consentimento (200/400), rate limit (429), missão e check-in (200), evento (200), exclusão (200 → 404), menor protegido |
+| Ponta a ponta (navegador) | Playwright + Chrome, 390×844 e 1366×900 | diagnóstico completo pela interface (69 passos no perfil testado), resultado, mapa completo, Rota Viva, Semana da Vitrine, Academy, painel (CRM, oportunidade, Analytics); zero erro de console |
+| Responsividade | capturas em `docs/evidencias/` | celular e desktop conferidos |
 
-Extras: determinismo, desconhecido ≠ zero, HU03/HU04, faixas, schema strict, cifra, cookie, rate limit, radar (mudança, erro, domínios oficiais), validação de versões da metodologia.
+## Cobertura das histórias de usuário
+| US | Teste |
+|---|---|
+| US01 iniciante | engine-v2 "US01" (rota inicial, nichos, missão; empate técnico) |
+| US02 comunicadora | engine-v2 "US02" |
+| US03 reservada | engine-v2 "US03" |
+| US04 vendedora sem Shop | engine-v2 "US04" |
+| US05 sem interesse comercial | engine-v2 "US05" (acompanhamento não muda pontuação) + e2e (resultado sem contato) |
+| US06 recorrente | v2-agent-and-app "US06" (check-ins, missões, isolamento, exclusão) |
+| US07 mentor | v2-agent-and-app "US07" (sem autorização, sem diagnóstico) |
+| US08 administrador | validação de versões v2; versões publicadas imutáveis |
+| US09 falha da OpenAI | sem chave, timeout, limite de custo, validação, idempotência |
+| US10 segurança | isolamento por token (v1 e v2), e2e terceiro → 404 |
+| US11 privacidade | exclusão completa; minimização; política com finalidades separadas |
+| US12 analytics | funil com deduplicação e denominadores; demo separado |
+
+Também testados: empates, dados ausentes ("não sei" ≠ zero), respostas contraditórias, determinismo, menor de idade, missão nunca depende de recurso indisponível, migração somente aditiva, propriedades de eventos sem dado pessoal.
+
+## Não executados (e por quê)
+| Teste | Motivo |
+|---|---|
+| Navegador interno do TikTok, Safari iOS real, Android real | Exige aparelhos; detecção de navegador interno já implementada |
+| Leitor de tela (NVDA/VoiceOver) e auditoria WCAG 2.2 AA formal | Exige ferramenta e revisão humana; há rótulos ARIA, foco visível e alvos ≥ 44 px nos controles principais |
+| Supabase real (RLS em banco) | Sem projeto configurado; RLS revisado no SQL |
+| Chamada real à OpenAI | Sem chave neste ambiente; respostas simuladas nos testes |
+| Radar contra sites do TikTok | Rede deste ambiente bloqueia; testado com páginas simuladas |
