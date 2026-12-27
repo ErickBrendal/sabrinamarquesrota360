@@ -84,4 +84,5 @@ Passo a passo em `docs/23-participantes-e-acesso.md`: criar os dois usuários no
 - Supabase: projeto `rota-do-criador-360` (sa-east-1, plano gratuito), conectado à Vercel pela integração (variáveis injetadas automaticamente em Production e Preview).
 - Migrações aplicadas: 0001, 0002, 0003 e 0004 (ajustes do Security Advisor). Base de conhecimento (19 itens), fontes do Radar (25) e versões do agente carregadas.
 - Metodologia: o site usa a 2.0.0 embutida no código enquanto não houver versão ativa no banco (a publicação pelo painel grava a versão no banco).
-- Pendente: `ADMIN_EMAILS`, usuários do Erick e da Sabrina no Supabase Auth, `OPENAI_API_KEY`, `CRON_SECRET`.
+- Acesso: usuários do Erick e da Sabrina criados no Supabase Auth, registrados como admin em `staff` e listados em `ADMIN_EMAILS` (27/12/2026).
+- Pendente: `OPENAI_API_KEY` (cadastrada pelo Erick na Vercel) e `CRON_SECRET`.
