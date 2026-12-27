@@ -14,6 +14,8 @@ export const env = {
   tokenEncryptionKey: process.env.TOKEN_ENCRYPTION_KEY ?? '',
   adminDevToken: process.env.ADMIN_DEV_TOKEN ?? '',
   appUrl: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
+  /** Únicos e-mails com acesso ao painel (Erick e Sabrina). Separados por vírgula. Sem lista em produção = ninguém entra. */
+  adminEmails: (process.env.ADMIN_EMAILS ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean),
 };
 
 export const flags = {

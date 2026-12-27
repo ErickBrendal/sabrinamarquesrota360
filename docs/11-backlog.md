@@ -13,6 +13,9 @@
 | P0 | Credenciais e deploy (Supabase, OpenAI, Vercel); backup antes da migração 0002 |
 | P0 | Revisão jurídica: privacidade (finalidades, transferência internacional), termos, encarregado |
 | P0 | Teste manual em Android, iOS e navegador interno do TikTok; auditoria WCAG 2.2 AA |
+| P0 | Configurar acesso: usuários do Erick e da Sabrina no Supabase Auth + `ADMIN_EMAILS` (docs/23) |
+| P1 | Aviso à equipe a cada novo cadastro de participante |
+| P2 | Área do aluno (login do participante) |
 | P1 | Rate limit distribuído (Upstash Redis) |
 | P1 | Job de expurgo após 180 dias |
 | P1 | Notificação de novo contato para a equipe (e-mail transacional) |

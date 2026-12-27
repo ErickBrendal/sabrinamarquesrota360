@@ -268,6 +268,7 @@ export function ResultV2({ api, onRestart, data, siteUrl }: { api: DiagnosticApi
       <p className="rounded-xl border border-line p-4 text-xs text-mist/60">{d.aviso}</p>
 
       <SessaoZero api={api} need={need} />
+      <p className="text-center text-sm text-mist/70">Quer entrar para a mentoria? <a href={api.mode === 'demo' ? '#cadastro' : '/cadastro'} className="text-sun underline">Faça seu cadastro de participante</a> e vincule este resultado.</p>
 
       <div className="flex flex-wrap gap-4 pt-2 text-sm text-mist/60">
         <button className="underline" onClick={onRestart}>Refazer diagnóstico</button>
