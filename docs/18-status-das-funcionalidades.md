@@ -37,3 +37,15 @@ Legenda: ✅ Implementado e testado · 🟡 Implementado parcialmente · ⛔ Nã
 | 31 | Login Kit do TikTok (dados verificados) | 🔒 | aprovação do app no TikTok for Developers |
 | 32 | Testes E2E automatizados no CI com navegador | 🟡 | roteiro Playwright usado localmente; falta pipeline de CI |
 | 33 | Deploy em produção | 🔒 | por decisão do responsável (publicação manual) |
+
+
+## Adicionado em 27/12/2026 · participantes e acesso restrito
+| Item | Status | Evidência |
+|---|---|---|
+| Cadastro público de participantes (`/cadastro`) | Implementado e testado | tests/participants.test.ts; e2e (200, 400 sem consentimento, 429 no limite); captura no celular |
+| Sessão Zero alimenta a lista de participantes | Implementado | api/diagnostico/contato |
+| CRM de participantes com 7 status, ativação como cliente, responsável, próximo passo, histórico, busca, filtros, CSV, exclusão | Implementado e testado | tests/participants.test.ts; Playwright no painel |
+| Acesso só para Erick e Sabrina (`ADMIN_EMAILS` + Supabase Auth; fechado em produção sem a lista) | Implementado e testado | testes de acesso; e2e: export 401, detalhe redireciona sem login |
+| Migração 0003 com RLS | Implementado; **requer aplicação no Supabase** | teste estático da migração |
+| Configurar usuários e `ADMIN_EMAILS` | **Requer ação humana** | docs/23 |
+| Login do participante (área do aluno) | Não implementado | backlog |

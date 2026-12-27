@@ -15,6 +15,7 @@ export default function Page() {
           <tr><td>4. Compartilhar o diagnóstico com a equipe</td><td>Seu resultado</td><td>Consentimento específico</td><td>Opcional, no pedido de contato</td></tr>
           <tr><td>5. Comunicação promocional</td><td>Canal de contato</td><td>Consentimento específico</td><td>Opcional, desmarcado por padrão</td></tr>
           <tr><td>6. Métricas de uso</td><td>Eventos sem dados pessoais (etapa, dispositivo, origem)</td><td>Legítimo interesse (a validar)</td><td>Durante a navegação</td></tr>
+          <tr><td>7. Cadastro de participante e gestão da mentoria</td><td>Nome, e-mail, WhatsApp e @ do TikTok (opcionais), momento, objetivo e interesse; se virar cliente, plano, turma e datas</td><td>Consentimento; execução de contrato para clientes (a validar)</td><td>Só se você se cadastrar em “Quero participar”. Visível apenas para Sabrina e Erick</td></tr>
         </tbody>
       </table></div>
       <h2>Inteligência artificial e fornecedores</h2>

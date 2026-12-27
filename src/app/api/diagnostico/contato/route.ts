@@ -5,6 +5,7 @@ import { CONSENT_CONTACT_VERSION, CONSENT_PROMO_VERSION, CONSENT_SHARE_VERSION }
 import { startRouteOf, isV2 } from '@/lib/rota/compat';
 import { bad, limited, noStore, visitor } from '@/lib/http/session';
 import { trackServerEvent } from '@/lib/analytics/server';
+import { getParticipants } from '@/lib/participants/repo';
 
 // Sessão Zero: contato OPCIONAL, pedido só depois do resultado completo.
 // Quatro autorizações separadas: diagnóstico (já dada), contato, compartilhar o diagnóstico com a equipe, comunicação promocional.
@@ -42,6 +43,13 @@ export async function POST(req: Request) {
   });
   if (!ok) return bad('Não foi possível registrar', 400);
   await repo.audit('visitor', 'lead.create', 'lead', undefined, { channel: d.preferredChannel, share: d.shareDiagnosis });
+  // Quem pediu contato com e-mail entra também na lista de participantes (como interessado).
+  if (d.email) {
+    await getParticipants().upsertFromSignup({
+      name: d.firstName, email: d.email, whatsapp: d.whatsapp || null, tiktok: null, stage: null, goal: null, interest: d.interest === 'mentoria' || d.interest === 'consultoria' ? d.interest : 'mentoria',
+      heardFrom: 'diagnostico', message: null, origin: 'sessao_zero', sessionId: v.id, shareDiagnosis: d.shareDiagnosis, promoConsent: d.promoConsent, consentVersion: CONSENT_CONTACT_VERSION,
+    }).catch(() => undefined);
+  }
   await trackServerEvent(req, { name: 'contact_requested', sessionId: v.id, route: startRouteOf(result.engine), methodologyVersion: result.methodologyVersion });
   return NextResponse.json({ ok: true }, { headers: noStore });
 }

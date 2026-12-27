@@ -16,7 +16,7 @@ o usuário recebe a explicação automática do próprio motor.
 npm install
 cp .env.example .env.local      # tudo pode ficar vazio no início
 npm run dev                     # http://localhost:3000
-npm test                        # 93 testes (motores v1 e v2, agentes, segurança, analytics, radar)
+npm test                        # 110 testes (motores v1 e v2, agentes, participantes, acesso, segurança, analytics, radar)
 npx tsc --noEmit; npx eslint src demo; npm run build
 ```
 Sem Supabase, o app usa um banco **em memória** (dados somem ao reiniciar). Sem `OPENAI_API_KEY`, o resultado usa a explicação automática.
@@ -62,4 +62,5 @@ demo/                                demonstração estática (mesmos componente
 | 07-modelo-de-dados · 16-catalogo-eventos | Dicionário de dados e eventos de analytics |
 | 09-seguranca · 12-testes · 22-decisoes-tecnicas | Segurança, relatório de testes, ADRs |
 | 10-guia-de-manutencao · 11-backlog | Operação, backlog e roadmap 30/60/90 |
+| 23-participantes-e-acesso | Cadastro de participantes, CRM de clientes e acesso só de Erick e Sabrina |
 | evidencias/ | Capturas de tela (celular e desktop) |

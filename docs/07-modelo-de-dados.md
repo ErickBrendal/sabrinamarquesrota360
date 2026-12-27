@@ -51,3 +51,10 @@ erDiagram
 | radar_events.workflow, region, summary, change_detected, routes_impacted, products_impacted, owner, published_at, effective_at, version | Fluxo editorial do Radar 360° | Aprovação só por admin |
 
 Todas as tabelas novas têm RLS habilitado, sem política para `anon`.
+
+
+## Migração 0003 (participantes, somente aditiva)
+| Tabela | Conteúdo | Observações |
+|---|---|---|
+| participants | Cadastro (nome, e-mail único, WhatsApp, @ TikTok, momento, objetivo, interesse, origem), consentimentos, status do CRM, responsável, próximo passo, plano, turma, início/término, quem ativou, motivo | RLS; só administradores. Sem CPF, endereço, documentos ou senha |
+| participant_activities | Histórico: cadastro, status, ativação, contatos e notas | Cascata ao excluir o participante |

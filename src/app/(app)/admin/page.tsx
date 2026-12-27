@@ -12,6 +12,9 @@ import { methodologyV2 } from '@/lib/rota/v2/methodology.v2';
 import { getOffers } from '@/lib/commercial/offers';
 import { methodologyV1 } from '@/lib/rota/methodology.v1';
 import { KB_SEED } from '@/lib/kb/seed';
+import { getParticipants } from '@/lib/participants/repo';
+import { filterParticipants, OWNERS, PARTICIPANT_STATUS, summarize } from '@/lib/participants/types';
+import { ParticipantsBoard } from '@/components/participants/Board';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Painel', robots: { index: false } };
@@ -22,11 +25,11 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   const staff = await requireStaff();
   if (!staff) return <section className="wrap py-16"><AdminLogin supabaseUrl={env.supabaseUrl} anonKey={env.supabaseAnon} devMode={flags.devAdmin} /></section>;
   const sp = await searchParams;
-  const tab = sp.tab ?? 'visao';
+  const tab = sp.tab ?? 'participantes';
   const repo = getRepo();
   return (
     <section className="wrap py-10">
-      <PageHeader eyebrow="Rota do Criador 360°" title="Painel da equipe" actions={<>
+      <PageHeader eyebrow="Rota do Criador 360°" title={`Olá, ${staff.name}`} description="Área restrita aos administradores (Erick e Sabrina)." actions={<>
         {staff.dev && <Badge tone="sun">modo desenvolvimento</Badge>}
         <Badge>banco: {repo.kind === 'memory' ? 'memória (local)' : 'Supabase'}</Badge>
         <Badge>IA: {flags.ai ? 'ativa' : 'desligada (explicação automática)'}</Badge>
@@ -34,6 +37,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
       </>} />
       <div className="mt-6"><Tabs items={ADMIN_TABS} active={tab} hrefFor={(k) => `/admin?tab=${k}`} /></div>
       <div className="mt-8">
+        {tab === 'participantes' && <Participants sp={sp} />}
         {tab === 'visao' && <Overview />}
         {tab === 'analytics' && <Analytics sp={sp} />}
         {tab === 'diagnosticos' && <Diagnostics />}
@@ -44,6 +48,25 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
         {tab === 'comercial' && <Commercial />}
       </div>
     </section>
+  );
+}
+
+async function Participants({ sp }: { sp: Record<string, string | undefined> }) {
+  const all = await getParticipants().list();
+  const list = filterParticipants(all, { q: sp.q, status: sp.status, owner: sp.resp });
+  const href = (k: string, v: string) => { const n = new URLSearchParams({ tab: 'participantes', ...Object.fromEntries(Object.entries(sp).filter(([, x]) => x)) as Record<string, string> }); if (v) n.set(k, v); else n.delete(k); return `/admin?${n}`; };
+  const pill = (on: boolean) => `rounded-full border px-3 py-1 text-sm ${on ? 'border-sun bg-sun/10 text-sun' : 'border-line text-mist/80'}`;
+  return (
+    <ParticipantsBoard list={list} summary={summarize(all)} linkFor={(id) => `/admin/participantes/${id}`} view={sp.ver === 'lista' ? 'lista' : 'quadro'} viewHref={(v) => href('ver', v === 'quadro' ? '' : v)}
+      toolbar={<>
+        <form action="/admin" className="flex gap-2"><input type="hidden" name="tab" value="participantes" />{sp.ver && <input type="hidden" name="ver" value={sp.ver} />}
+          <input name="q" defaultValue={sp.q ?? ''} placeholder="Buscar nome, e-mail, @ ou turma" className="field !w-64 !py-2" aria-label="Buscar participante" /><button className="btn-ghost !py-2">Buscar</button></form>
+        <Link href={href('status', '')} className={pill(!sp.status)}>Todos</Link>
+        {PARTICIPANT_STATUS.map(([k, l]) => <Link key={k} href={href('status', k)} className={pill(sp.status === k)}>{l}</Link>)}
+        <span className="mx-1 text-mist/30">|</span>
+        {OWNERS.map((o) => <Link key={o} href={href('resp', sp.resp === o ? '' : o)} className={pill(sp.resp === o)}>Com {o}</Link>)}
+        <a className="btn-ghost !py-2" href="/api/admin/participantes">Exportar CSV</a>
+      </>} />
   );
 }
 
