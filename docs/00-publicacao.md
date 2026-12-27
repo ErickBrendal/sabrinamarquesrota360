@@ -30,7 +30,7 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 
 ## 3. Supabase
 1. Criar projeto (região São Paulo).
-2. **Backup** (Database → Backups) antes de qualquer migração. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql`, depois `0002_rota360_evolucao_v2.sql` (somente aditiva) e por fim `supabase/seed.sql` (metodologia 2.0.0 ativa, 1.0.0 arquivada). Aplique primeiro em um projeto de homologação.
+2. **Backup** (Database → Backups) antes de qualquer migração. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql`, depois `0002_rota360_evolucao_v2.sql` e `0003_rota360_participantes.sql` (somente aditivas) e por fim `supabase/seed.sql` (metodologia 2.0.0 ativa, 1.0.0 arquivada). Aplique primeiro em um projeto de homologação.
 3. Rodar o **Security Advisor** do Supabase.
 4. Authentication → criar os usuários da equipe; inserir em `public.staff` (`role` = `admin` ou `mentor`).
 
@@ -48,6 +48,7 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 | OPENAI_API_KEY | todos (secreta) | recomendada |
 | OPENAI_MODEL | todos | opcional (gpt-5-mini) |
 | CRON_SECRET | Production (secreta) | sim, para o Radar |
+| ADMIN_EMAILS | todos (secreta não é preciso) | **sim**: e-mails do Erick e da Sabrina; sem ela ninguém entra no painel |
 | AI_DAILY_LIMIT / AI_MONTHLY_LIMIT | todos | recomendado (padrão 300 / 5000) |
 | OPENAI_PRICE_INPUT_PER_1M / OPENAI_PRICE_OUTPUT_PER_1M | todos | para o painel calcular custo (valores da tabela oficial vigente) |
 | ROTA_VIVA | Preview: 1 · Production: quando aprovado | não |
@@ -74,3 +75,7 @@ git add -A; git commit -m "feat(escopo): descrição"
 git push -u origin feature/nome-da-mudanca
 # PR para develop → Preview na Vercel → PR develop → main
 ```
+
+
+## Acesso ao painel (Erick e Sabrina)
+Passo a passo em `docs/23-participantes-e-acesso.md`: criar os dois usuários no Supabase Auth, desligar novos cadastros de conta, definir `ADMIN_EMAILS` na Vercel.
