@@ -202,6 +202,7 @@ export function FinalCtaFaces() {
           <h2 className="h2 mx-auto mt-8 max-w-2xl">{SITE.slogan}</h2>
           <p className="lead mx-auto mt-4 max-w-xl">Você não precisa dominar tudo para começar. Descubra qual rota faz sentido agora.</p>
           <Link href="/diagnostico" className="btn-sun mt-8 !px-8 !py-4 !text-base">Descobrir minha rota gratuitamente →</Link>
+          <p className="mt-4 text-sm text-mist/70">Já quer fazer parte da mentoria? <Link href="/cadastro" className="text-sun underline">Faça seu cadastro</Link>.</p>
           <p className="mt-3 text-sm text-mist/60">Sem obrigação de contratar a mentoria.</p>
           <p className="mt-4 text-xs text-mist/50">{SITE.disclaimer}</p>
         </div>
