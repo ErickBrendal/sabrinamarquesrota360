@@ -78,7 +78,7 @@ export function PixForm({ pix, price }: { pix: PixConfig | null; price: number }
     <div className="grid gap-4 md:grid-cols-2">
       <form className="card grid gap-3 text-sm" onSubmit={(e) => { e.preventDefault(); run(() => savePixConfig(f), 'Pix salvo. Novos pedidos já usam esta chave.'); }}>
         <h2 className="font-semibold">Recebimento Pix</h2>
-        <p className="text-xs text-mist/60">Usado para gerar o QR Code e o Pix copia-e-cola com o valor e o código de cada pedido. Use uma chave de quem vai receber (CPF/CNPJ, e-mail, telefone ou aleatória). A confirmação do pagamento é manual, aqui no painel.</p>
+        <p className="text-xs text-mist/60">Usado para gerar o QR Code e o Pix copia-e-cola com o valor e o código de cada pedido. Atenção: a chave aparece para o comprador dentro do Pix copia-e-cola e do QR Code. Use uma <b>chave aleatória</b> (crie no app do banco) — não use CPF nem telefone pessoal. A confirmação do pagamento é manual, aqui no painel.</p>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Chave Pix</span><input className="field" value={f.chave} onChange={(e) => setF({ ...f, chave: e.target.value })} maxLength={77} /></label>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Nome do recebedor (até 25)</span><input className="field" value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} maxLength={25} /></label>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Cidade (até 15)</span><input className="field" value={f.cidade} onChange={(e) => setF({ ...f, cidade: e.target.value })} maxLength={15} /></label>
