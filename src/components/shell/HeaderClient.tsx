@@ -42,7 +42,7 @@ export function MobileMenu() {
 }
 
 /** Barra fixa no rodapé do celular, depois que a pessoa passa do primeiro botão. */
-const NO_STICKY = [...NO_CTA, '/cadastro', '/privacidade', '/termos'];
+const NO_STICKY = [...NO_CTA, '/cadastro', '/analise-perfil', '/ebook', '/privacidade', '/termos'];
 export function StickyCta() {
   const p = usePathname() ?? '/';
   const [show, setShow] = useState(false);

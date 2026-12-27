@@ -30,7 +30,7 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 
 ## 3. Supabase
 1. Criar projeto (região São Paulo).
-2. **Backup** (Database → Backups) antes de qualquer migração. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql`, depois `0002_rota360_evolucao_v2.sql` e `0003_rota360_participantes.sql` (somente aditivas) e por fim `supabase/seed.sql` (metodologia 2.0.0 ativa, 1.0.0 arquivada). Aplique primeiro em um projeto de homologação.
+2. **Backup** (Database → Backups) antes de qualquer migração. SQL Editor: rodar `supabase/migrations/0001_rota360_init.sql`, depois `0002_rota360_evolucao_v2.sql` e `0003_rota360_participantes.sql`, `0004_rota360_hardening.sql` e `0005_rota360_consultoria.sql` (somente aditivas) e por fim `supabase/seed.sql` (metodologia 2.0.0 ativa, 1.0.0 arquivada). Aplique primeiro em um projeto de homologação.
 3. Rodar o **Security Advisor** do Supabase.
 4. Authentication → criar os usuários da equipe; inserir em `public.staff` (`role` = `admin` ou `mentor`).
 

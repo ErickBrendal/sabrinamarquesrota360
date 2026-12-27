@@ -39,6 +39,7 @@ export const INTERESTS = [
   ['semana_vitrine', 'Quero a Semana da Vitrine'],
   ['consultoria', 'Quero uma consultoria'],
   ['materiais', 'Quero o e-book ou os cursos'],
+  ['analise_perfil', 'Quero a análise de perfil'],
   ['novidades', 'Por enquanto, só quero novidades'],
 ] as const;
 export const HEARD_FROM = [

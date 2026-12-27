@@ -135,13 +135,12 @@ export function RadarSection({ lastCheck = '22/12/2026' }: { lastCheck?: string 
 }
 
 export const FAQ = [
-  ['O diagnóstico é gratuito mesmo?', 'Sim. Você recebe o mapa completo das seis rotas e um plano de 7 dias sem pagar nada e sem precisar deixar contato.'],
-  ['Vocês acessam minha conta do TikTok?', 'Não. O diagnóstico usa só o que você responde. Se a conexão oficial com o TikTok estiver disponível, ela é opcional e exige sua autorização.'],
-  ['Existe garantia de crescimento?', 'Não. Ninguém pode garantir seguidores, presentes, vendas ou renda. O método organiza testes e decisões com base em evidências.'],
-  ['Menores de 18 anos podem participar?', 'Lives, presentes e TikTok Shop são recursos para adultos. Para menores, o diagnóstico não recomenda essas rotas e orienta a conversar com um responsável.'],
-  ['Para que servem meus dados?', 'Para gerar seu diagnóstico. Contato só é pedido no final, se você quiser falar com a equipe. Você pode apagar tudo quando quiser.'],
-  ['Quanto tempo leva?', 'Depende das suas respostas: algumas perguntas só aparecem quando fazem sentido. Você pode parar e continuar depois. Vamos publicar o tempo médio quando tivermos medições reais.'],
-  ['A pontuação é uma previsão de sucesso?', 'Não. São indicadores autorais de orientação da metodologia ROTA, não probabilidades de sucesso nem avaliação científica.'],
+  ['Qual a diferença entre a Bússola e a Análise de Perfil?', 'A Bússola é gratuita e automática: em poucos minutos mostra sua rota, primeira missão e plano de 7 dias. A Análise de Perfil é avaliada pessoalmente por Sabrina e Erick, que voltam com direcionamento de nicho, formato de LIVE e monetização.'],
+  ['Como funciona a compra do e-book?', 'Você informa nome e e-mail, recebe um Pix com o valor e o código do pedido e paga no app do seu banco. Assim que a equipe confirma o pagamento, o PDF é enviado para o seu e-mail.'],
+  ['O que a ROTA IA faz com o que eu escrevo?', 'Ela responde dúvidas sobre o método e indica o próximo passo. A conversa não é gravada pelo site e não deve conter dados pessoais. A IA não muda pontuações nem promete resultados.'],
+  ['Vocês acessam minha conta do TikTok?', 'Não. Usamos só o que você responde e o que é público no seu perfil. Um link de perfil não é auditoria da conta, e nunca pedimos senha.'],
+  ['Existe garantia de crescimento?', 'Não. Ninguém pode garantir seguidores, presentes, vendas ou renda. O método organiza testes e decisões com base em evidências e nas regras oficiais.'],
+  ['Menores de 18 anos podem participar?', 'Lives, presentes e TikTok Shop são recursos para adultos. Para menores, orientamos conteúdo com apoio de um responsável e não recomendamos essas rotas.'],
 ];
 
 export function FaqSection() {
@@ -171,7 +170,7 @@ export function FinalCta() {
   );
 }
 
-export function OfferCards({ offers, kind }: { offers: Offer[]; kind: Offer['kind'] }) {
+export function OfferCards({ offers, kind, ebookPrice }: { offers: Offer[]; kind: Offer['kind']; ebookPrice?: number }) {
   const list = offers.filter((o) => o.kind === kind);
   return (
     <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -184,8 +183,9 @@ export function OfferCards({ offers, kind }: { offers: Offer[]; kind: Offer['kin
           <p className="mt-2 text-sm text-mist/70">{o.summary}</p>
           <ul className="mt-4 space-y-1 text-sm text-mist/80">{o.includes.map((x) => <li key={x}>• {x}</li>)}</ul>
           <div className="mt-auto flex items-center justify-between pt-6">
-            <span className="text-sm font-semibold text-sun">{o.price ? o.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Valor sob consulta'}</span>
-            {!o.available ? <span className="chip">Em breve</span>
+            <span className="text-sm font-semibold text-sun">{o.id === 'ebook-rota' && ebookPrice ? `${ebookPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} no Pix` : o.price ? o.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Valor sob consulta'}</span>
+            {o.id === 'ebook-rota' && ebookPrice ? <Link href="/ebook" className="btn-sun !py-2">Comprar no Pix</Link>
+              : !o.available ? <span className="chip">Em breve</span>
               : o.checkoutUrl ? <a href={o.checkoutUrl} className="btn-sun !py-2" rel="noopener noreferrer" target="_blank">Quero este</a>
               : <Link href={`/cadastro?oferta=${o.id}`} className="btn-sun !py-2">Tenho interesse</Link>}
           </div>
