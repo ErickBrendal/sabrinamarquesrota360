@@ -30,7 +30,7 @@ export async function diagnose(answers: Answers, engine: EngineResult, kbAll: Kb
 
   const key = process.env.OPENAI_API_KEY;
   if (!key) return fb('sem_chave');
-  const model = process.env.OPENAI_MODEL ?? 'gpt-5-mini';
+  const model = process.env.OPENAI_MODEL ?? 'gpt-6.1-terra';
   const client = new OpenAI({ apiKey: key, timeout: TIMEOUT_MS, maxRetries: 1 });
 
   const input = {

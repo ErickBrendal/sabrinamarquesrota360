@@ -6,7 +6,7 @@ export const env = {
   supabaseAnon: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '',
   supabaseService: process.env.SUPABASE_SERVICE_ROLE_KEY ?? '',
   openaiKey: process.env.OPENAI_API_KEY ?? '',
-  openaiModel: process.env.OPENAI_MODEL ?? 'gpt-5-mini',
+  openaiModel: process.env.OPENAI_MODEL ?? 'gpt-6.1-terra',
   cronSecret: process.env.CRON_SECRET ?? '',
   tiktokClientKey: process.env.TIKTOK_CLIENT_KEY ?? '',
   tiktokClientSecret: process.env.TIKTOK_CLIENT_SECRET ?? '',
