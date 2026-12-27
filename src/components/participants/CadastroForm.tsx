@@ -20,8 +20,8 @@ function Choice({ name, options, value, onChange, cols = 2 }: { name: string; op
   );
 }
 
-export function CadastroForm({ submit = postCadastro, demo = false }: { submit?: CadastroSubmit; demo?: boolean }) {
-  const [f, setF] = useState({ name: '', email: '', whatsapp: '', tiktok: '', stage: '', goal: '', interest: 'mentoria', heardFrom: '', message: '', website: '' });
+export function CadastroForm({ submit = postCadastro, demo = false, initialInterest = 'mentoria' }: { submit?: CadastroSubmit; demo?: boolean; initialInterest?: string }) {
+  const [f, setF] = useState({ name: '', email: '', whatsapp: '', tiktok: '', stage: '', goal: '', interest: initialInterest, heardFrom: '', message: '', website: '' });
   const [consent, setConsent] = useState(false); const [promo, setPromo] = useState(false); const [share, setShare] = useState(false);
   const [err, setErr] = useState(''); const [sending, setSending] = useState(false); const [done, setDone] = useState<null | { linked: boolean }>(null);
   const set = (k: keyof typeof f) => (v: string) => setF((x) => ({ ...x, [k]: v }));

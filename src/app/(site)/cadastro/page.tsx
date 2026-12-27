@@ -1,8 +1,12 @@
 import { CadastroForm } from '@/components/participants/CadastroForm';
+import { INTERESTS, OFFER_TO_INTEREST } from '@/lib/participants/types';
 
 export const metadata = { title: 'Quero participar', description: 'Cadastre-se para participar da mentoria Rota do Criador 360° com Sabrina Marques e Erick Almeida.' };
 
-export default function Page() {
+export default async function Page({ searchParams }: { searchParams: Promise<{ oferta?: string; interesse?: string }> }) {
+  const sp = await searchParams;
+  const pre = OFFER_TO_INTEREST[sp.oferta ?? ''] ?? sp.interesse;
+  const initialInterest = INTERESTS.some(([k]) => k === pre) ? pre! : 'mentoria';
   return (
     <section className="wrap grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
       <div>
@@ -14,7 +18,7 @@ export default function Page() {
         </ul>
         <p className="mt-6 text-sm text-mist/60">Ainda não sabe por onde começar? <a href="/diagnostico" className="text-lilac underline">Faça antes a Bússola do Criador</a>, gratuita.</p>
       </div>
-      <CadastroForm />
+      <CadastroForm initialInterest={initialInterest} />
     </section>
   );
 }
