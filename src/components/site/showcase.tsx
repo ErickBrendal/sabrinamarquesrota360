@@ -34,10 +34,11 @@ export function Hero() {
           </div>
           <h1 className="h1 mt-6">Descubra qual caminho faz sentido para você <span className="text-sun">no TikTok.</span></h1>
           <p className="lead mt-6 max-w-xl">Encontre seu nicho, conheça seu potencial para lives, conteúdo ou vendas e receba um plano personalizado para começar.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/diagnostico" className="btn-sun !px-7 !py-4 !text-base">Descobrir minha rota gratuitamente →</Link>
-            <span className="text-sm text-mist/60">Sem obrigação de contratar a mentoria.</span>
+            <Link href="/analise-perfil" className="btn-ghost !py-4">Pedir análise de perfil</Link>
           </div>
+          <p className="mt-3 text-sm text-mist/60">Sem obrigação de contratar a mentoria.</p>
           <div className="mt-8 flex items-center gap-4">
             <div className="flex shrink-0 -space-x-3">
               <img src={asset('brand/sabrina-rota.webp')} alt="" className="h-12 w-12 rounded-full ring-2 ring-night" />
@@ -90,7 +91,7 @@ export function Founders() {
   return (
     <section className="wrap py-20">
       <p className="eyebrow">Quem está por trás</p>
-      <h2 className="h2 mt-3 max-w-3xl">Uma criadora que vive o TikTok todos os dias. Um especialista em dados e IA ao lado dela.</h2>
+      <h2 className="h2 mt-3 max-w-3xl">Prática de quem está ao vivo todos os dias. Método e tecnologia de quem trabalha com dados.</h2>
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <article className="group relative overflow-hidden rounded-3xl border border-line bg-deep">
           <div className="grid sm:grid-cols-[1fr_1.1fr]">
@@ -101,7 +102,7 @@ export function Founders() {
             <div className="relative p-7 sm:p-9">
               <p className="text-sm font-semibold text-sun">Idealizadora</p>
               <h3 className="mt-1 text-3xl font-bold">Sabrina Marques</h3>
-              <p className="mt-4 text-mist/80">Streamer no TikTok, ao vivo todos os dias. Ensina criadores a fazer lives, liberar a vitrine e vender com responsabilidade.</p>
+              <p className="mt-4 text-mist/80">Criadora e streamer no TikTok, ao vivo todos os dias das 19h às 22h30. Ensina na prática a fazer lives, liberar a vitrine e vender com responsabilidade — o que funciona ela testa antes na própria conta.</p>
               <blockquote className="mt-6 border-l-2 border-sun pl-4 text-lg font-medium leading-snug">Idealizou a Rota do Criador 360° para ajudar cada criador a decidir por onde começar.</blockquote>
               <div className="mt-6 flex flex-wrap gap-2"><span className="chip">LIVE</span><span className="chip">TikTok Shop</span><span className="chip">Semana da Vitrine</span></div>
             </div>
@@ -111,10 +112,10 @@ export function Founders() {
           <img src={asset('brand/papotech-waves.jpg')} alt="" className="absolute inset-x-0 bottom-0 h-2/3 w-full object-cover opacity-70" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a24] via-[#0d0a24]/70 to-transparent" />
           <div className="relative flex h-full flex-col p-7 sm:p-9">
-            <img src={asset('brand/papotech.jpg')} alt="Erick Almeida no perfil Papo Tech" className="h-28 w-28 rounded-full border-2 border-lilac object-cover shadow-[0_0_50px_-5px_rgba(189,155,255,.7)]" />
+            <img src={asset('brand/erick-rota.webp')} alt="Erick Almeida, Papo Tech" className="h-32 w-32 rounded-full shadow-[0_0_50px_-5px_rgba(189,155,255,.7)]" />
             <p className="mt-6 text-sm font-semibold text-lilac">Tecnologia e IA · Papo Tech</p>
             <h3 className="mt-1 text-3xl font-bold">Erick Almeida</h3>
-            <p className="mt-4 text-mist/80">Especialista em CRM, dados e inteligência artificial. Convidado por Sabrina para cuidar da tecnologia da ROTA: a Bússola, os indicadores e o uso responsável de IA.</p>
+            <p className="mt-4 text-mist/80">Especialista em CRM, dados e inteligência artificial, à frente do Papo Tech. Construiu a tecnologia da ROTA: a Bússola, a ROTA IA, o Radar de diretrizes e o painel que acompanha cada mentorado.</p>
             <div className="mt-auto flex flex-wrap gap-2 pt-6"><span className="chip">Rota IA</span><span className="chip">Dados</span><span className="chip">Automação</span></div>
           </div>
         </article>

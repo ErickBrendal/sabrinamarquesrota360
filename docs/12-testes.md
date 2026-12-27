@@ -5,7 +5,7 @@
 |---|---|---|
 | Type checking | `npx tsc --noEmit` | sem erros |
 | Lint | `npx eslint src demo` | sem erros |
-| Unitários e integração | `npx vitest run` | **110/110** (motor v1 20, IA v1 12, app v1 14, motor v2 24, agente v2 + app v2 23, participantes e acesso 17) |
+| Unitários e integração | `npx vitest run` | **127/127** (motor v1 20, IA v1 12, app v1 14, motor v2 24, agente v2 + app v2 23, participantes e acesso 17, consultoria 17) |
 | Build de produção | `npx next build` | ok, 31 rotas |
 | Ponta a ponta (API) | `scripts/e2e-local.mjs` contra `next start` | consentimento obrigatório (400), conclusão (200), terceiro (404), contato com/sem consentimento (200/400), rate limit (429), missão e check-in (200), evento (200), exclusão (200 → 404), menor protegido |
 | Ponta a ponta (navegador) | Playwright + Chrome, 390×844 e 1366×900 | diagnóstico completo pela interface (69 passos no perfil testado), resultado, mapa completo, Rota Viva, Semana da Vitrine, Academy, painel (CRM, oportunidade, Analytics); zero erro de console |
