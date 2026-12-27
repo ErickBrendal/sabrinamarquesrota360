@@ -138,7 +138,7 @@ export function LiveWeek() {
     <section className="relative overflow-hidden py-20">
       <div className="glow absolute -left-40 top-10 -z-10 h-[40rem] w-[40rem]" />
       <div className="wrap grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
           <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-lilac/40 to-sun/30 blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border-4 border-deep shadow-2xl">
             <img src={asset('brand/sabrina-live.jpg')} alt="Chamada da live de interação da Sabrina" className="w-full" />
@@ -151,8 +151,8 @@ export function LiveWeek() {
           <p className="lead mt-4">O cronograma que a Sabrina já usa nos stories vira a porta de entrada da Rota SHOP: sete dias para sair do zero e abrir a vitrine com segurança.</p>
           <ol className="mt-8 grid gap-2">
             {WEEK.map(([d, t], i) => (
-              <li key={d} className={`flex items-center gap-4 rounded-2xl border px-4 py-3 ${i < 5 ? 'border-line bg-deep' : 'border-dashed border-line/70'}`}>
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${i < 5 ? 'bg-sun text-night' : 'bg-night text-mist/60'}`}>{d}</span>
+              <li key={d} className={`flex items-center gap-3 rounded-2xl border px-3 py-2 text-sm sm:gap-4 sm:px-4 sm:py-3 sm:text-base ${i < 5 ? 'border-line bg-deep' : 'border-dashed border-line/70'}`}>
+                <span className={`flex h-9 w-9 shrink-0 sm:h-11 sm:w-11 items-center justify-center rounded-xl text-xs font-extrabold ${i < 5 ? 'bg-sun text-night' : 'bg-night text-mist/60'}`}>{d}</span>
                 <span className="font-medium">{t}</span>
                 <span className="ml-auto hidden text-xs text-mist/50 sm:inline">+ LIVE</span>
               </li>
@@ -176,7 +176,7 @@ export function Dial() {
             <p className="lead mt-4">A Bússola avalia três coisas em cada rota: <strong className="text-mist">afinidade</strong> (combina com você), <strong className="text-mist">prontidão</strong> (dá para executar agora) e <strong className="text-mist">acesso</strong> (o recurso existe para a sua conta). Regras fixas e versionadas: a mesma resposta dá sempre o mesmo resultado.</p>
             <Link href="/diagnostico" className="btn-ghost mt-8">Descobrir minha rota gratuitamente</Link>
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-xs">
+          <div className="relative mx-auto hidden aspect-square w-full max-w-xs md:block">
             <TickRing className="absolute inset-0 animate-orbit-rev" />
             <div className="absolute inset-[18%] flex items-center justify-center rounded-full border border-lilac/40 bg-night">
               <div className="animate-needle"><Compass size={130} /></div>
@@ -224,8 +224,9 @@ export function Benefits() {
     <section className="wrap py-16">
       <p className="eyebrow">O que você recebe de graça</p>
       <h2 className="h2 mt-3 max-w-2xl">Um diagnóstico que entrega valor antes de qualquer oferta.</h2>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map(([t, d], i) => (
-        <div key={t} className="card"><span className="text-3xl font-extrabold text-sun/90">{String(i + 1).padStart(2, '0')}</span><h3 className="mt-3 text-lg font-semibold">{t}</h3><p className="mt-2 text-sm text-mist/70">{d}</p></div>
+      <p className="mt-6 text-xs text-mist/50 md:hidden">Deslize para o lado →</p>
+      <div className="snap-row mt-3 md:mt-10 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">{items.map(([t, d], i) => (
+        <div key={t} className="card snap-item"><span className="text-3xl font-extrabold text-sun/90">{String(i + 1).padStart(2, '0')}</span><h3 className="mt-3 text-lg font-semibold">{t}</h3><p className="mt-2 text-sm text-mist/70">{d}</p></div>
       ))}</div>
     </section>
   );
@@ -267,14 +268,14 @@ export function AiTransparency() {
           <h2 className="h2 mt-3">Como usamos inteligência artificial</h2>
           <p className="mt-4 text-mist/75">A pontuação vem de regras fixas da metodologia ROTA. A IA (ROTA Intelligence) só escreve a explicação personalizada, com base em fontes revisadas, e é conferida pelo sistema: ela não pode mudar nenhum número, inventar regras do TikTok nem prometer resultados. Se a IA estiver fora do ar, você recebe o resultado do mesmo jeito.</p>
         </div>
-        <ul className="space-y-3 text-sm">
+        <ul className="grid grid-cols-2 gap-2 text-xs sm:gap-3 sm:text-sm md:grid-cols-1">
           {[
             ['O que vai para a IA', 'Suas respostas sobre perfil e preferências, sem nome, links, e-mail ou telefone.'],
             ['O que nunca vai', 'Dados de contato, documentos, senhas. A gente não pede nada disso.'],
             ['Seus dados', 'Guardados por até 180 dias. Você apaga tudo quando quiser, na página do resultado.'],
             ['Sua conta do TikTok', 'Não acessamos. Um link de perfil não é auditoria. Acessos são sempre "declarados", nunca confirmados por nós.'],
-          ].map(([t, d]) => <li key={t} className="rounded-xl border border-line bg-night/50 p-4"><p className="font-semibold">{t}</p><p className="mt-1 text-mist/70">{d}</p></li>)}
-          <li className="text-xs text-mist/50">Detalhes na <Link href="/privacidade" className="text-lilac underline">política de privacidade</Link>.</li>
+          ].map(([t, d]) => <li key={t} className="rounded-xl border border-line bg-night/50 p-3 sm:p-4"><p className="font-semibold">{t}</p><p className="mt-1 text-mist/70">{d}</p></li>)}
+          <li className="col-span-2 text-xs text-mist/50 md:col-span-1">Detalhes na <Link href="/privacidade" className="text-lilac underline">política de privacidade</Link>.</li>
         </ul>
       </div>
     </section>
