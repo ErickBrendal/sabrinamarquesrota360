@@ -4,6 +4,7 @@ import type { AnswerValue, Answers, Methodology, Question } from '@/lib/rota/typ
 import { isMinor, nextQuestion, progress, pruneAnswers, visibleQuestions } from '@/lib/rota/flow';
 import { Compass } from '@/components/shell/Compass';
 import type { DiagnosticApi } from './api';
+import { Generating } from './Generating';
 
 const BLOCKS_V1: Record<number, string> = { 1: 'Seu perfil', 2: 'Seus objetivos', 3: 'Interesses e repertório', 4: 'Habilidades', 5: 'Estrutura e disponibilidade', 6: 'Experiência na plataforma', 7: 'Preferências de formato', 8: 'Desafios', 9: 'Aprofundando' };
 const BLOCKS_V2: Record<number, string> = { 1: 'Contexto e objetivo', 2: 'Identidade e repertório', 3: 'Comunicação e exposição', 4: 'Recursos e disponibilidade', 5: 'Maturidade digital', 6: 'Afinidade com formatos', 7: 'Potencial comercial', 8: 'Direcionamento', 9: 'Aprofundando' };
@@ -152,7 +153,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
           </button>
           <button className="btn-ghost" onClick={back}>Voltar</button>
         </div>
-        {phase === 'sending' && <p className="mt-4 text-xs text-mist/60">Calculando as seis rotas e preparando a explicação. Pode levar alguns segundos.</p>}
+        {phase === 'sending' && <Generating />}
       </div>
     );
   }
