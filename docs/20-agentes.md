@@ -3,7 +3,7 @@
 | Item | Valor |
 |---|---|
 | Versão | `rota-intelligence-2.0.0` (hash do prompt gravado em `agent_versions`) |
-| Modelo | `OPENAI_MODEL` (padrão gpt-5-mini) via Responses API |
+| Modelo | `OPENAI_MODEL` (padrão gpt-6.1-terra) via Responses API |
 | Saída | Structured Outputs com JSON Schema estrito (`docs/schemas/interpretacao.v2.schema.json`) |
 | Onde roda | Somente no servidor (`src/lib/ai/v2/diagnose.ts`, `server-only`) |
 
@@ -34,3 +34,8 @@ Motivos de fallback: `sem_chave`, `timeout`, `erro_api`, `validacao`, `recusa`, 
 
 ## Agente v1
 Preservado (`src/lib/ai/*.ts`, `bussola-agent-1.0.0`) para sessões iniciadas na metodologia 1.0.0.
+
+## Modelo em produção
+- 27/12/2026: `gpt-5-mini` foi desligado pela OpenAI em 11/12/2026 (página oficial de deprecações). Substituto oficial: `gpt-6.1-terra`, agora padrão do código. Pode ser trocado sem novo deploy de código pela variável `OPENAI_MODEL` na Vercel (exige redeploy).
+- Esforço de raciocínio `low` para modelos gpt-5/gpt-6/o*: o motor já calcula tudo; a IA só interpreta.
+- Falhas da OpenAI aparecem nos Runtime Logs da Vercel como `[rota-intelligence] falha na OpenAI`, com status e código (sem chave nem dados pessoais).

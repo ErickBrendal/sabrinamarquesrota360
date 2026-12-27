@@ -46,7 +46,7 @@ Abra o PR `feature/rota360-base → develop`; com o build verde, `develop → ma
 | NEXT_PUBLIC_SUPABASE_ANON_KEY | todos | sim |
 | SUPABASE_SERVICE_ROLE_KEY | todos (secreta) | sim |
 | OPENAI_API_KEY | todos (secreta) | recomendada |
-| OPENAI_MODEL | todos | opcional (gpt-5-mini) |
+| OPENAI_MODEL | todos | opcional (gpt-6.1-terra) |
 | CRON_SECRET | Production (secreta) | sim, para o Radar |
 | ADMIN_EMAILS | todos (secreta não é preciso) | **sim**: e-mails do Erick e da Sabrina; sem ela ninguém entra no painel |
 | AI_DAILY_LIMIT / AI_MONTHLY_LIMIT | todos | recomendado (padrão 300 / 5000) |
