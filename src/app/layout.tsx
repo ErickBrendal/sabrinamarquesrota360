@@ -6,6 +6,7 @@ import '@fontsource/poppins/700.css';
 import '@fontsource/poppins/800.css';
 import './globals.css';
 import { Header } from '@/components/shell/Header';
+import { StickyCta } from '@/components/shell/HeaderClient';
 import { Footer } from '@/components/shell/Footer';
 import { SITE } from '@/config/site';
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="conteudo">{children}</main>
         <Footer />
+        <StickyCta />
       </body>
     </html>
   );

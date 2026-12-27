@@ -44,3 +44,12 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
 @utility rings { background: radial-gradient(circle at center, transparent 0 22%, rgb(189 155 255 / .10) 22.2% 22.6%, transparent 22.8% 38%, rgb(189 155 255 / .08) 38.2% 38.6%, transparent 38.8% 54%, rgb(189 155 255 / .06) 54.2% 54.6%, transparent 54.8% 70%, rgb(189 155 255 / .05) 70.2% 70.6%, transparent 70.8%); }
 @utility glow { background: radial-gradient(60% 60% at 50% 40%, rgb(189 155 255 / .35), transparent 70%); }
 @utility noise { background-image: radial-gradient(rgb(244 241 255 / .06) 1px, transparent 1px); background-size: 22px 22px; }
+
+/* Carrossel horizontal no celular (deslizar), grade normal a partir de md. Encurta a página sem esconder conteúdo. */
+@utility snap-row {
+  display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding-inline: 1.25rem; padding-bottom: .5rem; scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  @media (width >= 40rem) { margin-inline: -2rem; padding-inline: 2rem; }
+  @media (width >= 48rem) { margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
+@utility snap-item { flex: 0 0 82%; scroll-snap-align: start; @media (width >= 48rem) { flex: initial; } }

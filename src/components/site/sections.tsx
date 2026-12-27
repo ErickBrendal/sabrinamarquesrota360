@@ -19,9 +19,10 @@ export function RotaSteps() {
     <section className="wrap py-16">
       <p className="eyebrow">O método</p>
       <h2 className="h2 mt-3 max-w-2xl">Não existe uma única rota ideal. Existe a rota certa para o seu momento.</h2>
-      <div className="mt-10 grid gap-4 md:grid-cols-4">
+<p className="mt-6 text-xs text-mist/50 md:hidden">Deslize para o lado →</p>
+      <div className="snap-row mt-3 md:mt-10 md:grid md:grid-cols-4 md:gap-4">
         {ROTA_STEPS.map((s) => (
-          <div key={s.k} className="card">
+          <div key={s.k} className="card snap-item">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sun text-xl font-extrabold text-night">{s.k}</div>
             <h3 className="mt-5 text-lg font-semibold">{s.t}</h3>
             <p className="mt-2 text-sm text-mist/70">{s.d}</p>
@@ -39,9 +40,10 @@ export function SixRoutes() {
     <section className="wrap py-16">
       <p className="eyebrow">As seis rotas</p>
       <h2 className="h2 mt-3">Seis caminhos, uma bússola.</h2>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+<p className="mt-6 text-xs text-mist/50 md:hidden">Deslize para o lado →</p>
+      <div className="snap-row mt-3 md:mt-10 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3">
         {methodologyV1.routes.map((r) => (
-          <div key={r.id} className="card group transition hover:border-lilac/70">
+          <div key={r.id} className="card snap-item group transition hover:border-lilac/70">
             <div className="flex items-center justify-between">
               <span className="text-2xl text-sun">{ROUTE_ICON[r.id]}</span>
               <span className="chip">{r.id}</span>
@@ -116,11 +118,17 @@ export function RadarSection({ lastCheck = '22/12/2026' }: { lastCheck?: string 
           <p className="mt-4 text-mist/70">Regras do TikTok mudam. Monitoramos {RADAR_SOURCES.length} páginas oficiais (diretrizes, LIVE, presentes, TikTok Shop, Studio e conteúdo gerado por IA). Quando algo muda, a equipe revisa e atualiza a base antes de qualquer recomendação.</p>
           <p className="mt-4 text-xs text-mist/50">Última revisão das fontes: {lastCheck}. Exigências como idade, seguidores e elegibilidade são sempre conferidas na fonte oficial.</p>
         </div>
-        <ul className="grid gap-2 text-sm sm:grid-cols-2">
-          {RADAR_SOURCES.slice(0, 10).map((s) => (
-            <li key={s.id} className="truncate rounded-lg border border-line bg-night/50 px-3 py-2 text-mist/70" title={s.titulo}>{s.titulo}</li>
-          ))}
-        </ul>
+        <div>
+          <ul className="hidden gap-2 text-sm md:grid md:grid-cols-2">
+            {RADAR_SOURCES.slice(0, 10).map((s) => <li key={s.id} className="truncate rounded-lg border border-line bg-night/50 px-3 py-2 text-mist/70" title={s.titulo}>{s.titulo}</li>)}
+          </ul>
+          <details className="md:hidden">
+            <summary className="cursor-pointer text-sm text-lilac underline">Ver as fontes monitoradas</summary>
+            <ul className="mt-3 grid gap-2 text-sm">
+              {RADAR_SOURCES.slice(0, 10).map((s) => <li key={s.id} className="truncate rounded-lg border border-line bg-night/50 px-3 py-2 text-mist/70" title={s.titulo}>{s.titulo}</li>)}
+            </ul>
+          </details>
+        </div>
       </div>
     </section>
   );
@@ -179,8 +187,9 @@ export function OfferCards({ offers, kind }: { offers: Offer[]; kind: Offer['kin
             <span className="text-sm font-semibold text-sun">{o.price ? o.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Valor sob consulta'}</span>
             {!o.available ? <span className="chip">Em breve</span>
               : o.checkoutUrl ? <a href={o.checkoutUrl} className="btn-sun !py-2" rel="noopener noreferrer" target="_blank">Quero este</a>
-              : <Link href={`/diagnostico?interesse=${o.id}`} className="btn-ghost !py-2">Começar pelo diagnóstico</Link>}
+              : <Link href={`/cadastro?oferta=${o.id}`} className="btn-sun !py-2">Tenho interesse</Link>}
           </div>
+          {o.available && !o.checkoutUrl && <p className="mt-3 text-right text-xs text-mist/50">ou <Link href="/diagnostico" className="underline">comece pela Bússola gratuita</Link></p>}
         </div>
       ))}
     </div>

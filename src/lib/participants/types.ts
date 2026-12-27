@@ -38,6 +38,7 @@ export const INTERESTS = [
   ['mentoria', 'Quero participar da mentoria'],
   ['semana_vitrine', 'Quero a Semana da Vitrine'],
   ['consultoria', 'Quero uma consultoria'],
+  ['materiais', 'Quero o e-book ou os cursos'],
   ['novidades', 'Por enquanto, só quero novidades'],
 ] as const;
 export const HEARD_FROM = [
@@ -148,3 +149,6 @@ export function filterParticipants(list: Participant[], f: { q?: string; status?
   return list.filter((p) => (!f.status || p.status === f.status) && (!f.owner || p.owner === f.owner)
     && (!q || [p.name, p.email, p.tiktok ?? '', p.whatsapp ?? '', p.plan ?? '', p.cohort ?? ''].some((x) => x.toLowerCase().includes(q))));
 }
+
+/** Oferta do site → interesse pré-marcado no cadastro (link "Tenho interesse"). */
+export const OFFER_TO_INTEREST: Record<string, string> = { mentoria: 'mentoria', consultoria: 'consultoria', 'sessao-zero': 'consultoria', 'ebook-rota': 'materiais', 'semana-vitrine': 'semana_vitrine' };

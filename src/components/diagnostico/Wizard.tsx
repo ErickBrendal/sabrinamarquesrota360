@@ -9,6 +9,18 @@ import { Generating } from './Generating';
 const BLOCKS_V1: Record<number, string> = { 1: 'Seu perfil', 2: 'Seus objetivos', 3: 'Interesses e repertório', 4: 'Habilidades', 5: 'Estrutura e disponibilidade', 6: 'Experiência na plataforma', 7: 'Preferências de formato', 8: 'Desafios', 9: 'Aprofundando' };
 const BLOCKS_V2: Record<number, string> = { 1: 'Contexto e objetivo', 2: 'Identidade e repertório', 3: 'Comunicação e exposição', 4: 'Recursos e disponibilidade', 5: 'Maturidade digital', 6: 'Afinidade com formatos', 7: 'Potencial comercial', 8: 'Direcionamento', 9: 'Aprofundando' };
 const SCALE = ['Nada', 'Pouco', 'Em desenvolvimento', 'Consigo', 'Totalmente'];
+// Frase curta na primeira pergunta de cada bloco: dá ritmo a um questionário longo.
+const BLOCK_INTRO: Record<number, string> = {
+  1: 'Vamos começar pelo seu momento.',
+  2: 'Agora, o que você gosta e sabe.',
+  3: 'Como você se sente falando e aparecendo.',
+  4: 'Seu tempo e seus recursos de verdade.',
+  5: 'Onde você está na plataforma hoje.',
+  6: 'Que formatos combinam com você.',
+  7: 'Se e como você quer ganhar com isso.',
+  8: 'Última etapa: como você prefere seguir.',
+  9: 'Algumas perguntas extras, só porque fazem sentido para você.',
+};
 
 type Phase = 'intro' | 'loading' | 'quiz' | 'review' | 'sending' | 'error';
 
@@ -94,7 +106,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
       <div className="card mx-auto max-w-2xl p-8">
         <Compass size={56} />
         <h1 className="h2 mt-6">Bússola do Criador 360°</h1>
-        <p className="mt-4 text-mist/80">São perguntas curtas em oito blocos, uma por vez. Algumas só aparecem quando fazem sentido para você. Seu progresso fica salvo e você pode voltar quando quiser.</p>
+        <p className="mt-4 text-mist/80">São perguntas curtas em oito blocos, uma por vez — a maioria é só um toque. Algumas só aparecem quando fazem sentido para você. Seu progresso fica salvo: pode parar e continuar depois, neste mesmo aparelho.</p>
         <ul className="mt-5 space-y-1 text-sm text-mist/70">
           <li>• Não pedimos CPF, senha, documentos nem endereço.</li>
           <li>• O resultado usa o que você declara. Ele não acessa sua conta.</li>
@@ -160,14 +172,18 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
 
   if (!q) return null;
   const idx = vis.findIndex((x) => x.id === q.id);
+  const remaining = vis.slice(idx).filter((x) => answers[x.id] === undefined).length;
+  const firstOfBlock = idx <= 0 || vis[idx - 1]?.block !== q.block;
+  const nome = typeof answers.nome === 'string' ? answers.nome.trim().split(/\s+/)[0].slice(0, 20) : '';
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
-        <div className="flex justify-between text-xs text-mist/60"><span>Bloco {q.block <= 8 ? q.block : '+'} · {BLOCKS[q.block]}</span><span>{pr.pct}%</span></div>
+        <div className="flex justify-between gap-3 text-xs text-mist/60"><span>Bloco {q.block <= 8 ? `${q.block} de 8` : 'extra'} · {BLOCKS[q.block]}</span><span className="shrink-0">{remaining > 1 ? `faltam ${remaining}` : 'última'}</span></div>
         <div className="mt-2 h-2 rounded-full bg-deep" role="progressbar" aria-valuenow={pr.pct} aria-valuemin={0} aria-valuemax={100}><div className="h-2 rounded-full bg-gradient-to-r from-lilac to-sun transition-all" style={{ width: `${Math.max(3, pr.pct)}%` }} /></div>
       </div>
       <div className="card p-6 sm:p-8">
-        {q.followUp && <p className="eyebrow mb-2">Pergunta extra para você</p>}
+        {firstOfBlock && idx > 0 && <p className="mb-3 text-sm text-lilac">{nome && q.block === 2 ? `Boa, ${nome}! ` : q.block > 2 ? '✓ Bloco concluído. ' : ''}{BLOCK_INTRO[q.block] ?? ''}</p>}
+        {q.followUp && !firstOfBlock && <p className="eyebrow mb-2">Pergunta extra para você</p>}
         <h2 className="text-2xl font-semibold leading-snug" id={`q-${q.id}`}>{q.label}</h2>
         {q.help && <p className="mt-2 text-sm text-mist/60">{q.help}</p>}
         <div className="mt-6"><Field key={q.id} q={q} value={answers[q.id]} onAnswer={answer} /></div>
@@ -195,14 +211,15 @@ function fmt(q: Question, v: AnswerValue | undefined): string {
 function Field({ q, value, onAnswer }: { q: Question; value: AnswerValue | undefined; onAnswer: (v: AnswerValue, advance?: boolean) => void }) {
   const [sel, setSel] = useState<string[]>(Array.isArray(value) ? value : []);
   const [text, setText] = useState(typeof value === 'string' && q.type === 'text' ? value : '');
+  const [picked, setPicked] = useState<string | null>(null);
   if (q.type === 'single' || q.type === 'boolean') {
     const opts = q.type === 'boolean' ? [{ value: 'true', label: 'Sim' }, { value: 'false', label: 'Não' }] : q.options ?? [];
     return (
       <div role="radiogroup" aria-labelledby={`q-${q.id}`} className="grid gap-2">
         {opts.map((o) => {
-          const on = q.type === 'boolean' ? String(value) === o.value : value === o.value;
+          const on = picked ? picked === o.value : q.type === 'boolean' ? String(value) === o.value : value === o.value;
           return (
-            <button key={o.value} role="radio" aria-checked={on} onClick={() => onAnswer(q.type === 'boolean' ? o.value === 'true' : o.value)}
+            <button key={o.value} role="radio" aria-checked={on || picked === o.value} onClick={() => { setPicked(o.value); setTimeout(() => onAnswer(q.type === 'boolean' ? o.value === 'true' : o.value), 160); }}
               className={`rounded-xl border px-4 py-3 text-left transition ${on ? 'border-sun bg-sun/10' : 'border-line bg-night/50 hover:border-lilac'}`}>{o.label}</button>
           );
         })}
@@ -213,8 +230,8 @@ function Field({ q, value, onAnswer }: { q: Question; value: AnswerValue | undef
     return (
       <div role="radiogroup" aria-labelledby={`q-${q.id}`} className="grid grid-cols-5 gap-2">
         {SCALE.map((l, i) => (
-          <button key={l} role="radio" aria-checked={value === i} onClick={() => onAnswer(i)}
-            className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-3 text-center transition ${value === i ? 'border-sun bg-sun/10' : 'border-line bg-night/50 hover:border-lilac'}`}>
+          <button key={l} role="radio" aria-checked={value === i || picked === String(i)} onClick={() => { setPicked(String(i)); setTimeout(() => onAnswer(i), 160); }}
+            className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-3 text-center transition ${(picked ? picked === String(i) : value === i) ? 'border-sun bg-sun/10' : 'border-line bg-night/50 hover:border-lilac'}`}>
             <span className="text-xl font-bold">{i}</span><span className="text-[11px] leading-tight text-mist/70">{l}</span>
           </button>
         ))}
@@ -244,8 +261,16 @@ function Field({ q, value, onAnswer }: { q: Question; value: AnswerValue | undef
             );
           })}
         </div>
-        <button className="btn-sun mt-6" disabled={!sel.length} onClick={() => onAnswer(sel)}>Continuar</button>
+        <div className="sticky bottom-0 -mx-6 mt-6 border-t border-line/60 bg-deep/95 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:pt-0"><button className="btn-sun w-full sm:w-auto" disabled={!sel.length} onClick={() => onAnswer(sel)}>{sel.length ? `Continuar (${sel.length})` : 'Escolha pelo menos uma'}</button></div>
       </div>
+    );
+  }
+  if (q.id === 'nome') {
+    return (
+      <form onSubmit={(e) => { e.preventDefault(); onAnswer(text.trim() || null); }}>
+        <input className="field text-lg" autoFocus autoComplete="given-name" maxLength={40} placeholder={q.placeholder} value={text} onChange={(e) => setText(e.target.value)} aria-labelledby={`q-${q.id}`} enterKeyHint="next" />
+        <button className="btn-sun mt-4">{text.trim() ? 'Continuar' : 'Prefiro não dizer'}</button>
+      </form>
     );
   }
   return (
