@@ -73,7 +73,7 @@ export function OrderStatusSelect({ id, status }: { id: string; status: string }
 
 export function PixForm({ pix, price }: { pix: PixConfig | null; price: number }) {
   const { run, pending, Msg } = useRun();
-  const [f, setF] = useState<PixConfig>(pix ?? { chave: '', nome: '', cidade: '' }); const [p, setP] = useState(String(price).replace('.', ','));
+  const [f, setF] = useState<PixConfig>(pix ?? { chave: '', nome: '', cidade: '', whatsapp: '' }); const [p, setP] = useState(String(price).replace('.', ','));
   return (
     <div className="grid gap-4 md:grid-cols-2">
       <form className="card grid gap-3 text-sm" onSubmit={(e) => { e.preventDefault(); run(() => savePixConfig(f), 'Pix salvo. Novos pedidos já usam esta chave.'); }}>
@@ -82,6 +82,7 @@ export function PixForm({ pix, price }: { pix: PixConfig | null; price: number }
         <label className="grid gap-1"><span className="text-xs text-mist/60">Chave Pix</span><input className="field" value={f.chave} onChange={(e) => setF({ ...f, chave: e.target.value })} maxLength={77} /></label>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Nome do recebedor (até 25)</span><input className="field" value={f.nome} onChange={(e) => setF({ ...f, nome: e.target.value })} maxLength={25} /></label>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Cidade (até 15)</span><input className="field" value={f.cidade} onChange={(e) => setF({ ...f, cidade: e.target.value })} maxLength={15} /></label>
+        <label className="grid gap-1"><span className="text-xs text-mist/60">WhatsApp para comprovantes (opcional)</span><input className="field" inputMode="tel" placeholder="55 11 99999-9999" value={f.whatsapp ?? ''} onChange={(e) => setF({ ...f, whatsapp: e.target.value })} /></label>
         <button className="btn-sun justify-self-start" disabled={pending}>Salvar Pix</button><Msg />
       </form>
       <form className="card grid content-start gap-3 text-sm" onSubmit={(e) => { e.preventDefault(); run(() => saveEbookPrice(Number(p.replace(',', '.'))), 'Preço salvo.'); }}>
