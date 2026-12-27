@@ -39,6 +39,11 @@ describe('Análise de perfil · perguntas', () => {
     expect(s.alertas.join(' ')).toMatch(/elegibilidade/);
     expect(s.alertas.join(' ')).toMatch(/Frequência/);
   });
+  it('quem prefere audiência primeiro não é empurrado para venda, mesmo tendo o que oferecer', () => {
+    const a = full(); a.q9 = ['Ensinar e construir autoridade']; a.q10 = 'Prefiro não vender; quero audiência primeiro'; a.q11 = ['Serviço, conhecimento, curso ou e-book']; a.q5 = 'Prefiro mostrar a tela, mãos ou gameplay';
+    const s = summarize(a);
+    expect(s.monetizacao).toBe('Construção de audiência primeiro'); expect(s.rota).toBe('CONTENT');
+  });
   it('quem não sabe ainda recebe exploração, sem nicho inventado', () => {
     const s = summarize(full((o) => (o.includes(NAO_SEI) ? NAO_SEI : o[o.length - 1])));
     expect(s.nichos).toEqual(['Nicho em exploração']);
