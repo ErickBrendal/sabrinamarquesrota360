@@ -112,7 +112,7 @@ export interface Repo {
   deleteSession(id: string, token: string): Promise<boolean>;
   createLead(id: string, token: string, l: { firstName: string; email: string | null; whatsapp: string | null; preferredChannel: 'email' | 'whatsapp'; interest: string | null; consentTextVersion: string; need?: string | null; origin?: string | null; routeInterest?: string | null; maturity?: string | null; shareDiagnosis?: boolean; promoConsent?: boolean }): Promise<boolean>;
   recordUsage(u: { model?: string; source: string; fallbackReason?: string; inputTokens?: number; outputTokens?: number; latencyMs: number; agentVersion?: string; costUsd?: number | null }): Promise<void>;
-  countAiCalls(sinceIso: string): Promise<number>;
+  countAiCalls(sinceIso: string, source?: string): Promise<number>;
   listUsage(f: { from?: string; to?: string }): Promise<{ at: string; source: string; costUsd?: number | null; latencyMs?: number; fallbackReason?: string | null }[]>;
   trackEvent(e: Omit<EventRow, 'id' | 'at'>): Promise<void>;
   listEvents(f: { from?: string; to?: string; includeDemo?: boolean }): Promise<EventRow[]>;

@@ -15,6 +15,9 @@ import { KB_SEED } from '@/lib/kb/seed';
 import { getParticipants } from '@/lib/participants/repo';
 import { filterParticipants, OWNERS, PARTICIPANT_STATUS, summarize } from '@/lib/participants/types';
 import { ParticipantsBoard } from '@/components/participants/Board';
+import { getConsultoria } from '@/lib/consultoria/repo';
+import { ANALISE_STATUS, ORDER_STATUS, PRICE_SOURCE } from '@/lib/consultoria/types';
+import { OrderStatusSelect, PixForm, TierEditor } from '@/components/admin/ConsultoriaAdmin';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Painel', robots: { index: false } };
@@ -38,6 +41,9 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
       <div className="mt-6"><Tabs items={ADMIN_TABS} active={tab} hrefFor={(k) => `/admin?tab=${k}`} /></div>
       <div className="mt-8">
         {tab === 'participantes' && <Participants sp={sp} />}
+        {tab === 'analises' && <Analyses sp={sp} />}
+        {tab === 'pedidos' && <Orders />}
+        {tab === 'mentorias' && <Mentorships />}
         {tab === 'visao' && <Overview />}
         {tab === 'analytics' && <Analytics sp={sp} />}
         {tab === 'diagnosticos' && <Diagnostics />}
@@ -48,6 +54,74 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
         {tab === 'comercial' && <Commercial />}
       </div>
     </section>
+  );
+}
+
+const dtf = (s: string) => new Date(s).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+const brlf = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+async function Analyses({ sp }: { sp: Record<string, string | undefined> }) {
+  const all = await getConsultoria().listAnalyses();
+  const list = sp.status ? all.filter((a) => a.status === sp.status) : all;
+  const count = (k: string) => all.filter((a) => a.status === k).length;
+  const label = Object.fromEntries(ANALISE_STATUS);
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">{ANALISE_STATUS.map(([k, l]) => <Link key={k} href={`/admin?tab=analises&status=${k}`} className={`card !p-4 ${sp.status === k ? 'border-sun' : ''}`}><p className="text-xs uppercase tracking-wider text-mist/60">{l}</p><p className="text-2xl font-bold">{count(k)}</p></Link>)}</div>
+      <div className="flex items-center justify-between"><p className="text-sm text-mist/60">{list.length} análise(s){sp.status ? ` · ${label[sp.status]}` : ''} {sp.status && <Link href="/admin?tab=analises" className="ml-2 text-lilac underline">ver todas</Link>}</p><a className="text-sm text-lilac underline" href="/analise-perfil" target="_blank">Abrir formulário público ↗</a></div>
+      {!list.length ? <div className="card text-center text-sm text-mist/60">Nenhuma análise ainda. Os pedidos feitos em <b>/analise-perfil</b> aparecem aqui com todas as respostas.</div> : (
+        <div className="overflow-x-auto rounded-2xl border border-line">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Pessoa</th><th>Rota</th><th>Nicho</th><th>Momento</th><th>Status</th><th>IA</th><th>Recebida</th></tr></thead>
+            <tbody>{list.map((a) => (
+              <tr key={a.id} className="border-t border-line">
+                <td className="p-3"><Link href={`/admin/analises/${a.id}`} className="font-semibold hover:underline">{a.name}</Link><div className="text-xs text-mist/50">{a.tiktok ?? a.email}</div></td>
+                <td className="font-semibold text-sun">{a.summary.rota}</td><td className="text-xs">{a.summary.nichos.slice(0, 2).join(', ')}</td><td className="text-xs">{a.summary.momento}</td>
+                <td><span className="chip">{label[a.status]}</span></td><td className="text-xs">{a.aiDraft ? '✓' : '—'}</td><td className="text-xs">{dtf(a.createdAt)}</td>
+              </tr>))}</tbody>
+          </table>
+        </div>)}
+    </div>
+  );
+}
+
+async function Orders() {
+  const repo = getConsultoria();
+  const [orders, pix, price] = await Promise.all([repo.listOrders(), repo.getPix(), repo.getEbookPrice()]);
+  const label = Object.fromEntries(ORDER_STATUS);
+  const paid = orders.filter((o) => o.status === 'pago' || o.status === 'enviado');
+  return (
+    <div className="space-y-6">
+      {!pix && <p className="rounded-xl border border-sun/60 bg-sun/10 px-4 py-3 text-sm text-sun">Cadastre a chave Pix abaixo: sem ela, a página do e-book registra o pedido e orienta a pessoa a chamar no chat do TikTok.</p>}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {([['Pedidos', orders.length], ['Aguardando Pix', orders.filter((o) => o.status === 'aguardando_pagamento').length], ['Pagos', paid.length], ['Recebido (confirmado)', brlf(paid.reduce((t, o) => t + o.amount, 0))]] as const).map(([l, v]) => <div key={l} className="card !p-4"><p className="text-xs uppercase tracking-wider text-mist/60">{l}</p><p className="text-2xl font-bold">{v}</p></div>)}
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Código</th><th>Comprador</th><th>Valor</th><th>Status</th><th>Criado</th></tr></thead>
+          <tbody>{orders.map((o) => (
+            <tr key={o.id} className="border-t border-line"><td className="p-3 font-mono text-xs">{o.code}</td><td className="text-xs"><b className="text-sm">{o.name}</b><br />{o.email}{o.whatsapp ? ` · ${o.whatsapp}` : ''}</td><td>{brlf(o.amount)}</td><td><OrderStatusSelect id={o.id} status={o.status} /><span className="sr-only">{label[o.status]}</span></td><td className="text-xs">{dtf(o.createdAt)}</td></tr>))}
+            {!orders.length && <tr><td colSpan={5} className="p-6 text-center text-mist/50">Nenhum pedido ainda.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-mist/50">Fluxo: a pessoa gera o Pix com o código do pedido → vocês conferem o recebimento no banco → marcam “Pagamento confirmado” → enviam o PDF por e-mail → marcam “E-book enviado”.</p>
+      <PixForm pix={pix} price={price} />
+    </div>
+  );
+}
+
+async function Mentorships() {
+  const tiers = await getConsultoria().listTiers();
+  return (
+    <div className="space-y-5">
+      <div className="card text-sm text-mist/70">
+        <p><b className="text-mist">Como o preço médio é calculado:</b> horas de trabalho (encontros + preparo e revisões) × valor-hora de referência de consultoria remota do Sebrae SP — <b>Padrão R$ 122,00/h</b> para níveis básico e intermediário e <b>Avançada R$ 260,00/h</b> para avançado e especialista.</p>
+        <p className="mt-2">É uma referência, não uma tabela obrigatória: o preço final é decisão de vocês e só aparece aqui no painel. No site, as mentorias continuam “sob consulta”.</p>
+        <p className="mt-2 text-xs">Fonte: <a className="text-lilac underline" href={PRICE_SOURCE.url} target="_blank" rel="noopener noreferrer">{PRICE_SOURCE.title}</a> · conferido em {new Date(PRICE_SOURCE.checkedAt + 'T12:00:00').toLocaleDateString('pt-BR')}.</p>
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">{tiers.map((t) => <TierEditor key={t.id} t={t} />)}</div>
+    </div>
   );
 }
 

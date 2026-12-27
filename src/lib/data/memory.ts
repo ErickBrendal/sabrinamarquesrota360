@@ -95,7 +95,7 @@ export function memoryRepo(): Repo {
     },
     async recordUsage(u) { s.usage.push({ ...u, at: now() }); },
     async listUsage(f) { return s.usage.filter((u) => (!f.from || u.at >= f.from) && (!f.to || u.at <= f.to)); },
-    async countAiCalls(since) { return s.usage.filter((u) => u.at >= since && u.source === 'ia').length; },
+    async countAiCalls(since, source = 'ia') { return s.usage.filter((u) => u.at >= since && u.source === source).length; },
     async trackEvent(e) { s.events.push({ ...e, id: s.events.length + 1, at: now() }); },
     async listEvents(f) { return s.events.filter((e) => (f.includeDemo || !e.isDemo) && (!f.from || e.at >= f.from) && (!f.to || e.at <= f.to)); },
     async setMission(id, token, missionId, status) {
