@@ -120,7 +120,7 @@ export function supabaseRepo(): Repo {
       const { data } = await q;
       return (data ?? []).map((r) => ({ at: r.at, source: r.source, costUsd: r.cost_usd === null ? null : Number(r.cost_usd), latencyMs: r.latency_ms, fallbackReason: r.fallback_reason }));
     },
-    async countAiCalls(since) { const { count } = await db.from('api_usage').select('id', { count: 'exact', head: true }).eq('source', 'ia').gte('at', since); return count ?? 0; },
+    async countAiCalls(since, source = 'ia') { const { count } = await db.from('api_usage').select('id', { count: 'exact', head: true }).eq('source', source).gte('at', since); return count ?? 0; },
     async trackEvent(e) {
       await db.from('events').insert({ name: e.name, journey_id: e.journeyId, session_id: e.sessionId, methodology_version: e.methodologyVersion, source: e.source, device: e.device, block: e.block, route: e.route, variant: e.variant, fallback: e.fallback, duration_ms: e.durationMs, is_demo: e.isDemo, props: e.props });
     },
