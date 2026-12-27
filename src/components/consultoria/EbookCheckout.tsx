@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { CONSENT_PEDIDO_VERSION } from '@/lib/consultoria/types';
 
-interface Pix { payload: string; qr: string; recebedor: string }
+interface Pix { payload: string; qr: string; recebedor: string; whatsapp?: string | null }
 interface Order { code: string; amount: number; status: string; pix: Pix | null }
 const brl = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const STATUS: Record<string, string> = { aguardando_pagamento: 'Aguardando pagamento', pago: 'Pagamento confirmado — o e-book será enviado ao seu e-mail', enviado: 'E-book enviado para o seu e-mail', cancelado: 'Pedido cancelado' };
@@ -41,6 +41,12 @@ export function EbookCheckout({ price, contactHandles }: { price: number; contac
             </div>
           </div>
           <p className="mt-5 rounded-xl border border-line bg-night/60 p-3 text-xs text-mist/70">Depois de pagar, a equipe confirma o Pix e envia o PDF para <b>o e-mail informado</b>. Guarde o código <b>{order.code}</b>. Dúvidas: chame no chat do TikTok {contactHandles}.</p>
+          {order.pix.whatsapp && (
+            <a className="btn-ghost mt-3 w-full justify-center" target="_blank" rel="noopener noreferrer"
+              href={`https://wa.me/${order.pix.whatsapp}?text=${encodeURIComponent(`Olá! Paguei o e-book Semana da Vitrine (${brl(order.amount)}). Pedido ${order.code}. Segue o comprovante:`)}`}>
+              Enviar comprovante no WhatsApp
+            </a>
+          )}
           <button className="mt-3 text-sm text-lilac underline" onClick={() => refresh(order.code)}>Já paguei — atualizar status</button>
         </>
       ) : (

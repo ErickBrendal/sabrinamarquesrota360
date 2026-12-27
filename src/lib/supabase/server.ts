@@ -44,7 +44,10 @@ export const getStaff = cache(async (): Promise<Staff | null> => {
   const { data } = await (await createClient()).auth.getUser();
   const email = data.user?.email?.toLowerCase();
   if (!data.user || !email || !emailAllowed(email)) return null;
-  const base = { id: data.user.id, email, name: nameFromEmail(email) };
+  // Nome de exibição: full_name/name do perfil no Supabase Auth; sem ele, deriva do e-mail.
+  const meta = (data.user.user_metadata ?? {}) as { full_name?: unknown; name?: unknown };
+  const metaName = typeof meta.full_name === 'string' ? meta.full_name : typeof meta.name === 'string' ? meta.name : '';
+  const base = { id: data.user.id, email, name: metaName.trim().slice(0, 60) || nameFromEmail(email) };
   // E-mail na lista = administrador. Sem lista (só desenvolvimento), vale o papel da tabela staff.
   if (env.adminEmails.length) return { ...base, role: 'admin' };
   const { data: row } = await createAdminClient().from('staff').select('role').eq('user_id', data.user.id).maybeSingle();

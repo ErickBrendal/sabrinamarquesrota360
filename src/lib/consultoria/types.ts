@@ -43,11 +43,13 @@ export const EBOOK = { id: 'ebook-rota', name: 'E-book Rota do Criador 360°', p
 export const ORDER_STATUS = [['aguardando_pagamento', 'Aguardando pagamento'], ['pago', 'Pagamento confirmado'], ['enviado', 'E-book enviado'], ['cancelado', 'Cancelado']] as const;
 export type OrderStatus = (typeof ORDER_STATUS)[number][0];
 export interface EbookOrder { id: string; code: string; createdAt: string; name: string; email: string; whatsapp: string | null; amount: number; status: OrderStatus; paidAt: string | null; sentAt: string | null; notes: string | null }
-export interface PixConfig { chave: string; nome: string; cidade: string }
+export interface PixConfig { chave: string; nome: string; cidade: string; whatsapp?: string }
 export const PixConfigSchema = z.object({
   chave: z.string().trim().min(5, 'Informe a chave Pix').max(77),
   nome: z.string().trim().min(2, 'Informe o nome do recebedor').max(25, 'Até 25 caracteres (regra do Pix)'),
   cidade: z.string().trim().min(2, 'Informe a cidade').max(15, 'Até 15 caracteres (regra do Pix)'),
+  // WhatsApp que recebe os comprovantes (só dígitos com DDI, ex.: 5511999999999). Opcional.
+  whatsapp: z.string().trim().transform((v) => v.replace(/\D/g, '')).refine((v) => v === '' || /^\d{12,13}$/.test(v), 'WhatsApp com DDI e DDD, ex.: 55 11 99999-9999').optional(),
 });
 export const CONSENT_PEDIDO_VERSION = 'pedido-ebook-2026-12';
 export const OrderSchema = z.object({

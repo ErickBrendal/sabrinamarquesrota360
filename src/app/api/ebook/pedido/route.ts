@@ -11,7 +11,7 @@ async function pixFor(code: string, amount: number) {
   const pix = await getConsultoria().getPix();
   if (!pix) return null;
   const payload = pixPayload({ ...pix, valor: amount, txid: code });
-  return { payload, qr: await QRCode.toDataURL(payload, { margin: 1, width: 360, color: { dark: '#120c2b', light: '#ffffff' } }), recebedor: pix.nome };
+  return { payload, qr: await QRCode.toDataURL(payload, { margin: 1, width: 360, color: { dark: '#120c2b', light: '#ffffff' } }), recebedor: pix.nome, whatsapp: pix.whatsapp || null };
 }
 
 export async function POST(req: Request) {
