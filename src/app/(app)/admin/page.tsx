@@ -1,3 +1,4 @@
+import { BusinessModel } from '@/components/admin/BusinessModel';
 import Link from 'next/link';
 import { ADMIN_TABS } from '@/lib/nav';
 import { Badge, EmptyState, PageHeader, Stat, Tabs } from '@/components/ui/primitives';
@@ -115,6 +116,7 @@ async function Mentorships() {
   const tiers = await getConsultoria().listTiers();
   return (
     <div className="space-y-5">
+      <BusinessModel />
       <div className="card text-sm text-mist/70">
         <p><b className="text-mist">Como o preço médio é calculado:</b> horas de trabalho (encontros + preparo e revisões) × valor-hora de referência de consultoria remota do Sebrae SP — <b>Padrão R$ 122,00/h</b> para níveis básico e intermediário e <b>Avançada R$ 260,00/h</b> para avançado e especialista.</p>
         <p className="mt-2">É uma referência, não uma tabela obrigatória: o preço final é decisão de vocês e só aparece aqui no painel. No site, as mentorias continuam “sob consulta”.</p>
