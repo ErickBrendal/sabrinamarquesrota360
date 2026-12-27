@@ -90,7 +90,10 @@ export function summarize(a: AnaliseAnswers): AnaliseSummary {
   if (avoid.includes('Convidados e múltiplas janelas')) delete score['Entrevistas e convidados'];
   const formatoLive = Object.entries(score).sort((x, y) => y[1] - x[1])[0]?.[0] ?? 'Explorar formatos diferentes';
   const q9 = arr('q9'), q10 = a.q10 as string, q11 = arr('q11');
-  const monetizacao = q9.includes('Vender produtos e gerar comissões') || q10 === 'Gosto de demonstrar, comparar e responder dúvidas' ? 'Afiliados / TikTok Shop'
+  // Quem declara "prefiro não vender" e não pede venda nos objetivos começa por audiência, mesmo tendo algo para oferecer.
+  const audienceFirst = q10 === 'Prefiro não vender; quero audiência primeiro' && !q9.includes('Vender produtos e gerar comissões') && !q9.includes('Ganhar com meus serviços ou cursos');
+  const monetizacao = audienceFirst ? 'Construção de audiência primeiro'
+    : q9.includes('Vender produtos e gerar comissões') || q10 === 'Gosto de demonstrar, comparar e responder dúvidas' ? 'Afiliados / TikTok Shop'
     : q9.includes('Ganhar com meus serviços ou cursos') || q11.includes('Serviço, conhecimento, curso ou e-book') ? 'Produtos próprios e serviços'
     : q9.includes('Interagir em batalhas e lives com convidados') ? 'Presentes e apoio da comunidade'
     : 'Construção de audiência primeiro';
