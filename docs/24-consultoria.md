@@ -37,3 +37,10 @@ Fonte do valor-hora: tabela de valores de consultoria do Sebrae SP, conforme com
 - "Importar lista": um perfil por linha (`@usuario`, `@usuario | Nome` ou link). Repetidos são ignorados.
 - "Falei hoje": registra o contato e agenda o próximo para daqui a 3 dias.
 - Painel reorganizado em grupos (Dia a dia, Negócio, Dados, Conteúdo) com barra lateral no computador e seletor de seções no tablet e celular. A aba **Início** mostra o que precisa de ação hoje.
+
+## Central de Diretrizes (v6)
+- Painel → **Central de Diretrizes** (`/admin?tab=radar`) e página pública **/diretrizes**.
+- Leitura de 25 páginas oficiais: de hora em hora pelo GitHub Actions (`.github/workflows/central-diretrizes.yml`) e 1x/dia pela Vercel Cron.
+- Guarda o texto da última leitura (`radar_sources.last_text`, migração 0007) e mostra o que entrou e o que saiu. Mudanças só de datas e números são ignoradas.
+- Com a OpenAI configurada, a IA escreve um rascunho marcado "[Rascunho da IA — revisar]". Só publica no site depois que um admin revisa e remove a marcação.
+- Aviso: quando há mudança, o workflow abre uma issue no GitHub (e-mail para quem acompanha o repositório). Requer o segredo `CRON_SECRET` no repositório.

@@ -220,12 +220,12 @@ export function supabaseRepo(): Repo {
         db.from('radar_events').select('*').order('detected_at', { ascending: false }).limit(200),
       ]);
       return {
-        sources: (s ?? []).map((r) => ({ id: r.id, titulo: r.titulo, url: r.url, kbId: r.kb_id, lastHash: r.last_hash, lastStatus: r.last_status, lastCheckedAt: r.last_checked_at, lastChangedAt: r.last_changed_at })),
+        sources: (s ?? []).map((r) => ({ id: r.id, titulo: r.titulo, url: r.url, kbId: r.kb_id, lastHash: r.last_hash, lastStatus: r.last_status, lastCheckedAt: r.last_checked_at, lastChangedAt: r.last_changed_at, lastText: r.last_text ?? null })),
         events: (e ?? []).map(toRadarEvent),
       };
     },
-    async upsertRadarSource(r) { await db.from('radar_sources').upsert({ id: r.id, titulo: r.titulo, url: r.url, kb_id: r.kbId, last_hash: r.lastHash, last_status: r.lastStatus, last_checked_at: r.lastCheckedAt, last_changed_at: r.lastChangedAt }); },
-    async addRadarEvent(e) { await db.from('radar_events').insert({ source_id: e.sourceId, kind: e.kind, excerpt: e.excerpt }); },
+    async upsertRadarSource(r) { await db.from('radar_sources').upsert({ id: r.id, titulo: r.titulo, url: r.url, kb_id: r.kbId, last_hash: r.lastHash, last_status: r.lastStatus, last_checked_at: r.lastCheckedAt, last_changed_at: r.lastChangedAt, ...(r.lastText !== undefined ? { last_text: r.lastText } : {}) }); },
+    async addRadarEvent(e) { const { data } = await db.from('radar_events').insert({ source_id: e.sourceId, kind: e.kind, excerpt: e.excerpt, ...(e.changeDetected ? { change_detected: e.changeDetected } : {}), ...(e.summary ? { summary: e.summary } : {}) }).select('id').single(); return data?.id as number | undefined; },
     async patchRadarEvent(id, p, actor) {
       const { data: cur } = await db.from('radar_events').select('version').eq('id', id).maybeSingle();
       const row: Row = { version: (cur?.version ?? 1) + 1 };

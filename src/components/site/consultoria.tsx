@@ -67,7 +67,7 @@ export function Inovacao() {
   const items = [
     ['ROTA IA', 'Assistente treinado no Método ROTA que tira dúvidas, indica o próximo passo e prepara a leitura inicial das análises de perfil para os mentores.', '✦'],
     ['Motor da Bússola', 'Regras versionadas que cruzam afinidade, prontidão e acesso aos recursos: a mesma resposta gera sempre o mesmo resultado.', '◎'],
-    ['Radar 360°', 'Monitoramento diário de 25 páginas oficiais do TikTok. Mudou a regra? A equipe revisa antes de qualquer recomendação.', '◈'],
+    ['Central de Diretrizes', 'Leitura de hora em hora de 25 páginas oficiais do TikTok. Mudou a regra? Veja tudo explicado na Central de Diretrizes do site.', '◈'],
     ['Painel da mentoria', 'CRM próprio com o histórico de cada participante, análises, metas e indicadores — decisões com dado, não com palpite.', '▣'],
   ];
   return (

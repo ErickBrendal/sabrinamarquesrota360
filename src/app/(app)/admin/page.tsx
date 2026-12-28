@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ADMIN_TABS } from '@/lib/nav';
 import { Badge, EmptyState, Stat } from '@/components/ui/primitives';
 import { AdminNav } from '@/components/admin/AdminNav';
+import { CheckNow, GuidelineEditor, Unpublish } from '@/components/admin/Diretrizes';
 import { ProspectsBoard } from '@/components/admin/Prospects';
 import { getProspects } from '@/lib/prospects/repo';
 import { isDue, prospectSummary, sortForWork, type Prospect } from '@/lib/prospects/types';
@@ -10,7 +11,7 @@ import { env, flags } from '@/lib/env';
 import { requireStaff } from '@/lib/supabase/server';
 import { getRepo } from '@/lib/data';
 import { AdminLogin } from '@/components/admin/Login';
-import { JsonEditor, KbRestore, PublishVersion, RadarEditor, RadarReview, RadarRun, StageSelect } from '@/components/admin/Actions';
+import { JsonEditor, KbRestore, PublishVersion, StageSelect } from '@/components/admin/Actions';
 import { computeFunnel } from '@/lib/analytics/funnel';
 import { PIPELINE, pipelineOf } from '@/lib/data/types';
 import { methodologyV2 } from '@/lib/rota/v2/methodology.v2';
@@ -35,9 +36,10 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   const sp = await searchParams;
   const tab = ADMIN_TABS.some(([k]) => k === sp.tab) ? sp.tab! : sp.tab === 'oportunidades' ? 'crm' : 'inicio';
   const c = getConsultoria();
-  const [prospects, analyses, orders] = await Promise.all([getProspects().list(), c.listAnalyses(), c.listOrders()]);
+  const [prospects, analyses, orders, radar] = await Promise.all([getProspects().list(), c.listAnalyses(), c.listOrders(), getRepo().listRadar()]);
+  const guidelineQueue = radar.events.filter((e) => e.kind === 'changed' && ['identificado', 'em_analise', 'revisado', 'aprovado'].includes(e.workflow ?? 'identificado')).length;
   const ps = prospectSummary(prospects);
-  const badges = { carteira: ps.due, analises: analyses.filter((a) => a.status === 'nova').length, pedidos: orders.filter((o) => o.status === 'aguardando_pagamento').length };
+  const badges = { carteira: ps.due, analises: analyses.filter((a) => a.status === 'nova').length, pedidos: orders.filter((o) => o.status === 'aguardando_pagamento').length, radar: guidelineQueue };
   const title = ADMIN_TABS.find(([k]) => k === tab)?.[1] ?? 'Início';
   return (
     <section className="wrap pb-16 pt-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 lg:pt-8">
@@ -47,7 +49,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
           <div><p className="eyebrow hidden lg:block">Painel · Rota do Criador 360°</p><h1 className="text-2xl font-bold sm:text-3xl lg:mt-1">{tab === 'inicio' ? `Olá, ${staff.name}` : title}</h1></div>
           {staff.dev && <Badge tone="sun">modo desenvolvimento</Badge>}
         </header>
-        {tab === 'inicio' && <Home prospects={prospects} analyses={analyses} orders={orders} repoKind={getRepo().kind} />}
+        {tab === 'inicio' && <Home prospects={prospects} analyses={analyses} orders={orders} repoKind={getRepo().kind} guidelines={guidelineQueue} lastCheck={radar.sources.map((x) => x.lastCheckedAt).filter(Boolean).sort().pop() ?? null} />}
         {tab === 'carteira' && <ProspectsBoard list={prospects} />}
         {tab === 'participantes' && <Participants sp={sp} />}
         {tab === 'analises' && <Analyses sp={sp} />}
@@ -68,7 +70,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
 
 type Analysis = Awaited<ReturnType<ReturnType<typeof getConsultoria>['listAnalyses']>>[number];
 type Order = Awaited<ReturnType<ReturnType<typeof getConsultoria>['listOrders']>>[number];
-async function Home({ prospects, analyses, orders, repoKind }: { prospects: Prospect[]; analyses: Analysis[]; orders: Order[]; repoKind: string }) {
+async function Home({ prospects, analyses, orders, repoKind, guidelines, lastCheck }: { prospects: Prospect[]; analyses: Analysis[]; orders: Order[]; repoKind: string; guidelines: number; lastCheck: string | null }) {
   const participants = await getParticipants().list();
   const ps = prospectSummary(prospects); const pa = summarize(participants);
   const due = sortForWork(prospects.filter((p) => isDue(p))).slice(0, 5);
@@ -84,6 +86,11 @@ async function Home({ prospects, analyses, orders, repoKind }: { prospects: Pros
   const funnel: [string, number][] = [['Possíveis clientes', ps.open], ['Cadastros', pa.total], ['Análises', analyses.length], ['Clientes ativos', pa.activeClients]];
   return (
     <div className="space-y-6">
+      <Link href="/admin?tab=radar" className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 transition hover:border-lilac ${guidelines ? 'border-sun bg-sun/10' : 'border-line bg-deep'}`}>
+        <span className="flex items-center gap-3"><span className={`grid h-10 w-10 place-items-center rounded-full text-lg ${guidelines ? 'bg-sun text-night' : 'bg-lilac/15 text-lilac'}`}>{guidelines ? '!' : '✓'}</span>
+          <span><b className="block">{guidelines ? `${guidelines} mudança(s) nas diretrizes do TikTok para revisar` : 'Diretrizes do TikTok sem mudanças novas'}</b><span className="text-xs text-mist/55">Central de Diretrizes · última verificação {lastCheck ? ago(lastCheck) : 'ainda não feita'}</span></span></span>
+        <span className="text-sm text-lilac underline">{guidelines ? 'Revisar agora' : 'Abrir Central'}</span>
+      </Link>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {todo.map(([l, n, h, href]) => (
           <Link key={l} href={href} className={`card !p-4 transition hover:border-lilac ${n ? '!border-sun/60' : ''}`}>
@@ -345,36 +352,63 @@ async function Analytics({ sp }: { sp: Record<string, string | undefined> }) {
   );
 }
 
-const WF_LABEL: Record<string, string> = { identificado: 'Identificado', em_analise: 'Em análise', revisado: 'Revisado', aprovado: 'Aprovado', publicado: 'Publicado na base', aplicado: 'Aplicado', descartado: 'Descartado' };
 async function Radar() {
   const { sources, events } = await getRepo().listRadar();
-  const open = events.filter((e) => !['aplicado', 'descartado'].includes(e.workflow ?? 'identificado') && e.reviewStatus !== 'ignorado');
-  const flow = ['identificado', 'em_analise', 'revisado', 'aprovado', 'publicado', 'aplicado'];
+  const src = (id: string) => sources.find((s) => s.id === id);
+  const queue = events.filter((e) => e.kind === 'changed' && ['identificado', 'em_analise', 'revisado', 'aprovado'].includes(e.workflow ?? 'identificado'));
+  const published = events.filter((e) => ['publicado', 'aplicado'].includes(e.workflow ?? '')).slice(0, 20);
+  const last = sources.map((s) => s.lastCheckedAt).filter(Boolean).sort().pop() ?? null;
+  const limited = sources.filter((s) => s.lastText != null && s.lastText.length < 500);
+  const failing = sources.filter((s) => s.lastStatus == null || s.lastStatus >= 400);
   return (
     <div className="space-y-6">
-      <div className="card flex flex-wrap items-center justify-between gap-4">
-        <div><h2 className="font-semibold">Radar 360°: governança das atualizações oficiais</h2><p className="text-sm text-mist/60">O TikTok não oferece API de mudanças de diretrizes. O Radar compara o texto de páginas oficiais e abre um fluxo editorial. Nenhuma notícia muda regras de diagnóstico sozinha: só um admin aprova, publica na base e aplica à metodologia.</p></div>
-        <RadarRun />
+      <div className="card grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <p className="flex items-center gap-2 text-sm"><span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lilac opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lilac" /></span><b>Monitorando {sources.length || 25} páginas oficiais do TikTok</b></p>
+          <p className="mt-1 text-sm text-mist/65">Última verificação: <b className="text-mist">{last ? `${ago(last)} (${dt(last)})` : 'ainda não feita'}</b> · verificação automática de hora em hora · vocês recebem um e-mail quando uma página mudar.</p>
+          <p className="mt-1 text-xs text-mist/45">O TikTok não avisa mudanças por API. A Central lê as páginas oficiais, compara com a leitura anterior e mostra o que entrou e o que saiu. Nada vai para o site sem a revisão de vocês.</p>
+        </div>
+        <CheckNow />
       </div>
-      <div className="flex flex-wrap gap-2 text-xs">{flow.map((w, k) => <span key={w} className="chip">{k + 1}. {WF_LABEL[w]} · {events.filter((e) => (e.workflow ?? 'identificado') === w).length}</span>)}</div>
-      <div className="card"><h2 className="font-semibold">Em andamento ({open.length})</h2>
-        <ul className="mt-4 space-y-3 text-sm">{open.map((e) => { const src = sources.find((s) => s.id === e.sourceId); return (
-          <li key={e.id} className="rounded-xl border border-line p-3">
-            <div className="flex flex-wrap justify-between gap-2"><span className="font-semibold">{src?.titulo ?? e.sourceId}</span><span className="chip">{WF_LABEL[e.workflow ?? 'identificado']} · {e.kind === 'changed' ? 'mudou' : e.kind === 'error' ? 'erro de leitura' : 'primeira leitura'} · {dt(e.detectedAt)} · v{e.version ?? 1}</span></div>
-            <p className="mt-1 text-xs text-mist/50">Região {e.region ?? 'BR'}{e.routesImpacted?.length ? ` · rotas: ${e.routesImpacted.join(', ')}` : ''}</p>
-            {src && <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-xs text-lilac underline">abrir fonte oficial</a>}
-            <p className="mt-2 text-xs text-mist/60">{e.excerpt}</p>
-            <RadarEditor id={e.id} workflow={e.workflow ?? 'identificado'} summary={e.summary ?? null} routes={e.routesImpacted ?? []} />
-            {e.kind === 'first_seen' && <div className="mt-2"><RadarReview id={e.id} /></div>}
+
+      <div className="grid grid-cols-3 gap-3">
+        <div className={`card !p-4 ${queue.length ? '!border-sun/60' : ''}`}><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Para revisar</p><p className={`mt-1 text-3xl font-bold ${queue.length ? 'text-sun' : 'text-mist/40'}`}>{queue.length}</p></div>
+        <div className="card !p-4"><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Publicadas no site</p><p className="mt-1 text-3xl font-bold">{published.length}</p></div>
+        <div className="card !p-4"><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Páginas com alerta</p><p className="mt-1 text-3xl font-bold">{failing.length + limited.length}</p></div>
+      </div>
+
+      <section>
+        <h2 className="text-lg font-semibold">Mudanças para revisar</h2>
+        {!queue.length && <div className="card mt-3 text-sm text-mist/60">Nenhuma mudança nova nas páginas oficiais. Quando algo mudar, aparece aqui com o que entrou e o que saiu, e chega um e-mail para vocês.</div>}
+        <ul className="mt-3 grid gap-3">{queue.map((e) => { const s = src(e.sourceId); return (
+          <li key={e.id} className="card !border-sun/50">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div><p className="text-xs text-sun">Mudou em {dt(e.detectedAt)}</p><h3 className="font-semibold">{s?.titulo ?? e.sourceId}</h3></div>{s && <a href={s.url} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-1.5 !text-xs">Abrir página oficial ↗</a>}</div>
+            {e.changeDetected ? <pre className="mt-3 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl bg-night p-3 text-xs leading-relaxed text-mist/80">{e.changeDetected}</pre> : <p className="mt-3 text-sm text-mist/60">{e.excerpt}</p>}
+            <GuidelineEditor id={e.id} summary={e.summary ?? null} routes={e.routesImpacted ?? []} effectiveAt={e.effectiveAt ?? null} />
           </li>); })}</ul>
-        {!open.length && <p className="mt-3 text-sm text-mist/60">Nada em andamento.</p>}
-      </div>
-      <div className="overflow-x-auto rounded-2xl border border-line"><table className="w-full text-left text-sm"><thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Fonte</th><th>HTTP</th><th>Última verificação</th><th>Última mudança</th></tr></thead>
-        <tbody>{sources.map((s) => <tr key={s.id} className="border-t border-line"><td className="p-3"><a className="underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.titulo}</a></td><td>{s.lastStatus ?? '—'}</td><td>{dt(s.lastCheckedAt)}</td><td>{dt(s.lastChangedAt)}</td></tr>)}</tbody></table>
-        {!sources.length && <p className="p-6 text-sm text-mist/60">Ainda não verificado. Use “Verificar fontes agora” ou aguarde o agendamento.</p>}
-      </div>
+      </section>
+
+      <section>
+        <h2 className="text-lg font-semibold">Publicadas no site</h2>
+        {!published.length ? <p className="mt-2 text-sm text-mist/55">Nada publicado ainda. A página pública <a href="/diretrizes" className="text-lilac underline" target="_blank">/diretrizes</a> mostra as regras oficiais em vigor da base enquanto isso.</p>
+          : <ul className="mt-3 grid gap-2">{published.map((e) => <li key={e.id} className="rounded-2xl border border-line bg-deep p-4 text-sm"><div className="flex flex-wrap justify-between gap-2"><b>{src(e.sourceId)?.titulo ?? e.sourceId}</b><span className="text-xs text-mist/50">publicada {e.publishedAt ? dt(e.publishedAt) : ''} · <Unpublish id={e.id} /></span></div><p className="mt-1 text-mist/70">{e.summary}</p></li>)}</ul>}
+      </section>
+
+      <details className="card">
+        <summary className="cursor-pointer font-semibold">Páginas monitoradas ({sources.length})</summary>
+        {(failing.length > 0 || limited.length > 0) && <p className="mt-3 text-xs text-sun">{failing.length ? `${failing.length} página(s) não abriram na última leitura. ` : ''}{limited.length ? `${limited.length} página(s) são montadas por JavaScript e mostram pouco texto: confiram de vez em quando direto no link.` : ''}</p>}
+        <ul className="mt-3 divide-y divide-line/70 text-sm">{sources.map((s) => <li key={s.id} className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <a className="min-w-0 hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.titulo}</a>
+          <span className="shrink-0 text-xs text-mist/50">{s.lastStatus == null || s.lastStatus >= 400 ? <span className="text-sun">não abriu</span> : s.lastText != null && s.lastText.length < 500 ? <span className="text-sun">leitura limitada</span> : 'ok'} · lida {s.lastCheckedAt ? ago(s.lastCheckedAt) : '—'}{s.lastChangedAt ? ` · mudou ${dt(s.lastChangedAt)}` : ''}</span>
+        </li>)}</ul>
+      </details>
     </div>
   );
+}
+
+function ago(iso: string) {
+  const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 1) return 'agora'; if (m < 60) return `há ${m} min`; const h = Math.round(m / 60); if (h < 48) return `há ${h} h`; return `há ${Math.round(h / 24)} dias`;
 }
 
 async function Kb() {

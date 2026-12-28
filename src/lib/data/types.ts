@@ -85,7 +85,7 @@ export interface MissionRow { missionId: string; status: 'iniciada' | 'concluida
 
 export type RadarWorkflow = 'identificado' | 'em_analise' | 'revisado' | 'aprovado' | 'publicado' | 'aplicado' | 'descartado';
 
-export interface RadarSourceRow { id: string; titulo: string; url: string; kbId: string | null; lastHash: string | null; lastStatus: number | null; lastCheckedAt: string | null; lastChangedAt: string | null }
+export interface RadarSourceRow { id: string; titulo: string; url: string; kbId: string | null; lastHash: string | null; lastStatus: number | null; lastCheckedAt: string | null; lastChangedAt: string | null; lastText?: string | null }
 export interface RadarEventRow {
   id: number; sourceId: string; detectedAt: string; kind: 'changed' | 'error' | 'first_seen'; excerpt: string | null; reviewStatus: 'pendente' | 'revisado' | 'ignorado'; reviewNote: string | null;
   workflow?: RadarWorkflow; region?: string | null; summary?: string | null; changeDetected?: string | null; routesImpacted?: string[]; productsImpacted?: string[];
@@ -135,7 +135,7 @@ export interface Repo {
   upsertKb(item: KbItem, actor: string): Promise<void>;
   listRadar(): Promise<{ sources: RadarSourceRow[]; events: RadarEventRow[] }>;
   upsertRadarSource(s: RadarSourceRow): Promise<void>;
-  addRadarEvent(e: Omit<RadarEventRow, 'id' | 'detectedAt' | 'reviewStatus' | 'reviewNote'>): Promise<void>;
+  addRadarEvent(e: Omit<RadarEventRow, 'id' | 'detectedAt' | 'reviewStatus' | 'reviewNote'>): Promise<number | void>;
   reviewRadarEvent(id: number, status: RadarEventRow['reviewStatus'], note: string, actor: string): Promise<void>;
   patchRadarEvent(id: number, p: Partial<Pick<RadarEventRow, 'workflow' | 'summary' | 'changeDetected' | 'routesImpacted' | 'productsImpacted' | 'region' | 'publishedAt' | 'effectiveAt' | 'reviewNote'>>, actor: string): Promise<void>;
   listKbVersions(id: string): Promise<{ versao: number; snapshot: KbItem; changedAt: string }[]>;

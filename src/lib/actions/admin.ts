@@ -14,6 +14,7 @@ import { runEngineV2 } from '../rota/v2/engine';
 import { runEngine } from '../rota/engine';
 import { ROUTES } from '../rota/types';
 import { runRadar } from '../radar/check';
+import { summarizeGuidelineChange } from '../ai/consultoria';
 import { TEST_PROFILES_FOR_PREVIEW, TEST_PROFILES_V2_PREVIEW } from '../methodology/preview';
 
 type Result<T = undefined> = { ok: true; data?: T } | { ok: false; error: string; errors?: string[] };
@@ -48,8 +49,8 @@ export async function reviewRadarEvent(id: number, status: 'revisado' | 'ignorad
 
 export async function runRadarNow(): Promise<Result<{ checked: number; changed: number; errors: number }>> {
   const st = await requireStaff('admin'); if (!st) return denied;
-  const r = await runRadar(getRepo());
-  revalidatePath('/admin');
+  const r = await runRadar(getRepo(), { delayMs: 300, summarize: flags.ai ? summarizeGuidelineChange : undefined });
+  revalidatePath('/admin'); revalidatePath('/diretrizes');
   return { ok: true, data: { checked: r.checked, changed: r.changed.length, errors: r.errors.length } };
 }
 
@@ -154,7 +155,7 @@ export async function addActivity(leadId: string, raw: unknown): Promise<Result>
 // ---------- Radar 360° editorial ----------
 const RadarPatch = z.object({
   workflow: z.enum(['identificado', 'em_analise', 'revisado', 'aprovado', 'publicado', 'aplicado', 'descartado']).optional(),
-  summary: z.string().trim().max(1000).optional(), changeDetected: z.string().trim().max(1000).optional(),
+  summary: z.string().trim().max(1200).optional(), changeDetected: z.string().trim().max(1000).optional(),
   routesImpacted: z.array(z.enum(ROUTES)).optional(), productsImpacted: z.array(z.enum(['live', 'shop', 'conteudo', 'monetizacao', 'ia', 'conta'])).optional(),
   region: z.string().max(10).optional(), publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(), effectiveAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
   reviewNote: z.string().max(1000).optional(),
@@ -169,9 +170,16 @@ export async function patchRadar(id: number, raw: unknown): Promise<Result> {
     const { events } = await getRepo().listRadar();
     if (!events.find((e) => e.id === id)?.summary) return { ok: false, error: 'Escreva o resumo da alteração antes de aprovar' };
   }
+  if (p.data.workflow && ['publicado', 'aplicado'].includes(p.data.workflow)) {
+    const { events } = await getRepo().listRadar();
+    const cur = events.find((e) => e.id === id);
+    const sum = p.data.summary ?? cur?.summary ?? '';
+    if (/^\[Rascunho da IA/.test(sum)) return { ok: false, error: 'Revise o rascunho da IA e apague a marcação [Rascunho da IA] antes de publicar' };
+    if (!cur?.publishedAt && p.data.publishedAt === undefined) p.data.publishedAt = new Date().toISOString().slice(0, 10);
+  }
   await getRepo().patchRadarEvent(id, p.data, st.id);
   await getRepo().audit(st.id, 'radar.patch', 'radar_event', String(id), { workflow: p.data.workflow ?? null });
-  revalidatePath('/admin');
+  revalidatePath('/admin'); revalidatePath('/diretrizes');
   return { ok: true };
 }
 
