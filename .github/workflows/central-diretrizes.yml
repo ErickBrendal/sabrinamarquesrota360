@@ -22,7 +22,7 @@ jobs:
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
-          if [ -z "$CRON_SECRET" ]; then echo "::error::Cadastre o segredo CRON_SECRET no repositório"; exit 1; fi
+          if [ -z "$CRON_SECRET" ]; then echo "::warning::Cadastre o segredo CRON_SECRET no repositório para ativar o aviso"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           code=$(curl -sS -o report.json -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $CRON_SECRET" https://sabrinamarquesrota360.vercel.app/api/cron/radar?modo=status)
           echo "HTTP $code"; cat report.json; echo
           [ "$code" = "200" ] || { echo "::error::Verificação falhou (HTTP $code)"; exit 1; }
