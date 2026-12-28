@@ -40,7 +40,7 @@ Fonte do valor-hora: tabela de valores de consultoria do Sebrae SP, conforme com
 
 ## Central de Diretrizes (v6)
 - Painel → **Central de Diretrizes** (`/admin?tab=radar`) e página pública **/diretrizes**.
-- Leitura de 25 páginas oficiais: de hora em hora pelo GitHub Actions (`.github/workflows/central-diretrizes.yml`) e 1x/dia pela Vercel Cron.
+- Leitura de 25 páginas oficiais de hora em hora pela Vercel Cron (plano Pro, minuto 7). O GitHub Actions (`.github/workflows/central-diretrizes.yml`) consulta `?modo=status` no minuto 25 e avisa.
 - Guarda o texto da última leitura (`radar_sources.last_text`, migração 0007) e mostra o que entrou e o que saiu. Mudanças só de datas e números são ignoradas.
 - Com a OpenAI configurada, a IA escreve um rascunho marcado "[Rascunho da IA — revisar]". Só publica no site depois que um admin revisa e remove a marcação.
 - Aviso: quando há mudança, o workflow abre uma issue no GitHub (e-mail para quem acompanha o repositório). Requer o segredo `CRON_SECRET` no repositório.
