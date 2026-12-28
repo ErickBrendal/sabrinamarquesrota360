@@ -20,18 +20,25 @@ export function ParticipantsBoard({ list, summary, linkFor, toolbar, view = 'qua
   ];
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {stats.map(([l, v, h]) => <div key={l} className="card !p-4"><p className="text-xs uppercase tracking-wider text-mist/60">{l}</p><p className="mt-1 text-2xl font-bold sm:text-3xl">{v}</p><p className="text-xs text-mist/50">{h}</p></div>)}
       </div>
       {summary.pendingFollowUps > 0 && <p className="rounded-xl border border-sun/50 bg-sun/10 px-4 py-2 text-sm text-sun">{summary.pendingFollowUps} próximo(s) passo(s) com data vencida.</p>}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">{toolbar}</div>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+        <div className="min-w-0 flex-1">{toolbar}</div>
         {viewHref && <div className="flex gap-1 rounded-full border border-line p-1 text-sm">{(['quadro', 'lista'] as const).map((v) => <a key={v} href={viewHref(v)} className={`rounded-full px-3 py-1 ${view === v ? 'bg-sun text-night' : 'text-mist/70'}`}>{v === 'quadro' ? 'Quadro' : 'Lista'}</a>)}</div>}
       </div>
       {!list.length ? (
         <div className="card text-center text-sm text-mist/60">Nenhum participante encontrado. Os cadastros feitos em <b>/cadastro</b> e os pedidos da Sessão Zero aparecem aqui.</div>
-      ) : view === 'lista' ? (
-        <div className="overflow-x-auto rounded-2xl border border-line">
+      ) : view === 'lista' ? (<>
+        <ul className="grid gap-2 md:hidden">{list.map((p) => (
+          <li key={p.id}><a href={linkFor(p.id)} className="block rounded-2xl border border-line bg-deep p-4 text-sm">
+            <div className="flex items-center justify-between gap-2"><b className="truncate">{p.name}</b><StatusChip status={p.status} /></div>
+            <p className="mt-1 truncate text-xs text-mist/55">{p.tiktok ? `${p.tiktok} · ` : ''}{p.email}</p>
+            <p className="mt-1 text-xs text-mist/60">{labelOf(INTERESTS, p.interest)}{p.owner ? ` · com ${p.owner}` : ''}</p>
+            {p.nextStep && <p className="mt-1 text-xs text-lilac">→ {p.nextStep}{p.nextStepAt ? ` · ${d(p.nextStepAt)}` : ''}</p>}
+          </a></li>))}</ul>
+        <div className="hidden overflow-x-auto rounded-2xl border border-line md:block">
           <table className="w-full text-left text-sm">
             <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Nome</th><th>Status</th><th>Contato</th><th>Interesse</th><th>Plano</th><th>Responsável</th><th>Cadastro</th></tr></thead>
             <tbody>{list.map((p) => (
@@ -45,7 +52,7 @@ export function ParticipantsBoard({ list, summary, linkFor, toolbar, view = 'qua
                 <td className="text-xs">{d(p.createdAt)}</td>
               </tr>))}</tbody>
           </table>
-        </div>
+        </div></>
       ) : (
         <div className="flex gap-3 overflow-x-auto pb-2">
           {PARTICIPANT_STATUS.map(([k, l]) => { const items = list.filter((p) => p.status === k); return (

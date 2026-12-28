@@ -48,7 +48,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[34rem]">
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem] lg:mb-10">
           <TickRing className="absolute inset-0 animate-orbit" />
           <div className="rings absolute inset-[6%] rounded-full" />
           <div className="absolute inset-[10%] rounded-full border border-dashed border-lilac/25 animate-orbit-rev" />
@@ -67,7 +67,7 @@ export function Hero() {
           <div className="absolute left-[56%] top-[74%] z-20 w-[24%]">
             <img src={asset('brand/erick-rota.webp')} alt="Erick Almeida, Papo Tech, tecnologia da ROTA" className="w-full rounded-full drop-shadow-[0_15px_40px_rgba(0,0,0,.6)]" />
           </div>
-          <div className="absolute -left-6 top-[80%] z-20 hidden w-44 rounded-2xl border border-line bg-night/90 p-4 shadow-2xl backdrop-blur sm:block">
+          <div className="absolute -left-6 top-[80%] z-20 hidden w-44 rounded-2xl border border-line bg-night/90 p-4 shadow-2xl backdrop-blur lg:block">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-lilac">Exemplo de mapa</p>
             <p className="mt-1 text-lg font-bold">Rota LIVE <span className="text-sun">89</span></p>
             <p className="text-[10px] text-mist/50">afinidade</p>

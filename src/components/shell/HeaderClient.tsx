@@ -22,7 +22,7 @@ export function MobileMenu() {
   useEffect(() => { setOpen(false); }, [p]);
   useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [open]);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button aria-label={open ? 'Fechar menu' : 'Abrir menu'} aria-expanded={open} onClick={() => setOpen(!open)}
         className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-mist">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>{open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
@@ -55,7 +55,7 @@ export function StickyCta() {
   }, [p]);
   if (hide(p, NO_STICKY)) return null;
   return (
-    <div aria-hidden={!show} className={`fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-night/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 md:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
+    <div aria-hidden={!show} className={`fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-night/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-300 lg:hidden ${show ? 'translate-y-0' : 'translate-y-full'}`}>
       <div className="flex items-center gap-3">
         <p className="flex-1 text-xs leading-tight text-mist/70"><b className="block text-sm text-mist">Qual rota é a sua?</b>Grátis, sem cadastro</p>
         <Link href="/diagnostico" tabIndex={show ? 0 : -1} className="btn-sun shrink-0 !px-5 !py-3">Descobrir →</Link>
