@@ -30,3 +30,10 @@ Fonte do valor-hora: tabela de valores de consultoria do Sebrae SP, conforme com
 - Botão flutuante em todas as páginas públicas (fora do diagnóstico e do painel). Responde sobre o método, os produtos e por onde começar, e indica o próximo passo com um botão (Bússola, análise, e-book, mentorias, Semana da Vitrine, Academy).
 - Regras no prompt: respostas curtas, sem promessas de resultado, sem inventar requisitos do TikTok, sem preço de mentoria, sem coletar dados pessoais; menores orientados com segurança.
 - A conversa não é gravada; e-mails, telefones e CPFs digitados são removidos antes do envio à OpenAI. Uso e latência vão para `api_usage` (fonte `assistente`). Limites: 25 mensagens/hora por IP e `ASSISTANT_DAILY_LIMIT` (padrão 400/dia).
+
+## Carteira de possíveis clientes (v5)
+- Painel → **Possíveis clientes** (`/admin?tab=carteira`). Tabela `prospects` (migração 0006, só aditiva, RLS só para administradores).
+- Guarda só o @, nome de exibição, origem, etapa, temperatura, responsável, interesse, datas de contato e notas. Nenhum conteúdo de conversa.
+- "Importar lista": um perfil por linha (`@usuario`, `@usuario | Nome` ou link). Repetidos são ignorados.
+- "Falei hoje": registra o contato e agenda o próximo para daqui a 3 dias.
+- Painel reorganizado em grupos (Dia a dia, Negócio, Dados, Conteúdo) com barra lateral no computador e seletor de seções no tablet e celular. A aba **Início** mostra o que precisa de ação hoje.

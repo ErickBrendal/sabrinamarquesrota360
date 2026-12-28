@@ -1,7 +1,11 @@
 import { BusinessModel } from '@/components/admin/BusinessModel';
 import Link from 'next/link';
 import { ADMIN_TABS } from '@/lib/nav';
-import { Badge, EmptyState, PageHeader, Stat, Tabs } from '@/components/ui/primitives';
+import { Badge, EmptyState, Stat } from '@/components/ui/primitives';
+import { AdminNav } from '@/components/admin/AdminNav';
+import { ProspectsBoard } from '@/components/admin/Prospects';
+import { getProspects } from '@/lib/prospects/repo';
+import { isDue, prospectSummary, sortForWork, type Prospect } from '@/lib/prospects/types';
 import { env, flags } from '@/lib/env';
 import { requireStaff } from '@/lib/supabase/server';
 import { getRepo } from '@/lib/data';
@@ -29,18 +33,22 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
   const staff = await requireStaff();
   if (!staff) return <section className="wrap py-16"><AdminLogin supabaseUrl={env.supabaseUrl} anonKey={env.supabaseAnon} devMode={flags.devAdmin} /></section>;
   const sp = await searchParams;
-  const tab = sp.tab ?? 'participantes';
-  const repo = getRepo();
+  const tab = ADMIN_TABS.some(([k]) => k === sp.tab) ? sp.tab! : sp.tab === 'oportunidades' ? 'crm' : 'inicio';
+  const c = getConsultoria();
+  const [prospects, analyses, orders] = await Promise.all([getProspects().list(), c.listAnalyses(), c.listOrders()]);
+  const ps = prospectSummary(prospects);
+  const badges = { carteira: ps.due, analises: analyses.filter((a) => a.status === 'nova').length, pedidos: orders.filter((o) => o.status === 'aguardando_pagamento').length };
+  const title = ADMIN_TABS.find(([k]) => k === tab)?.[1] ?? 'Início';
   return (
-    <section className="wrap py-10">
-      <PageHeader eyebrow="Rota do Criador 360°" title={`Olá, ${staff.name}`} description="Área restrita aos administradores (Erick e Sabrina)." actions={<>
-        {staff.dev && <Badge tone="sun">modo desenvolvimento</Badge>}
-        <Badge>banco: {repo.kind === 'memory' ? 'memória (local)' : 'Supabase'}</Badge>
-        <Badge>IA: {flags.ai ? 'ativa' : 'desligada (explicação automática)'}</Badge>
-        <Badge>TikTok Login Kit: {flags.tiktokLogin ? 'ativo' : 'aguardando aprovação'}</Badge>
-      </>} />
-      <div className="mt-6"><Tabs items={ADMIN_TABS} active={tab} hrefFor={(k) => `/admin?tab=${k}`} /></div>
-      <div className="mt-8">
+    <section className="wrap pb-16 pt-4 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 lg:pt-8">
+      <AdminNav active={tab} badges={badges} who={staff.name} />
+      <div className="min-w-0 pt-4 lg:pt-0">
+        <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div><p className="eyebrow hidden lg:block">Painel · Rota do Criador 360°</p><h1 className="text-2xl font-bold sm:text-3xl lg:mt-1">{tab === 'inicio' ? `Olá, ${staff.name}` : title}</h1></div>
+          {staff.dev && <Badge tone="sun">modo desenvolvimento</Badge>}
+        </header>
+        {tab === 'inicio' && <Home prospects={prospects} analyses={analyses} orders={orders} repoKind={getRepo().kind} />}
+        {tab === 'carteira' && <ProspectsBoard list={prospects} />}
         {tab === 'participantes' && <Participants sp={sp} />}
         {tab === 'analises' && <Analyses sp={sp} />}
         {tab === 'pedidos' && <Orders />}
@@ -48,13 +56,62 @@ export default async function Admin({ searchParams }: { searchParams: Promise<Re
         {tab === 'visao' && <Overview />}
         {tab === 'analytics' && <Analytics sp={sp} />}
         {tab === 'diagnosticos' && <Diagnostics />}
-        {(tab === 'crm' || tab === 'oportunidades') && <Crm />}
+        {tab === 'crm' && <Crm />}
         {tab === 'radar' && <Radar />}
         {tab === 'base' && <Kb />}
         {tab === 'metodologia' && <Methodology />}
         {tab === 'comercial' && <Commercial />}
       </div>
     </section>
+  );
+}
+
+type Analysis = Awaited<ReturnType<ReturnType<typeof getConsultoria>['listAnalyses']>>[number];
+type Order = Awaited<ReturnType<ReturnType<typeof getConsultoria>['listOrders']>>[number];
+async function Home({ prospects, analyses, orders, repoKind }: { prospects: Prospect[]; analyses: Analysis[]; orders: Order[]; repoKind: string }) {
+  const participants = await getParticipants().list();
+  const ps = prospectSummary(prospects); const pa = summarize(participants);
+  const due = sortForWork(prospects.filter((p) => isDue(p))).slice(0, 5);
+  const novas = analyses.filter((a) => a.status === 'nova');
+  const aguardando = orders.filter((o) => o.status === 'aguardando_pagamento');
+  const pagosSemEnvio = orders.filter((o) => o.status === 'pago');
+  const todo: [string, number, string, string][] = [
+    ['Contatar hoje', ps.due, 'possíveis clientes com contato vencido', '/admin?tab=carteira'],
+    ['Análises novas', novas.length, 'pedidos de análise para avaliar', '/admin?tab=analises&status=nova'],
+    ['Pix para conferir', aguardando.length, 'pedidos do e-book aguardando pagamento', '/admin?tab=pedidos'],
+    ['E-books para enviar', pagosSemEnvio.length, 'pagos e ainda sem PDF enviado', '/admin?tab=pedidos'],
+  ];
+  const funnel: [string, number][] = [['Possíveis clientes', ps.open], ['Cadastros', pa.total], ['Análises', analyses.length], ['Clientes ativos', pa.activeClients]];
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {todo.map(([l, n, h, href]) => (
+          <Link key={l} href={href} className={`card !p-4 transition hover:border-lilac ${n ? '!border-sun/60' : ''}`}>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">{l}</p>
+            <p className={`mt-1 text-3xl font-bold ${n ? 'text-sun' : 'text-mist/40'}`}>{n}</p>
+            <p className="text-xs text-mist/50">{h}</p>
+          </Link>))}
+      </div>
+      <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
+        <div className="card">
+          <div className="flex items-center justify-between"><h2 className="font-semibold">Próximas conversas</h2><Link href="/admin?tab=carteira" className="text-sm text-lilac underline">Ver carteira</Link></div>
+          {due.length ? <ul className="mt-3 divide-y divide-line/70">{due.map((p) => (
+            <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><span className="min-w-0"><b className="block truncate">{p.displayName ?? `@${p.tiktok}`}</b><span className="text-xs text-mist/50">@{p.tiktok}{p.owner ? ` · ${p.owner}` : ''}</span></span><a className="shrink-0 rounded-full border border-line px-3 py-1 text-xs" href={`https://www.tiktok.com/@${p.tiktok}`} target="_blank" rel="noopener noreferrer">Perfil ↗</a></li>))}</ul>
+            : <p className="mt-3 text-sm text-mist/55">Nenhum contato vencido. {ps.noNext ? `${ps.noNext} perfil(is) em aberto estão sem data de próximo contato.` : ''}</p>}
+        </div>
+        <div className="card">
+          <h2 className="font-semibold">Funil da consultoria</h2>
+          <div className="mt-4 space-y-3">{funnel.map(([l, n]) => { const max = Math.max(1, ...funnel.map(([, v]) => v)); return (
+            <div key={l}><div className="flex justify-between text-sm"><span className="text-mist/75">{l}</span><b>{n}</b></div><div className="mt-1 h-2 rounded-full bg-night"><div className="h-2 rounded-full bg-gradient-to-r from-lilac to-sun" style={{ width: `${Math.max(4, (n / max) * 100)}%` }} /></div></div>); })}</div>
+        </div>
+      </div>
+      {novas.length > 0 && (
+        <div className="card">
+          <div className="flex items-center justify-between"><h2 className="font-semibold">Análises esperando vocês</h2><Link href="/admin?tab=analises" className="text-sm text-lilac underline">Todas</Link></div>
+          <ul className="mt-3 divide-y divide-line/70">{novas.slice(0, 4).map((a) => <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><Link href={`/admin/analises/${a.id}`} className="min-w-0 truncate font-semibold hover:underline">{a.name}</Link><span className="shrink-0 text-xs text-mist/50">{a.summary.rota} · {dtf(a.createdAt)}</span></li>)}</ul>
+        </div>)}
+      <p className="text-xs text-mist/40">Sistema: banco {repoKind === 'memory' ? 'em memória (local)' : 'Supabase'} · IA {flags.ai ? 'ativa' : 'desligada'} · TikTok Login Kit {flags.tiktokLogin ? 'ativo' : 'aguardando aprovação'}</p>
+    </div>
   );
 }
 
@@ -68,10 +125,18 @@ async function Analyses({ sp }: { sp: Record<string, string | undefined> }) {
   const label = Object.fromEntries(ANALISE_STATUS);
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">{ANALISE_STATUS.map(([k, l]) => <Link key={k} href={`/admin?tab=analises&status=${k}`} className={`card !p-4 ${sp.status === k ? 'border-sun' : ''}`}><p className="text-xs uppercase tracking-wider text-mist/60">{l}</p><p className="text-2xl font-bold">{count(k)}</p></Link>)}</div>
-      <div className="flex items-center justify-between"><p className="text-sm text-mist/60">{list.length} análise(s){sp.status ? ` · ${label[sp.status]}` : ''} {sp.status && <Link href="/admin?tab=analises" className="ml-2 text-lilac underline">ver todas</Link>}</p><a className="text-sm text-lilac underline" href="/analise-perfil" target="_blank">Abrir formulário público ↗</a></div>
+      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"><Link href="/admin?tab=analises" className={pillCls(!sp.status)}>Todas <span className="opacity-60">{all.length}</span></Link>{ANALISE_STATUS.map(([k, l]) => <Link key={k} href={`/admin?tab=analises&status=${k}`} className={pillCls(sp.status === k)}>{l} <span className="opacity-60">{count(k)}</span></Link>)}</div>
+      <div className="flex items-center justify-between"><p className="text-sm text-mist/60">{list.length} análise(s){sp.status ? ` · ${label[sp.status]}` : ''}</p><a className="text-sm text-lilac underline" href="/analise-perfil" target="_blank">Abrir formulário público ↗</a></div>
       {!list.length ? <div className="card text-center text-sm text-mist/60">Nenhuma análise ainda. Os pedidos feitos em <b>/analise-perfil</b> aparecem aqui com todas as respostas.</div> : (
-        <div className="overflow-x-auto rounded-2xl border border-line">
+        <>
+        <ul className="grid gap-2 md:hidden">{list.map((a) => (
+          <li key={a.id}><Link href={`/admin/analises/${a.id}`} className="block rounded-2xl border border-line bg-deep p-4">
+            <div className="flex items-center justify-between gap-2"><b className="truncate">{a.name}</b><span className="chip shrink-0">{label[a.status]}</span></div>
+            <p className="mt-1 truncate text-xs text-mist/55">{a.tiktok ?? a.email}</p>
+            <p className="mt-2 text-xs"><b className="text-sun">{a.summary.rota}</b> · {a.summary.nichos.slice(0, 2).join(', ')}</p>
+            <p className="mt-1 text-[11px] text-mist/40">{dtf(a.createdAt)}{a.aiDraft ? ' · rascunho da IA pronto' : ''}</p>
+          </Link></li>))}</ul>
+        <div className="hidden overflow-x-auto rounded-2xl border border-line md:block">
           <table className="w-full text-left text-sm">
             <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Pessoa</th><th>Rota</th><th>Nicho</th><th>Momento</th><th>Status</th><th>IA</th><th>Recebida</th></tr></thead>
             <tbody>{list.map((a) => (
@@ -81,10 +146,12 @@ async function Analyses({ sp }: { sp: Record<string, string | undefined> }) {
                 <td><span className="chip">{label[a.status]}</span></td><td className="text-xs">{a.aiDraft ? '✓' : '—'}</td><td className="text-xs">{dtf(a.createdAt)}</td>
               </tr>))}</tbody>
           </table>
-        </div>)}
+        </div></>)}
     </div>
   );
 }
+
+const pillCls = (on: boolean) => `shrink-0 rounded-full border px-3 py-1.5 text-sm transition ${on ? 'border-sun bg-sun font-semibold text-night' : 'border-line text-mist/75 hover:border-lilac'}`;
 
 async function Orders() {
   const repo = getConsultoria();
@@ -97,7 +164,15 @@ async function Orders() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {([['Pedidos', orders.length], ['Aguardando Pix', orders.filter((o) => o.status === 'aguardando_pagamento').length], ['Pagos', paid.length], ['Recebido (confirmado)', brlf(paid.reduce((t, o) => t + o.amount, 0))]] as const).map(([l, v]) => <div key={l} className="card !p-4"><p className="text-xs uppercase tracking-wider text-mist/60">{l}</p><p className="text-2xl font-bold">{v}</p></div>)}
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-line">
+      <ul className="grid gap-2 md:hidden">{orders.map((o) => (
+        <li key={o.id} className="rounded-2xl border border-line bg-deep p-4 text-sm">
+          <div className="flex items-center justify-between gap-2"><b className="truncate">{o.name}</b><span className="font-semibold">{brlf(o.amount)}</span></div>
+          <p className="mt-1 truncate text-xs text-mist/55">{o.email}{o.whatsapp ? ` · ${o.whatsapp}` : ''}</p>
+          <p className="mt-1 font-mono text-[11px] text-mist/40">{o.code} · {dtf(o.createdAt)}</p>
+          <div className="mt-3"><OrderStatusSelect id={o.id} status={o.status} /></div>
+        </li>))}
+        {!orders.length && <li className="card text-center text-sm text-mist/50">Nenhum pedido ainda.</li>}</ul>
+      <div className="hidden overflow-x-auto rounded-2xl border border-line md:block">
         <table className="w-full text-left text-sm">
           <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Código</th><th>Comprador</th><th>Valor</th><th>Status</th><th>Criado</th></tr></thead>
           <tbody>{orders.map((o) => (
@@ -131,18 +206,17 @@ async function Participants({ sp }: { sp: Record<string, string | undefined> }) 
   const all = await getParticipants().list();
   const list = filterParticipants(all, { q: sp.q, status: sp.status, owner: sp.resp });
   const href = (k: string, v: string) => { const n = new URLSearchParams({ tab: 'participantes', ...Object.fromEntries(Object.entries(sp).filter(([, x]) => x)) as Record<string, string> }); if (v) n.set(k, v); else n.delete(k); return `/admin?${n}`; };
-  const pill = (on: boolean) => `rounded-full border px-3 py-1 text-sm ${on ? 'border-sun bg-sun/10 text-sun' : 'border-line text-mist/80'}`;
   return (
     <ParticipantsBoard list={list} summary={summarize(all)} linkFor={(id) => `/admin/participantes/${id}`} view={sp.ver === 'lista' ? 'lista' : 'quadro'} viewHref={(v) => href('ver', v === 'quadro' ? '' : v)}
-      toolbar={<>
+      toolbar={<div className="grid w-full gap-3">
         <form action="/admin" className="flex gap-2"><input type="hidden" name="tab" value="participantes" />{sp.ver && <input type="hidden" name="ver" value={sp.ver} />}
-          <input name="q" defaultValue={sp.q ?? ''} placeholder="Buscar nome, e-mail, @ ou turma" className="field !w-64 !py-2" aria-label="Buscar participante" /><button className="btn-ghost !py-2">Buscar</button></form>
-        <Link href={href('status', '')} className={pill(!sp.status)}>Todos</Link>
-        {PARTICIPANT_STATUS.map(([k, l]) => <Link key={k} href={href('status', k)} className={pill(sp.status === k)}>{l}</Link>)}
-        <span className="mx-1 text-mist/30">|</span>
-        {OWNERS.map((o) => <Link key={o} href={href('resp', sp.resp === o ? '' : o)} className={pill(sp.resp === o)}>Com {o}</Link>)}
-        <a className="btn-ghost !py-2" href="/api/admin/participantes">Exportar CSV</a>
-      </>} />
+          <input name="q" defaultValue={sp.q ?? ''} placeholder="Buscar nome, e-mail, @ ou turma" className="field !py-2 sm:!w-72" aria-label="Buscar participante" /><button className="btn-ghost !py-2">Buscar</button><a className="btn-ghost hidden !py-2 sm:inline-flex" href="/api/admin/participantes">Exportar CSV</a></form>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          <Link href={href('status', '')} className={pillCls(!sp.status)}>Todos</Link>
+          {PARTICIPANT_STATUS.map(([k, l]) => <Link key={k} href={href('status', k)} className={pillCls(sp.status === k)}>{l}</Link>)}
+          {OWNERS.map((o) => <Link key={o} href={href('resp', sp.resp === o ? '' : o)} className={pillCls(sp.resp === o)}>Com {o}</Link>)}
+        </div>
+      </div>} />
   );
 }
 
