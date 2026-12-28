@@ -86,10 +86,10 @@ describe('Radar de atualizações', () => {
     const repo = memoryRepo();
     const src = RADAR_SOURCES.find((s) => s.id === 'ref-01')!;
     await repo.upsertKb({ id: 'ref-01', categoria: 'diretrizes', tipo: 'regra_oficial', titulo: 't', conteudo: 'conteúdo de teste', fonte: 'f', url: src.url, data_publicacao: null, data_verificacao: '2026-12-22', versao: '1', status: 'valido', rotas: [] }, 'test');
-    let body = '<p>' + 'Diretriz original. '.repeat(40) + '</p>';
+    let body = '<p>' + 'Esta é a diretriz original da comunidade. '.repeat(40) + '</p>';
     const fake = (async () => new Response(body, { status: 200 })) as unknown as typeof fetch;
     await runRadar(repo, { fetchImpl: fake, delayMs: 0, only: ['ref-01'] });
-    body = '<p>' + 'Diretriz alterada. '.repeat(40) + '</p>';
+    body = '<p>' + 'Esta é a nova diretriz alterada da comunidade. '.repeat(40) + '</p>';
     const rep = await runRadar(repo, { fetchImpl: fake, delayMs: 0, only: ['ref-01'] });
     expect(rep.changed).toEqual(['ref-01']);
     const { events } = await repo.listRadar();
