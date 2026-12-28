@@ -1,11 +1,12 @@
-# Central de Diretrizes · verificação de hora em hora das páginas oficiais do TikTok.
+# Central de Diretrizes · aviso por e-mail. A Vercel lê as páginas oficiais de hora em hora (minuto 7);
+# este workflow consulta, no minuto 25, se houve mudança na última hora e abre uma issue.
 # Requer o segredo CRON_SECRET no repositório (Settings → Secrets and variables → Actions),
 # com o MESMO valor cadastrado na Vercel. Quando uma página muda, abre uma issue:
 # o GitHub envia e-mail para quem acompanha o repositório (Watch → All activity).
 name: Central de Diretrizes
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '25 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,13 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Ler páginas oficiais
+      - name: Consultar mudanças da última hora
         id: run
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$CRON_SECRET" ]; then echo "::error::Cadastre o segredo CRON_SECRET no repositório"; exit 1; fi
-          code=$(curl -sS -o report.json -w '%{http_code}' --max-time 290 -H "Authorization: Bearer $CRON_SECRET" https://sabrinamarquesrota360.vercel.app/api/cron/radar)
+          code=$(curl -sS -o report.json -w '%{http_code}' --max-time 60 -H "Authorization: Bearer $CRON_SECRET" https://sabrinamarquesrota360.vercel.app/api/cron/radar?modo=status)
           echo "HTTP $code"; cat report.json; echo
           [ "$code" = "200" ] || { echo "::error::Verificação falhou (HTTP $code)"; exit 1; }
           echo "changed=$(jq '.changed | length' report.json)" >> "$GITHUB_OUTPUT"
