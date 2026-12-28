@@ -145,7 +145,7 @@ export function memoryRepo(): Repo {
     async listKbVersions(id) { return s.kbVersions.filter((v) => v.id === id).map(({ id: _i, ...v }) => v).sort((a, b) => b.versao - a.versao); },
     async listRadar() { return { sources: [...s.radarSources.values()], events: [...s.radarEvents].reverse() }; },
     async upsertRadarSource(r) { s.radarSources.set(r.id, r); },
-    async addRadarEvent(e) { s.radarEvents.push({ ...e, id: s.radarEvents.length + 1, detectedAt: now(), reviewStatus: 'pendente', reviewNote: null, workflow: 'identificado', region: 'BR', routesImpacted: [], productsImpacted: [], version: 1 }); },
+    async addRadarEvent(e) { const id = s.radarEvents.length + 1; s.radarEvents.push({ workflow: 'identificado', region: 'BR', routesImpacted: [], productsImpacted: [], ...e, id, detectedAt: now(), reviewStatus: 'pendente', reviewNote: null, version: 1 }); return id; },
     async reviewRadarEvent(id, status, note) { const e = s.radarEvents.find((x) => x.id === id); if (e) { e.reviewStatus = status; e.reviewNote = note; } },
     async patchRadarEvent(id, p) {
       const e = s.radarEvents.find((x) => x.id === id);

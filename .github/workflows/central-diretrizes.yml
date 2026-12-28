@@ -1,0 +1,42 @@
+# Central de Diretrizes · verificação de hora em hora das páginas oficiais do TikTok.
+# Requer o segredo CRON_SECRET no repositório (Settings → Secrets and variables → Actions),
+# com o MESMO valor cadastrado na Vercel. Quando uma página muda, abre uma issue:
+# o GitHub envia e-mail para quem acompanha o repositório (Watch → All activity).
+name: Central de Diretrizes
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: { group: central-diretrizes, cancel-in-progress: false }
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Ler páginas oficiais
+        id: run
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "::error::Cadastre o segredo CRON_SECRET no repositório"; exit 1; fi
+          code=$(curl -sS -o report.json -w '%{http_code}' --max-time 290 -H "Authorization: Bearer $CRON_SECRET" https://sabrinamarquesrota360.vercel.app/api/cron/radar)
+          echo "HTTP $code"; cat report.json; echo
+          [ "$code" = "200" ] || { echo "::error::Verificação falhou (HTTP $code)"; exit 1; }
+          echo "changed=$(jq '.changed | length' report.json)" >> "$GITHUB_OUTPUT"
+      - name: Avisar mudança
+        if: steps.run.outputs.changed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "A Central de Diretrizes encontrou mudança em $(jq '.changed | length' report.json) página(s) oficial(is) do TikTok:"
+            echo
+            jq -r '.changedTitles[] | "- " + .' report.json
+            echo
+            echo "Revise o que entrou e o que saiu e publique a explicação no painel:"
+            echo "https://sabrinamarquesrota360.vercel.app/admin?tab=radar"
+          } > body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Diretrizes TikTok: $(jq '.changed | length' report.json) mudança(s) em $(date -u +%d/%m/%Y)" --body-file body.md
