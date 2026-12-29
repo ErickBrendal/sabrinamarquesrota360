@@ -1,7 +1,7 @@
 # Consultoria: análise de perfil, e-book no Pix, mentorias e ROTA IA
 
 ## Análise de perfil (`/analise-perfil`)
-- 24 perguntas em 6 etapas, fiéis ao formulário original "Bússola do Criador — PAPO TECH" (quem é você, comunicação, objetivos e monetização, recursos, ponto de partida, preferências e limites), mais nome/apelido, e-mail, WhatsApp e @ opcionais, mensagem e consentimento.
+- 31 perguntas em 7 etapas: a etapa 6 (crescimento pago: compra de seguidores, Promover/Ads, trocas e apps, alcance depois) foi pedida pela Sabrina; as demais são fiéis ao formulário original "Bússola do Criador — PAPO TECH" (quem é você, comunicação, objetivos e monetização, recursos, ponto de partida, preferências e limites), mais nome/apelido, e-mail, WhatsApp e @ opcionais, mensagem e consentimento.
 - Diferença para a Bússola: a Bússola é automática e gratuita; a análise é avaliada pessoalmente por Sabrina e Erick.
 - Ao enviar, a pessoa vê uma leitura automática (nichos, formato de LIVE, monetização, rota de partida e alertas) calculada por regras fixas (`src/lib/analise/questions.ts`).
 - Painel → **Análises de perfil**: contagem por status, lista, ficha com todas as respostas por etapa, contatos, link do perfil, notas, responsável, status (nova, em análise, respondida, virou cliente, arquivada), exclusão LGPD.

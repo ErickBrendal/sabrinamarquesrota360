@@ -1,8 +1,19 @@
-// Análise de perfil PAPO TECH · Método ROTA — 24 perguntas em 6 etapas (fiel ao formulário original da mentoria).
+// Análise de perfil PAPO TECH · Método ROTA — 31 perguntas em 7 etapas (formulário original da mentoria
+// + etapa 6 de crescimento pago, pedida pela Sabrina para identificar perfis inflados por compra ou impulsionamento).
 // Diferente da Bússola (autodiagnóstico automático): aqui a pessoa pede uma avaliação humana de Sabrina e Erick.
 
 export interface AQ { id: string; step: number; label: string; help: string; type: 'single' | 'multi'; max?: number; options: string[] }
 export const NAO_SEI = 'Ainda não sei / quero experimentar';
+export const PREFIRO = 'Prefiro não responder';
+export const NADA_PAGO = 'Não usei nada pago';
+export const NENHUMA = 'Nenhuma delas';
+const COMPRA = { nunca: 'Nunca comprei', seguidores: 'Já comprei seguidores', engajamento: 'Já comprei curtidas ou visualizações', ambos: 'Já comprei seguidores e engajamento' };
+const PAGO = { nunca: 'Nunca usei', poucas: 'Usei o Promover algumas vezes', frequente: 'Uso o Promover com frequência', ads: 'Já fiz campanhas no TikTok Ads Manager' };
+const ALCANCE = { soPagando: 'Melhorou só enquanto eu pagava', caiu: 'Caiu: os vídeos passaram a ter menos visualizações' };
+const PRATICA = { grupos: 'Grupos de engajamento (curtir/comentar em troca)', sps: 'Sigo para seguir (seguir de volta)', sorteio: 'Sorteios para ganhar seguidores', lives: 'LIVEs de troca de seguidores', apps: 'Apps de seguidores automáticos' };
+const VIEWS = { abaixo: 'Bem abaixo: poucas visualizações mesmo com muitos seguidores' };
+/** Opções que anulam as outras na mesma pergunta. */
+export const EXCLUSIVE = [NAO_SEI, 'Não tenho um limite definido', 'Não tenho dados ainda', 'Ainda não tenho nada', NADA_PAGO, NENHUMA];
 
 export const STEPS = [
   { n: 1, title: 'Quem é você?', sub: 'Não precisa escolher um nicho ainda. Comece pelo que gosta e sabe fazer.' },
@@ -10,7 +21,8 @@ export const STEPS = [
   { n: 3, title: 'Objetivos e monetização', sub: 'Separe o que você quer construir do que está preparado para fazer agora.' },
   { n: 4, title: 'Recursos e disponibilidade', sub: 'A recomendação precisa caber na sua rotina e no seu orçamento.' },
   { n: 5, title: 'Sua conta e ponto de partida', sub: 'Informe o que sabe. Não é necessário ter seguidores ou métricas para continuar.' },
-  { n: 6, title: 'Preferências e limites', sub: 'Ajuste o caminho às suas prioridades pessoais. Não há resposta certa.' },
+  { n: 6, title: 'Crescimento pago e histórico da conta', sub: 'Seja sincero: ninguém julga. Compra de seguidores e impulsionamento mudam a leitura do perfil.' },
+  { n: 7, title: 'Preferências e limites', sub: 'Ajuste o caminho às suas prioridades pessoais. Não há resposta certa.' },
 ] as const;
 
 const m = (id: string, step: number, label: string, max: number, options: string[], help = `Escolha até ${max} opções.`): AQ => ({ id, step, label, help, type: 'multi', max, options });
@@ -37,10 +49,17 @@ export const ANALISE_QUESTIONS: AQ[] = [
   s('q18', 5, 'Quantos seguidores tem aproximadamente?', ['Não tenho / não sei', 'Até 999', '1.000 a 4.999', '5.000 a 19.999', '20.000 ou mais']),
   m('q19', 5, 'O que parece funcionar melhor no seu perfil hoje?', 2, ['Tutoriais e dicas', 'Conversas e histórias', 'Humor, performance e jogos', 'Produtos e reviews', 'Batalhas e interação entre criadores', 'Não tenho dados ainda']),
   s('q20', 5, 'Você já verificou se sua conta está habilitada para LIVE e Shop?', ['LIVE e Shop disponíveis', 'Apenas LIVE disponível', 'Apenas Shop disponível', 'Nenhum disponível', 'Não sei / preciso verificar']),
-  m('q21', 6, 'Qual tipo de conteúdo você quer ser lembrado por?', 2, ['Conhecimento útil e confiável', 'Acolhimento e conexões', 'Diversão e criatividade', 'Boas recomendações e demonstrações', 'Desafios e espírito de equipe', 'Autenticidade e jornada pessoal', NAO_SEI]),
-  m('q22', 6, 'O que você prefere evitar?', 6, ['Exposição de rotina pessoal', 'Competição ou batalha', 'Vendas diretas', 'Convidados e múltiplas janelas', 'Aparecer na câmera', 'Não tenho um limite definido'], 'Usaremos as restrições para ajustar as recomendações.'),
-  m('q23', 6, 'Qual experimento você toparia fazer esta semana?', 2, ['Mini aula com uma dica útil', 'Bate-papo temático com perguntas', 'Entrevista com um convidado', 'Jogar, cantar ou apresentar um desafio', 'Demonstrar um produto com honestidade', 'Batalha amistosa com regras claras', 'Mostrar um projeto ou rotina', NAO_SEI]),
-  s('q24', 6, 'Com que frequência pretende publicar?', ['1 vez por semana', '2 a 3 vezes por semana', '4 a 5 vezes por semana', 'Todos os dias, se conseguir', NAO_SEI]),
+  s('q25', 6, 'Você já comprou seguidores, curtidas ou visualizações (sites, apps ou pacotes)?', [COMPRA.nunca, COMPRA.seguidores, COMPRA.engajamento, COMPRA.ambos, PREFIRO]),
+  s('q26', 6, 'Já usou impulsionamento pago no TikTok (Promover ou TikTok Ads)?', [PAGO.nunca, PAGO.poucas, PAGO.frequente, PAGO.ads, 'Não sei / não lembro']),
+  m('q27', 6, 'Qual era o objetivo da compra ou do impulsionamento?', 2, ['Ganhar seguidores', 'Mais visualizações nos vídeos', 'Mais visitas ao perfil', 'Levar pessoas para a LIVE', 'Vender produto ou link', NADA_PAGO]),
+  s('q28', 6, 'Quanto já investiu nisso, somando tudo?', ['Nada', 'Até R$ 100', 'R$ 101 a R$ 500', 'R$ 501 a R$ 2.000', 'Mais de R$ 2.000', PREFIRO]),
+  s('q29', 6, 'O que aconteceu com o alcance depois?', [NADA_PAGO, 'Melhorou e se manteve', ALCANCE.soPagando, 'Não mudou nada', ALCANCE.caiu, 'Não sei avaliar']),
+  m('q30', 6, 'Você já participou de alguma destas práticas?', 3, [PRATICA.grupos, PRATICA.sps, PRATICA.sorteio, PRATICA.lives, PRATICA.apps, NENHUMA], 'Escolha até 3.'),
+  s('q31', 6, 'Hoje, como estão as visualizações em relação ao número de seguidores?', [VIEWS.abaixo, 'Parecidas com o que eu esperava', 'Acima: os vídeos alcançam além dos seguidores', 'Não sei avaliar']),
+  m('q21', 7, 'Qual tipo de conteúdo você quer ser lembrado por?', 2, ['Conhecimento útil e confiável', 'Acolhimento e conexões', 'Diversão e criatividade', 'Boas recomendações e demonstrações', 'Desafios e espírito de equipe', 'Autenticidade e jornada pessoal', NAO_SEI]),
+  m('q22', 7, 'O que você prefere evitar?', 6, ['Exposição de rotina pessoal', 'Competição ou batalha', 'Vendas diretas', 'Convidados e múltiplas janelas', 'Aparecer na câmera', 'Não tenho um limite definido'], 'Usaremos as restrições para ajustar as recomendações.'),
+  m('q23', 7, 'Qual experimento você toparia fazer esta semana?', 2, ['Mini aula com uma dica útil', 'Bate-papo temático com perguntas', 'Entrevista com um convidado', 'Jogar, cantar ou apresentar um desafio', 'Demonstrar um produto com honestidade', 'Batalha amistosa com regras claras', 'Mostrar um projeto ou rotina', NAO_SEI]),
+  s('q24', 7, 'Com que frequência pretende publicar?', ['1 vez por semana', '2 a 3 vezes por semana', '4 a 5 vezes por semana', 'Todos os dias, se conseguir', NAO_SEI]),
 ];
 
 export type AnaliseAnswers = Record<string, string | string[]>;
@@ -77,7 +96,18 @@ const LIVE_FROM: Record<string, string> = {
   'Jogar, cantar ou apresentar um desafio': 'Gameplay e desafios', 'Demonstrar um produto com honestidade': 'LIVE Shop / demonstração de produtos', 'Batalha amistosa com regras claras': 'Batalhas e competições amistosas',
   'Mostrar um projeto ou rotina': 'Bastidores e rotina',
 };
-export interface AnaliseSummary { nichos: string[]; formatoLive: string; monetizacao: string; rota: 'LIVE' | 'CONTENT' | 'SHOP' | 'BUSINESS' | 'GROWTH' | 'IA'; momento: string; alertas: string[] }
+export interface AnaliseSummary { nichos: string[]; formatoLive: string; monetizacao: string; rota: 'LIVE' | 'CONTENT' | 'SHOP' | 'BUSINESS' | 'GROWTH' | 'IA'; momento: string; alertas: string[]; crescimentoPago?: string }
+
+function paidGrowth(a: AnaliseAnswers, arr: (k: string) => string[]): string | null {
+  if (a.q25 === undefined && a.q26 === undefined) return null;
+  const comprou = [COMPRA.seguidores, COMPRA.engajamento, COMPRA.ambos].includes(a.q25 as string);
+  const artificial = arr('q30').some((x) => [PRATICA.apps, PRATICA.lives, PRATICA.sps, PRATICA.grupos].includes(x));
+  const pago = [PAGO.poucas, PAGO.frequente, PAGO.ads].includes(a.q26 as string);
+  if (comprou || artificial) return pago ? 'Engajamento artificial + impulsionamento pago' : 'Engajamento artificial (compra ou troca)';
+  if (pago) return 'Impulsionamento pago oficial';
+  if (a.q25 === PREFIRO) return 'Não informou sobre compra';
+  return 'Orgânico';
+}
 
 export function summarize(a: AnaliseAnswers): AnaliseSummary {
   const arr = (k: string) => (Array.isArray(a[k]) ? (a[k] as string[]) : a[k] ? [a[k] as string] : []);
@@ -105,5 +135,16 @@ export function summarize(a: AnaliseAnswers): AnaliseSummary {
   if (rota === 'SHOP' && a.q20 !== 'LIVE e Shop disponíveis' && a.q20 !== 'Apenas Shop disponível') alertas.push('Quer vender, mas o Shop não está confirmado na conta.');
   if (a.q13 === 'Até 2 horas' && (a.q24 === 'Todos os dias, se conseguir' || a.q24 === '4 a 5 vezes por semana')) alertas.push('Frequência desejada maior do que o tempo disponível.');
   if (camOff) alertas.push('Prefere não aparecer: priorizar formatos com tela, mãos ou narração.');
-  return { nichos: nichos.length ? nichos : ['Nicho em exploração'], formatoLive, monetizacao, rota, momento: (a.q17 as string) ?? '—', alertas };
+  // Etapa 6 · crescimento pago (análises antigas não têm essas respostas)
+  const crescimentoPago = paidGrowth(a, arr);
+  if (crescimentoPago) {
+    const comprou = [COMPRA.seguidores, COMPRA.engajamento, COMPRA.ambos].includes(a.q25 as string);
+    const artificial = arr('q30').some((x) => [PRATICA.apps, PRATICA.lives, PRATICA.sps, PRATICA.grupos].includes(x));
+    if (comprou) alertas.push('Comprou seguidores ou engajamento: parte da base pode não ser real nem engajar, o que derruba a taxa de engajamento. Comprar engajamento vai contra as Diretrizes da Comunidade do TikTok. Avaliar a audiência real antes de qualquer estratégia.');
+    if (artificial) alertas.push('Participou de trocas ou apps de seguidores: seguidores que não se interessam pelo tema tendem a não assistir. Comparar visualizações e seguidores nos últimos vídeos.');
+    if (a.q29 === ALCANCE.soPagando) alertas.push('Alcance dependente de mídia paga: o conteúdo orgânico ainda não se sustenta sozinho.');
+    if (a.q29 === ALCANCE.caiu || a.q31 === VIEWS.abaixo) alertas.push('Sinais de perfil "flopado": visualizações baixas para o tamanho da base. Pedir prints do TikTok Studio (visualizações e engajamento dos últimos 30 dias) na conversa.');
+    if (arr('q27').includes('Ganhar seguidores') && [PAGO.poucas, PAGO.frequente, PAGO.ads].includes(a.q26 as string)) alertas.push('Impulsionou com objetivo de ganhar seguidores: conferir se esses seguidores engajam antes de investir de novo.');
+  }
+  return { nichos: nichos.length ? nichos : ['Nicho em exploração'], formatoLive, monetizacao, rota, momento: (a.q17 as string) ?? '—', alertas, ...(crescimentoPago ? { crescimentoPago } : {}) };
 }

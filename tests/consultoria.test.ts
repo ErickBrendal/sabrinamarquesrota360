@@ -15,11 +15,12 @@ const full = (pick: (opts: string[]) => string = (o) => o[0]): AnaliseAnswers =>
 const reset = () => { (globalThis as unknown as { __rotaConsultoria?: unknown }).__rotaConsultoria = undefined; };
 
 describe('Análise de perfil · perguntas', () => {
-  it('tem as 24 perguntas em 6 etapas, fiéis ao formulário original', () => {
-    expect(ANALISE_QUESTIONS).toHaveLength(24);
-    expect(new Set(ANALISE_QUESTIONS.map((q) => q.step))).toEqual(new Set([1, 2, 3, 4, 5, 6]));
+  it('tem 31 perguntas em 7 etapas (24 originais + crescimento pago)', () => {
+    expect(ANALISE_QUESTIONS).toHaveLength(31);
+    expect(new Set(ANALISE_QUESTIONS.map((q) => q.step))).toEqual(new Set([1, 2, 3, 4, 5, 6, 7]));
     expect(ANALISE_QUESTIONS[0].label).toBe('Quais assuntos realmente despertam seu interesse?');
-    expect(ANALISE_QUESTIONS[23].label).toBe('Com que frequência pretende publicar?');
+    expect(ANALISE_QUESTIONS.find((q) => q.id === 'q24')?.label).toBe('Com que frequência pretende publicar?');
+    expect(ANALISE_QUESTIONS.filter((q) => q.step === 6).map((q) => q.id)).toEqual(['q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31']);
   });
   it('exige todas as respostas, descarta opções inventadas e respeita o máximo', () => {
     expect(sanitizeAnswers({}).ok).toBe(false);
@@ -38,6 +39,24 @@ describe('Análise de perfil · perguntas', () => {
     expect(s.rota).toBe('SHOP');
     expect(s.alertas.join(' ')).toMatch(/elegibilidade/);
     expect(s.alertas.join(' ')).toMatch(/Frequência/);
+  });
+  it('etapa de crescimento pago: compra de seguidores e perfil flopado geram alertas', () => {
+    const a = full();
+    a.q25 = 'Já comprei seguidores'; a.q26 = 'Uso o Promover com frequência'; a.q27 = ['Ganhar seguidores']; a.q29 = 'Melhorou só enquanto eu pagava';
+    a.q30 = ['Apps de seguidores automáticos']; a.q31 = 'Bem abaixo: poucas visualizações mesmo com muitos seguidores';
+    const s = summarize(a);
+    expect(s.crescimentoPago).toBe('Engajamento artificial + impulsionamento pago');
+    expect(s.alertas.join(' ')).toMatch(/Comprou seguidores/);
+    expect(s.alertas.join(' ')).toMatch(/mídia paga/);
+    expect(s.alertas.join(' ')).toMatch(/flopado/);
+    expect(s.alertas.join(' ')).toMatch(/objetivo de ganhar seguidores/);
+  });
+  it('perfil orgânico não recebe alerta de crescimento pago; análises antigas continuam válidas', () => {
+    const a = full(); a.q25 = 'Nunca comprei'; a.q26 = 'Nunca usei'; a.q27 = ['Não usei nada pago']; a.q29 = 'Não usei nada pago'; a.q30 = ['Nenhuma delas']; a.q31 = 'Parecidas com o que eu esperava';
+    expect(summarize(a).crescimentoPago).toBe('Orgânico');
+    expect(summarize(a).alertas.join(' ')).not.toMatch(/Comprou|flopado/);
+    const antiga = full(); for (const k of ['q25', 'q26', 'q27', 'q28', 'q29', 'q30', 'q31']) delete antiga[k];
+    expect(summarize(antiga).crescimentoPago).toBeUndefined();
   });
   it('quem prefere audiência primeiro não é empurrado para venda, mesmo tendo o que oferecer', () => {
     const a = full(); a.q9 = ['Ensinar e construir autoridade']; a.q10 = 'Prefiro não vender; quero audiência primeiro'; a.q11 = ['Serviço, conhecimento, curso ou e-book']; a.q5 = 'Prefiro mostrar a tela, mãos ou gameplay';
