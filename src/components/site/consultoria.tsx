@@ -7,7 +7,7 @@ import { OpenRotaIA } from '@/components/consultoria/RotaIA';
 export function Portas({ ebookPrice }: { ebookPrice: string }) {
   const doors = [
     { tag: 'Grátis · na hora', title: 'Bússola do Criador', text: 'Questionário inteligente que calcula sua afinidade com as 6 rotas e entrega primeira missão e plano de 7 dias.', who: 'Para quem quer descobrir por onde começar.', href: '/diagnostico', cta: 'Descobrir minha rota', accent: 'border-sun/60', tone: 'text-sun' },
-    { tag: 'Avaliação humana', title: 'Análise de Perfil', text: '24 perguntas sobre você, sua comunicação, objetivos e recursos. Sabrina e Erick analisam e voltam com direcionamento.', who: 'Para quem quer o olhar de mentores.', href: '/analise-perfil', cta: 'Pedir minha análise', accent: 'border-lilac/60', tone: 'text-lilac' },
+    { tag: 'Avaliação humana', title: 'Análise de Perfil', text: '31 perguntas sobre você, sua comunicação, objetivos, recursos e histórico de crescimento (inclusive pago). Sabrina e Erick analisam e voltam com direcionamento.', who: 'Para quem quer o olhar de mentores.', href: '/analise-perfil', cta: 'Pedir minha análise', accent: 'border-lilac/60', tone: 'text-lilac' },
     { tag: `${ebookPrice} no Pix`, title: 'E-book Rota 360°', text: '48 páginas com o método completo: roteiros de LIVE, Shop, IA, prompts, calendário e planos de 7 a 90 dias.', who: 'Para quem quer estudar no próprio ritmo.', href: '/ebook', cta: 'Ver o e-book', accent: 'border-line', tone: 'text-mist' },
   ];
   return (

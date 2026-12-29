@@ -28,8 +28,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <a className="btn-ghost !py-2" href={`mailto:${a.email}`}>E-mail</a>
         </div>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {([['Rota de partida', `Rota ${a.summary.rota}`], ['Nichos', a.summary.nichos.join(' · ')], ['Formato de LIVE', a.summary.formatoLive], ['Monetização', a.summary.monetizacao]] as const).map(([k, v]) => <div key={k} className="card !p-4"><p className="text-xs uppercase tracking-wider text-mist/50">{k}</p><p className="mt-1 font-semibold">{v}</p></div>)}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {([['Rota de partida', `Rota ${a.summary.rota}`], ['Nichos', a.summary.nichos.join(' · ')], ['Formato de LIVE', a.summary.formatoLive], ['Monetização', a.summary.monetizacao], ...(a.summary.crescimentoPago ? [['Crescimento pago', a.summary.crescimentoPago]] : [])] as [string, string][]).map(([k, v]) => <div key={k} className="card !p-4"><p className="text-xs uppercase tracking-wider text-mist/50">{k}</p><p className="mt-1 font-semibold">{v}</p></div>)}
       </div>
       {a.summary.alertas.length > 0 && <ul className="rounded-xl border border-sun/50 bg-sun/5 p-4 text-sm text-sun">{a.summary.alertas.map((x) => <li key={x}>• {x}</li>)}</ul>}
       {a.message && <div className="card text-sm"><p className="text-xs uppercase tracking-wider text-mist/50">O que a pessoa quer que a mentoria saiba</p><p className="mt-2 whitespace-pre-line">“{a.message}”</p></div>}
