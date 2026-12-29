@@ -3,7 +3,7 @@
 const LADDER = [
   { step: '1', name: 'Bússola do Criador 360°', role: 'Porta de entrada gratuita', how: 'Gera o primeiro diagnóstico e o cadastro no CRM. Objetivo: volume de leads qualificados.' },
   { step: '2', name: 'E-book Semana da Vitrine — R$ 9,90 no Pix', role: 'Produto de entrada (tripwire)', how: 'Transforma o lead em comprador. Não é para dar lucro: é para separar quem paga de quem só olha e abrir conversa.' },
-  { step: '3', name: 'Análise de Perfil', role: 'Primeira entrega paga com vocês', how: 'Formulário de 24 perguntas + rascunho da IA + revisão humana. Ofereçam abater o valor se a pessoa fechar uma mentoria em até 7 dias.' },
+  { step: '3', name: 'Análise de Perfil', role: 'Primeira entrega paga com vocês', how: 'Formulário de 31 perguntas + rascunho da IA + revisão humana. Ofereçam abater o valor se a pessoa fechar uma mentoria em até 7 dias.' },
   { step: '4', name: 'Sessão Estratégica / Mentoria Essencial', role: 'Produto principal (volume)', how: 'Formato em grupo pequeno (turmas de 6 a 12) para escalar o tempo de vocês. Ciclo fechado de 4 semanas com a Semana da Vitrine como trilho.' },
   { step: '5', name: 'Mentoria Acelera / Business 360°', role: 'Produto premium (margem)', how: 'Individual, vagas limitadas por mês. Inclui acompanhamento de LIVE e Shop e os painéis da plataforma.' },
 ];
