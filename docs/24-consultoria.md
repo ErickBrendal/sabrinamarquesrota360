@@ -44,3 +44,10 @@ Fonte do valor-hora: tabela de valores de consultoria do Sebrae SP, conforme com
 - Guarda o texto da última leitura (`radar_sources.last_text`, migração 0007) e mostra o que entrou e o que saiu. Mudanças só de datas e números são ignoradas.
 - Com a OpenAI configurada, a IA escreve um rascunho marcado "[Rascunho da IA — revisar]". Só publica no site depois que um admin revisa e remove a marcação.
 - Aviso: quando há mudança, o workflow abre uma issue no GitHub (e-mail para quem acompanha o repositório). Requer o segredo `CRON_SECRET` no repositório.
+
+## Celular e tablet (v7, 31/12/2026)
+- Auditoria automática em 9 aparelhos (iPhone SE, iPhone 15, iPhone Pro Max, Galaxy S, iPad mini, iPad Air, iPad Pro 12.9, iPad Air e iPad Pro deitados) × 29 páginas: 0 rolagem lateral, 0 erros, 0 textos < 12 px, 0 campos < 16 px.
+- Ponto de quebra md em 44rem (704 px): o iPad mini em pé usa o layout de tablet.
+- Alvos de toque de 44 px em botões, filtros, rodapé e FAQ; campos com 16 px no toque (sem zoom do iPhone); viewport-fit=cover e áreas seguras do iPhone; dvh no lugar de vh.
+- ROTA IA vira ícone no celular, acima da barra "Descobrir"; rodapé em 2 colunas no celular, com espaço para a barra fixa.
+- Formulários levam ao topo do formulário a cada etapa (não ao topo da página).

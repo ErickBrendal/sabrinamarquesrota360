@@ -189,7 +189,7 @@ export function OfferCards({ offers, kind, ebookPrice }: { offers: Offer[]; kind
               : o.checkoutUrl ? <a href={o.checkoutUrl} className="btn-sun !py-2" rel="noopener noreferrer" target="_blank">Quero este</a>
               : <Link href={`/cadastro?oferta=${o.id}`} className="btn-sun !py-2">Tenho interesse</Link>}
           </div>
-          {o.available && !o.checkoutUrl && <p className="mt-3 text-right text-xs text-mist/50">ou <Link href="/diagnostico" className="underline">comece pela Bússola gratuita</Link></p>}
+          {o.available && !o.checkoutUrl && <p className="mt-3 text-right text-xs text-mist/50">ou <Link href="/diagnostico" className="inline-block py-3 underline">comece pela Bússola gratuita</Link></p>}
         </div>
       ))}
     </div>

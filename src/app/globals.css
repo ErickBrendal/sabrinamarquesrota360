@@ -11,6 +11,7 @@
   --color-line: #3A2F66;
   --font-sans: Poppins, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --container-page: 76rem;
+  --breakpoint-md: 44rem; /* 704px: iPad mini em pé já usa o layout de tablet */
   --animate-orbit: orbit 60s linear infinite;
   --animate-orbit-rev: orbit 90s linear infinite reverse;
   --animate-float: float 7s ease-in-out infinite;
@@ -32,7 +33,7 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
 @utility h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; }
 @utility lead { font-size: 1.125rem; line-height: 1.65; color: color-mix(in oklab, var(--color-mist) 80%, transparent); }
 @utility card { border-radius: 1rem; border: 1px solid var(--color-line); background: var(--color-deep); padding: 1.5rem; }
-@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.5rem; font-size: .875rem; font-weight: 600; transition: filter .15s, background-color .15s, transform .15s;
+@utility btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; -webkit-tap-highlight-color: transparent; touch-action: manipulation; border-radius: 9999px; padding: .75rem 1.5rem; font-size: .875rem; font-weight: 600; transition: filter .15s, background-color .15s, transform .15s;
   &:focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; }
   &:disabled { cursor: not-allowed; opacity: .5; } }
 @utility btn-sun { @apply btn; background: var(--color-sun); color: var(--color-night); box-shadow: 0 10px 40px -12px rgb(255 214 10 / .55); &:hover { filter: brightness(1.06); transform: translateY(-1px); } }
@@ -41,6 +42,7 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
 @utility field { width: 100%; border-radius: .75rem; border: 1px solid var(--color-line); background: var(--color-night); padding: .75rem 1rem; color: var(--color-mist); font-size: 1rem;
   &::placeholder { color: color-mix(in oklab, var(--color-mist) 40%, transparent); }
   &:focus { border-color: var(--color-lilac); outline: none; } }
+@utility tap-row { display: flex; align-items: center; min-height: 2.25rem; @media (pointer: coarse) { min-height: 2.75rem; } }
 @utility rings { background: radial-gradient(circle at center, transparent 0 22%, rgb(189 155 255 / .10) 22.2% 22.6%, transparent 22.8% 38%, rgb(189 155 255 / .08) 38.2% 38.6%, transparent 38.8% 54%, rgb(189 155 255 / .06) 54.2% 54.6%, transparent 54.8% 70%, rgb(189 155 255 / .05) 70.2% 70.6%, transparent 70.8%); }
 @utility glow { background: radial-gradient(60% 60% at 50% 40%, rgb(189 155 255 / .35), transparent 70%); }
 @utility noise { background-image: radial-gradient(rgb(244 241 255 / .06) 1px, transparent 1px); background-size: 22px 22px; }
@@ -53,3 +55,14 @@ body { background: var(--color-night); color: var(--color-mist); font-family: va
   @media (width >= 48rem) { margin-inline: 0; padding-inline: 0; overflow: visible; }
 }
 @utility snap-item { flex: 0 0 82%; scroll-snap-align: start; @media (width >= 48rem) { flex: initial; } }
+
+/* ---- Toque (celular e tablet): alvos de 44 px, sem zoom do iOS em campos, sem atraso de toque ---- */
+@media (pointer: coarse) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+  :where(a, button).chip, :where(a, button).rounded-full { min-height: 2.5rem; min-width: 2.5rem; justify-content: center; }
+  :where(a, button).chip { padding-inline: .875rem; }
+  summary { padding-block: .625rem; }
+  a, button, summary, [role=button] { touch-action: manipulation; }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: rgb(189 155 255 / .18); }

@@ -27,7 +27,7 @@ export function AnaliseForm({ submit = post, demo = false }: { submit?: Submit; 
     if (next.length > max) next = next.slice(next.length - max);
     return { ...a, [id]: next };
   });
-  const go = (n: number) => { setStep(n); setErr(''); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const go = (n: number) => { setStep(n); setErr(''); const el = document.getElementById('analise-form'); const y = el ? el.getBoundingClientRect().top + window.scrollY - 80 : 0; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); };
 
   async function send(e: React.FormEvent) {
     e.preventDefault(); setErr('');
@@ -55,7 +55,7 @@ export function AnaliseForm({ submit = post, demo = false }: { submit?: Submit; 
   );
 
   return (
-    <div>
+    <div id="analise-form" className="scroll-mt-20">
       <div className="mb-6">
         <div className="flex justify-between text-xs text-mist/60"><span>{step <= STEPS.length ? `Etapa ${step} de ${STEPS.length} · ${STEPS[step - 1].title}` : 'Último passo · seus dados'}</span><span>{answered} de {ANALISE_QUESTIONS.length}</span></div>
         <div className="mt-2 h-2 rounded-full bg-deep"><div className="h-2 rounded-full bg-gradient-to-r from-lilac to-sun transition-all" style={{ width: `${Math.max(4, (answered / ANALISE_QUESTIONS.length) * 100)}%` }} /></div>
@@ -81,7 +81,7 @@ export function AnaliseForm({ submit = post, demo = false }: { submit?: Submit; 
             ))}
           </div>
           <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between gap-3 border-t border-line/60 bg-deep/95 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-            <button type="button" className="text-sm text-mist/70 underline disabled:opacity-30" disabled={step === 1} onClick={() => go(step - 1)}>← Voltar</button>
+            <button type="button" className="inline-flex min-h-11 items-center px-1 text-sm text-mist/70 underline disabled:opacity-30" disabled={step === 1} onClick={() => go(step - 1)}>← Voltar</button>
             <button type="button" className="btn-sun" disabled={!stepOk} onClick={() => go(step + 1)}>{stepOk ? (step === STEPS.length ? 'Último passo →' : 'Continuar →') : 'Responda para continuar'}</button>
           </div>
         </div>
@@ -102,7 +102,7 @@ export function AnaliseForm({ submit = post, demo = false }: { submit?: Submit; 
           <p className="text-xs text-mist/50">Um link do perfil não é auditoria da conta: a análise usa suas respostas e o que é público. Detalhes na <a className="underline" href={demo ? '#privacidade' : '/privacidade'}>política de privacidade</a>.</p>
           {err && <p role="alert" className="text-sm text-sun">{err}</p>}
           <div className="flex items-center justify-between gap-3">
-            <button type="button" className="text-sm text-mist/70 underline" onClick={() => go(STEPS.length)}>← Voltar</button>
+            <button type="button" className="inline-flex min-h-11 items-center px-1 text-sm text-mist/70 underline" onClick={() => go(STEPS.length)}>← Voltar</button>
             <button className="btn-sun" disabled={sending}>{sending ? 'Enviando…' : 'Enviar para análise'}</button>
           </div>
         </form>

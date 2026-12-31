@@ -106,7 +106,7 @@ export function ParticipantDetail({ p, activities, actions, diagnosis, backHref,
             <button className="btn-sun" disabled={pending || note.trim().length < 2}>Registrar</button>
           </form>
           <ol className="mt-4 space-y-2 text-sm">{activities.map((a) => (
-            <li key={a.id} className="rounded-xl border border-line p-3"><span className="chip mr-2 text-[10px]">{a.kind}</span>{a.text}<span className="block text-xs text-mist/40">{a.actor} · {dt(a.createdAt)}</span></li>))}
+            <li key={a.id} className="rounded-xl border border-line p-3"><span className="chip mr-2 text-xs">{a.kind}</span>{a.text}<span className="block text-xs text-mist/40">{a.actor} · {dt(a.createdAt)}</span></li>))}
             {!activities.length && <li className="text-mist/50">Sem registros ainda.</li>}
           </ol>
         </Box>

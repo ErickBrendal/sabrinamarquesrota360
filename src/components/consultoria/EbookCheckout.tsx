@@ -67,7 +67,7 @@ export function EbookCheckout({ price, contactHandles }: { price: number; contac
       <label className="flex gap-3 text-xs text-mist/80"><input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#FFD60A]" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>Autorizo o uso destes dados para registrar o pedido e enviar o e-book. Li a <a className="underline" href="/privacidade">política de privacidade</a>.</span></label>
       {err && <p role="alert" className="text-sm text-sun">{err}</p>}
       <button className="btn-sun justify-center !py-4" disabled={busy}>{busy ? 'Gerando Pix…' : `Comprar por ${brl(price)} no Pix`}</button>
-      <p className="text-center text-[11px] text-mist/50">Material independente, sem vínculo ou endosso do TikTok. Não inclui mentoria. Não há garantia de seguidores, receita ou acesso a recursos.</p>
+      <p className="text-center text-xs text-mist/50">Material independente, sem vínculo ou endosso do TikTok. Não inclui mentoria. Não há garantia de seguidores, receita ou acesso a recursos.</p>
     </form>
   );
 }
