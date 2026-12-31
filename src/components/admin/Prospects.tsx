@@ -67,7 +67,7 @@ export function ProspectsBoard({ list }: { list: Prospect[] }) {
 
 function Kpi({ label, value, hint, tone, onClick }: { label: string; value: number; hint: string; tone?: 'sun'; onClick?: () => void }) {
   const C = onClick ? 'button' : 'div';
-  return <C onClick={onClick} className={`card !p-4 text-left ${tone === 'sun' ? '!border-sun/60 !bg-sun/10' : ''}`}><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">{label}</p><p className={`mt-1 text-3xl font-bold ${tone === 'sun' ? 'text-sun' : ''}`}>{value}</p><p className="text-xs text-mist/45">{hint}</p></C>;
+  return <C onClick={onClick} className={`card !p-4 text-left ${tone === 'sun' ? '!border-sun/60 !bg-sun/10' : ''}`}><p className="text-xs font-semibold uppercase tracking-wider text-mist/55">{label}</p><p className={`mt-1 text-3xl font-bold ${tone === 'sun' ? 'text-sun' : ''}`}>{value}</p><p className="text-xs text-mist/45">{hint}</p></C>;
 }
 
 function Row({ p, open, toggle }: { p: Prospect; open: boolean; toggle: () => void }) {
@@ -83,7 +83,7 @@ function Row({ p, open, toggle }: { p: Prospect; open: boolean; toggle: () => vo
           <p className="truncate text-xs text-mist/55">{p.displayName ? `@${p.tiktok}` : label(PROSPECT_SOURCES, p.source)}{p.interest ? ` · ${p.interest}` : ''}</p>
         </button>
         <div className="hidden shrink-0 items-center gap-2 sm:flex">
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${TEMP_TONE[p.temperature]}`}>{label(TEMPERATURES, p.temperature)}</span>
+          <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${TEMP_TONE[p.temperature]}`}>{label(TEMPERATURES, p.temperature)}</span>
           <span className="chip">{label(PROSPECT_STAGES, p.stage)}</span>
         </div>
         <div className="shrink-0 text-right text-xs">
@@ -92,7 +92,7 @@ function Row({ p, open, toggle }: { p: Prospect; open: boolean; toggle: () => vo
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line/70 px-3 py-2 sm:px-4">
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold sm:hidden ${TEMP_TONE[p.temperature]}`}>{label(TEMPERATURES, p.temperature)}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold sm:hidden ${TEMP_TONE[p.temperature]}`}>{label(TEMPERATURES, p.temperature)}</span>
         <span className="chip sm:hidden">{label(PROSPECT_STAGES, p.stage)}</span>
         <a className="text-xs text-lilac underline" href={`https://www.tiktok.com/@${p.tiktok}`} target="_blank" rel="noopener noreferrer">Perfil ↗</a>
         <a className="text-xs text-lilac underline" href="https://www.tiktok.com/messages" target="_blank" rel="noopener noreferrer">Conversa ↗</a>

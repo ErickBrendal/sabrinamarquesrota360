@@ -27,7 +27,7 @@ export function Hero() {
     <section className="relative isolate overflow-hidden">
       <div className="noise absolute inset-0 -z-10 opacity-60" />
       <div className="glow absolute -right-40 -top-20 -z-10 h-[46rem] w-[46rem]" />
-      <div className="wrap grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+      <div className="wrap grid items-center gap-10 py-14 md:grid-cols-[1.1fr_0.9fr] md:gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:py-20">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="chip border-sun/50 text-sun"><span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-[#ff3b5c]" />Sabrina ao vivo todos os dias · 19h às 22h30</span>
@@ -48,7 +48,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[34rem] lg:mb-10">
+        <div className="relative mx-auto aspect-square w-full max-w-[26rem] md:max-w-none lg:mb-10 lg:max-w-[34rem]">
           <TickRing className="absolute inset-0 animate-orbit" />
           <div className="rings absolute inset-[6%] rounded-full" />
           <div className="absolute inset-[10%] rounded-full border border-dashed border-lilac/25 animate-orbit-rev" />
@@ -68,13 +68,13 @@ export function Hero() {
             <img src={asset('brand/erick-rota.webp')} alt="Erick Almeida, Papo Tech, tecnologia da ROTA" className="w-full rounded-full drop-shadow-[0_15px_40px_rgba(0,0,0,.6)]" />
           </div>
           <div className="absolute -left-6 top-[80%] z-20 hidden w-44 rounded-2xl border border-line bg-night/90 p-4 shadow-2xl backdrop-blur lg:block">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-lilac">Exemplo de mapa</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-lilac">Exemplo de mapa</p>
             <p className="mt-1 text-lg font-bold">Rota LIVE <span className="text-sun">89</span></p>
-            <p className="text-[10px] text-mist/50">afinidade</p>
+            <p className="text-xs text-mist/50">afinidade</p>
             {[['LIVE', 89], ['CONTENT', 56], ['GROWTH', 44]].map(([n, v]) => (
-              <div key={n} className="mt-2"><div className="flex justify-between text-[10px] text-mist/60"><span>{n}</span><span>{v}</span></div><div className="h-1.5 rounded-full bg-deep"><div className={`h-1.5 rounded-full ${n === 'LIVE' ? 'bg-sun' : 'bg-lilac'}`} style={{ width: `${v}%` }} /></div></div>
+              <div key={n} className="mt-2"><div className="flex justify-between text-xs text-mist/60"><span>{n}</span><span>{v}</span></div><div className="h-1.5 rounded-full bg-deep"><div className={`h-1.5 rounded-full ${n === 'LIVE' ? 'bg-sun' : 'bg-lilac'}`} style={{ width: `${v}%` }} /></div></div>
             ))}
-            <p className="mt-2 text-[10px] text-mist/40">Ilustração com perfil fictício</p>
+            <p className="mt-2 text-xs text-mist/40">Ilustração com perfil fictício</p>
           </div>
         </div>
       </div>
@@ -138,7 +138,7 @@ export function LiveWeek() {
   return (
     <section className="relative overflow-hidden py-20">
       <div className="glow absolute -left-40 top-10 -z-10 h-[40rem] w-[40rem]" />
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="wrap grid items-center gap-12 md:grid-cols-[0.8fr_1.2fr] md:gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div className="relative mx-auto w-full max-w-[15rem] sm:max-w-sm">
           <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-lilac/40 to-sun/30 blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border-4 border-deep shadow-2xl">
@@ -237,7 +237,7 @@ export function ResultPreview() {
   const bars: [string, number, number][] = [['LIVE', 58, 70], ['CONTENT', 84, 66], ['GROWTH', 49, 40], ['SHOP', 72, 61], ['IA', 45, 63], ['BUSINESS', 31, 36]];
   return (
     <section className="wrap py-16">
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div>
           <p className="eyebrow">Prévia ilustrativa</p>
           <h2 className="h2 mt-3">É assim que o seu mapa aparece.</h2>
@@ -252,7 +252,7 @@ export function ResultPreview() {
             <div key={r} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-3 text-xs"><span className={r === 'CONTENT' ? 'font-bold text-sun' : ''}>{r}</span>
               <div className="space-y-1"><div className="h-1.5 rounded-full bg-night"><div className="h-1.5 rounded-full bg-sun" style={{ width: `${a}%` }} /></div><div className="h-1.5 rounded-full bg-night"><div className="h-1.5 rounded-full bg-lilac" style={{ width: `${p}%` }} /></div></div></div>
           ))}</div>
-          <div className="mt-4 flex gap-4 text-[11px] text-mist/60"><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-sun" />afinidade</span><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-lilac" />prontidão</span><span className="chip !py-0 border-sun/60 text-sun">SHOP: em preparação</span></div>
+          <div className="mt-4 flex gap-4 text-xs text-mist/60"><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-sun" />afinidade</span><span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-lilac" />prontidão</span><span className="chip !py-0 border-sun/60 text-sun">SHOP: em preparação</span></div>
           <div className="mt-5 rounded-xl border border-lilac/50 p-3 text-sm"><p className="text-xs font-semibold uppercase text-lilac">Primeira missão</p><p className="mt-1">Grave um vídeo respondendo uma dúvida sobre algo que você conhece.</p></div>
         </div>
       </div>
@@ -288,7 +288,7 @@ export function OffersTeaser() {
     <section className="wrap py-16">
       <p className="eyebrow">Serviços e produtos</p>
       <h2 className="h2 mt-3 max-w-2xl">Quando quiser ir além do gratuito</h2>
-      <div className="mt-8 grid gap-4 md:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[['Sessão Zero e consultoria', 'Revisão do seu mapa com a equipe.', '/servicos'], ['Mentoria ROTA', 'Acompanhamento pelas 4 etapas.', '/servicos'], ['ROTA Academy', 'Trilhas do e-book por rota.', '/academy'], ['Semana da Vitrine', 'Sete dias para preparar a vitrine.', '/semana-da-vitrine']].map(([t, d, h]) => (
           <Link key={t} href={h} className="card block transition hover:border-lilac"><h3 className="font-semibold">{t}</h3><p className="mt-2 text-sm text-mist/70">{d}</p><p className="mt-3 text-sm text-lilac">Conhecer →</p></Link>
         ))}

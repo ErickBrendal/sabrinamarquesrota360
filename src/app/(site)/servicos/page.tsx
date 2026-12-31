@@ -22,7 +22,7 @@ export default async function Page() {
               <h2 className="mt-4 text-xl font-bold">{t.name}</h2>
               <p className="mt-2 text-sm text-mist/70">{t.description}</p>
               <ul className="mt-4 space-y-1 text-sm text-mist/80">{t.deliverables.map((d) => <li key={d}>• {d}</li>)}</ul>
-              <div className="mt-auto flex items-center justify-between pt-6"><span className="text-sm font-semibold text-sun">Valor sob consulta</span><Link href={`/cadastro?interesse=${t.level <= 2 ? 'consultoria' : 'mentoria'}`} className="btn-ghost !py-2">Tenho interesse</Link></div>
+              <div className="mt-auto flex items-center justify-between pt-6"><span className="text-sm font-semibold text-sun">Valor sob consulta</span><Link href={`/cadastro?interesse=${t.level <= 2 ? 'consultoria' : 'mentoria'}`} className="btn-ghost shrink-0 whitespace-nowrap !py-2">Tenho interesse</Link></div>
             </div>
           ))}
         </div>

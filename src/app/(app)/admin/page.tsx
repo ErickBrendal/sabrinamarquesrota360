@@ -94,14 +94,14 @@ async function Home({ prospects, analyses, orders, repoKind, guidelines, lastChe
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {todo.map(([l, n, h, href]) => (
           <Link key={l} href={href} className={`card !p-4 transition hover:border-lilac ${n ? '!border-sun/60' : ''}`}>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">{l}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-mist/55">{l}</p>
             <p className={`mt-1 text-3xl font-bold ${n ? 'text-sun' : 'text-mist/40'}`}>{n}</p>
             <p className="text-xs text-mist/50">{h}</p>
           </Link>))}
       </div>
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div className="card">
-          <div className="flex items-center justify-between"><h2 className="font-semibold">Próximas conversas</h2><Link href="/admin?tab=carteira" className="text-sm text-lilac underline">Ver carteira</Link></div>
+          <div className="flex items-center justify-between"><h2 className="font-semibold">Próximas conversas</h2><Link href="/admin?tab=carteira" className="inline-flex min-h-11 items-center text-sm text-lilac underline">Ver carteira</Link></div>
           {due.length ? <ul className="mt-3 divide-y divide-line/70">{due.map((p) => (
             <li key={p.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><span className="min-w-0"><b className="block truncate">{p.displayName ?? `@${p.tiktok}`}</b><span className="text-xs text-mist/50">@{p.tiktok}{p.owner ? ` · ${p.owner}` : ''}</span></span><a className="shrink-0 rounded-full border border-line px-3 py-1 text-xs" href={`https://www.tiktok.com/@${p.tiktok}`} target="_blank" rel="noopener noreferrer">Perfil ↗</a></li>))}</ul>
             : <p className="mt-3 text-sm text-mist/55">Nenhum contato vencido. {ps.noNext ? `${ps.noNext} perfil(is) em aberto estão sem data de próximo contato.` : ''}</p>}
@@ -114,7 +114,7 @@ async function Home({ prospects, analyses, orders, repoKind, guidelines, lastChe
       </div>
       {novas.length > 0 && (
         <div className="card">
-          <div className="flex items-center justify-between"><h2 className="font-semibold">Análises esperando vocês</h2><Link href="/admin?tab=analises" className="text-sm text-lilac underline">Todas</Link></div>
+          <div className="flex items-center justify-between"><h2 className="font-semibold">Análises esperando vocês</h2><Link href="/admin?tab=analises" className="inline-flex min-h-11 items-center text-sm text-lilac underline">Todas</Link></div>
           <ul className="mt-3 divide-y divide-line/70">{novas.slice(0, 4).map((a) => <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-sm"><Link href={`/admin/analises/${a.id}`} className="min-w-0 truncate font-semibold hover:underline">{a.name}</Link><span className="shrink-0 text-xs text-mist/50">{a.summary.rota} · {dtf(a.createdAt)}</span></li>)}</ul>
         </div>)}
       <p className="text-xs text-mist/40">Sistema: banco {repoKind === 'memory' ? 'em memória (local)' : 'Supabase'} · IA {flags.ai ? 'ativa' : 'desligada'} · TikTok Login Kit {flags.tiktokLogin ? 'ativo' : 'aguardando aprovação'}</p>
@@ -133,7 +133,7 @@ async function Analyses({ sp }: { sp: Record<string, string | undefined> }) {
   return (
     <div className="space-y-5">
       <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"><Link href="/admin?tab=analises" className={pillCls(!sp.status)}>Todas <span className="opacity-60">{all.length}</span></Link>{ANALISE_STATUS.map(([k, l]) => <Link key={k} href={`/admin?tab=analises&status=${k}`} className={pillCls(sp.status === k)}>{l} <span className="opacity-60">{count(k)}</span></Link>)}</div>
-      <div className="flex items-center justify-between"><p className="text-sm text-mist/60">{list.length} análise(s){sp.status ? ` · ${label[sp.status]}` : ''}</p><a className="text-sm text-lilac underline" href="/analise-perfil" target="_blank">Abrir formulário público ↗</a></div>
+      <div className="flex items-center justify-between"><p className="text-sm text-mist/60">{list.length} análise(s){sp.status ? ` · ${label[sp.status]}` : ''}</p><a className="inline-flex min-h-11 items-center text-sm text-lilac underline" href="/analise-perfil" target="_blank">Abrir formulário público ↗</a></div>
       {!list.length ? <div className="card text-center text-sm text-mist/60">Nenhuma análise ainda. Os pedidos feitos em <b>/analise-perfil</b> aparecem aqui com todas as respostas.</div> : (
         <>
         <ul className="grid gap-2 md:hidden">{list.map((a) => (
@@ -141,7 +141,7 @@ async function Analyses({ sp }: { sp: Record<string, string | undefined> }) {
             <div className="flex items-center justify-between gap-2"><b className="truncate">{a.name}</b><span className="chip shrink-0">{label[a.status]}</span></div>
             <p className="mt-1 truncate text-xs text-mist/55">{a.tiktok ?? a.email}</p>
             <p className="mt-2 text-xs"><b className="text-sun">{a.summary.rota}</b> · {a.summary.nichos.slice(0, 2).join(', ')}</p>
-            <p className="mt-1 text-[11px] text-mist/40">{dtf(a.createdAt)}{a.aiDraft ? ' · rascunho da IA pronto' : ''}</p>
+            <p className="mt-1 text-xs text-mist/40">{dtf(a.createdAt)}{a.aiDraft ? ' · rascunho da IA pronto' : ''}</p>
           </Link></li>))}</ul>
         <div className="hidden overflow-x-auto rounded-2xl border border-line md:block">
           <table className="w-full text-left text-sm">
@@ -175,7 +175,7 @@ async function Orders() {
         <li key={o.id} className="rounded-2xl border border-line bg-deep p-4 text-sm">
           <div className="flex items-center justify-between gap-2"><b className="truncate">{o.name}</b><span className="font-semibold">{brlf(o.amount)}</span></div>
           <p className="mt-1 truncate text-xs text-mist/55">{o.email}{o.whatsapp ? ` · ${o.whatsapp}` : ''}</p>
-          <p className="mt-1 font-mono text-[11px] text-mist/40">{o.code} · {dtf(o.createdAt)}</p>
+          <p className="mt-1 font-mono text-xs text-mist/40">{o.code} · {dtf(o.createdAt)}</p>
           <div className="mt-3"><OrderStatusSelect id={o.id} status={o.status} /></div>
         </li>))}
         {!orders.length && <li className="card text-center text-sm text-mist/50">Nenhum pedido ainda.</li>}</ul>
@@ -252,7 +252,7 @@ async function Diagnostics() {
   return (
     <div className="overflow-x-auto rounded-2xl border border-line">
       <table className="w-full text-left text-sm"><thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Início</th><th>Status</th><th>Rota</th><th>Explicação</th><th>Versão</th><th></th></tr></thead>
-        <tbody>{rows.map((r) => <tr key={r.id} className="border-t border-line"><td className="p-3">{dt(r.createdAt)}</td><td>{r.status}{r.protectedFlow ? ' · protegido' : ''}</td><td>{r.primaryRoute ?? '—'}</td><td>{r.source ?? '—'}</td><td>{r.methodologyVersion}</td><td><Link className="text-lilac underline" href={`/admin/diagnosticos/${r.id}`}>abrir</Link></td></tr>)}</tbody>
+        <tbody>{rows.map((r) => <tr key={r.id} className="border-t border-line"><td className="p-3">{dt(r.createdAt)}</td><td>{r.status}{r.protectedFlow ? ' · protegido' : ''}</td><td>{r.primaryRoute ?? '—'}</td><td>{r.source ?? '—'}</td><td>{r.methodologyVersion}</td><td><Link className="inline-flex min-h-11 min-w-11 items-center text-lilac underline" href={`/admin/diagnosticos/${r.id}`}>abrir</Link></td></tr>)}</tbody>
       </table>
       {!rows.length && <p className="p-6 text-sm text-mist/60">Nenhum diagnóstico ainda.</p>}
     </div>
@@ -372,9 +372,9 @@ async function Radar() {
       </div>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className={`card !p-4 ${queue.length ? '!border-sun/60' : ''}`}><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Para revisar</p><p className={`mt-1 text-3xl font-bold ${queue.length ? 'text-sun' : 'text-mist/40'}`}>{queue.length}</p></div>
-        <div className="card !p-4"><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Publicadas no site</p><p className="mt-1 text-3xl font-bold">{published.length}</p></div>
-        <div className="card !p-4"><p className="text-[11px] font-semibold uppercase tracking-wider text-mist/55">Páginas com alerta</p><p className="mt-1 text-3xl font-bold">{failing.length + limited.length}</p></div>
+        <div className={`card !p-4 ${queue.length ? '!border-sun/60' : ''}`}><p className="text-xs font-semibold uppercase tracking-wider text-mist/55">Para revisar</p><p className={`mt-1 text-3xl font-bold ${queue.length ? 'text-sun' : 'text-mist/40'}`}>{queue.length}</p></div>
+        <div className="card !p-4"><p className="text-xs font-semibold uppercase tracking-wider text-mist/55">Publicadas no site</p><p className="mt-1 text-3xl font-bold">{published.length}</p></div>
+        <div className="card !p-4"><p className="text-xs font-semibold uppercase tracking-wider text-mist/55">Páginas com alerta</p><p className="mt-1 text-3xl font-bold">{failing.length + limited.length}</p></div>
       </div>
 
       <section>
@@ -422,7 +422,7 @@ async function Kb() {
       {!fromDb.length && <p className="chip border-sun/60 text-sun">Mostrando a base semente do código. Carregue-a no banco com o script de seed.</p>}
       <div className="grid gap-3 md:grid-cols-2">{items.map((i) => (
         <div key={i.id} className="card"><div className="flex flex-wrap items-center gap-2"><span className="chip">{i.tipo.replace('_', ' ')}</span><span className={`chip ${i.status === 'valido' ? 'text-lilac' : 'text-sun'}`}>{i.status}</span><span className="text-xs text-mist/50">verificado em {i.data_verificacao} · v{i.versao}</span></div>
-          <h3 className="mt-3 font-semibold">{i.titulo}</h3><p className="mt-2 text-sm text-mist/70">{i.conteudo}</p>{i.url && <a href={i.url} className="mt-2 block text-xs text-lilac underline" target="_blank" rel="noopener noreferrer">{i.fonte}</a>}
+          <h3 className="mt-3 font-semibold">{i.titulo}</h3><p className="mt-2 text-sm text-mist/70">{i.conteudo}</p>{i.url && <a href={i.url} className="mt-1 block py-3 text-xs text-lilac underline" target="_blank" rel="noopener noreferrer">{i.fonte}</a>}
           {(vmap.get(i.id)?.length ?? 0) > 1 && <div className="mt-3 flex flex-wrap gap-3 border-t border-line pt-2">{vmap.get(i.id)!.slice(1, 4).map((v) => <KbRestore key={v.versao} id={i.id} versao={v.versao} />)}</div>}
         </div>))}</div>
       <details className="card"><summary className="cursor-pointer font-semibold">Adicionar ou atualizar item (somente admin)</summary><div className="mt-4"><JsonEditor action="kb" label="Salvar item" initial={JSON.stringify({ ...KB_SEED[0], versao: '1' }, null, 2)} /></div></details>

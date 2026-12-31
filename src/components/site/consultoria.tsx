@@ -100,14 +100,14 @@ export function Inovacao() {
 export function EbookBand({ price }: { price: string }) {
   return (
     <section className="wrap py-16">
-      <div className="grid items-center gap-8 rounded-3xl border border-sun/40 bg-gradient-to-br from-[#2a1f5c] via-deep to-night p-7 md:grid-cols-[auto_1fr_auto] md:p-10">
+      <div className="grid items-center gap-8 rounded-3xl border border-sun/40 bg-gradient-to-br from-[#2a1f5c] via-deep to-night p-7 md:grid-cols-[auto_1fr] md:p-10 lg:grid-cols-[auto_1fr_auto]">
         <img src={asset('brand/capa-ebook.jpg')} alt="Capa do e-book Rota do Criador 360°" className="mx-auto w-36 rotate-[-4deg] rounded-lg shadow-2xl md:w-40" />
         <div className="text-center md:text-left">
           <p className="eyebrow">E-book completo em PDF</p>
           <h2 className="mt-2 text-3xl font-bold">Todo o Método ROTA por <span className="text-sun">{price}</span></h2>
           <p className="mt-2 text-mist/70">48 páginas: Bússola do Criador, seis rotas, roteiros de LIVE, Shop, IA, prompts e planos de 7 a 90 dias. Pagamento único no Pix.</p>
         </div>
-        <Link href="/ebook" className="btn-sun justify-center !px-7 !py-4">Quero o e-book →</Link>
+        <Link href="/ebook" className="btn-sun justify-center !px-7 !py-4 md:col-start-2 md:justify-self-start lg:col-start-auto">Quero o e-book →</Link>
       </div>
     </section>
   );

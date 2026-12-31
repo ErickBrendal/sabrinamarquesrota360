@@ -60,7 +60,7 @@ export function RotaViva({ api }: { api: DiagnosticApi }) {
           <legend className="px-2 text-sm font-semibold">Quadro ROTA · 100 pontos (opcional, e-book p. 10)</legend>
           <div className="grid gap-3 md:grid-cols-2">{QUADRO.map((d) => (
             <div key={d.key}><p className="text-sm font-medium">{d.label} <span className="text-xs text-mist/50">({d.weight} pts)</span></p><p className="text-xs text-mist/50">{d.hint}</p>
-              <div className="mt-1 flex flex-wrap gap-1" role="radiogroup" aria-label={d.label}>{QUADRO_LEVELS.map((l) => <button type="button" key={l.pct} role="radio" aria-checked={q[d.key] === l.pct} onClick={() => setQ({ ...q, [d.key]: l.pct })} className={`rounded-full border px-2 py-1 text-[11px] ${q[d.key] === l.pct ? 'border-sun bg-sun/10' : 'border-line'}`}>{l.label}</button>)}</div>
+              <div className="mt-1 flex flex-wrap gap-1" role="radiogroup" aria-label={d.label}>{QUADRO_LEVELS.map((l) => <button type="button" key={l.pct} role="radio" aria-checked={q[d.key] === l.pct} onClick={() => setQ({ ...q, [d.key]: l.pct })} className={`rounded-full border px-2 py-1 text-xs ${q[d.key] === l.pct ? 'border-sun bg-sun/10' : 'border-line'}`}>{l.label}</button>)}</div>
             </div>))}</div>
           <p className="mt-3 text-xs text-mist/50">Pontuação autoral para acompanhar a própria evolução, não oficial do TikTok.</p>
         </fieldset>
