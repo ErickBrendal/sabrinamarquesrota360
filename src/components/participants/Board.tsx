@@ -43,7 +43,7 @@ export function ParticipantsBoard({ list, summary, linkFor, toolbar, view = 'qua
             <thead className="bg-deep text-xs uppercase text-mist/60"><tr><th className="p-3">Nome</th><th>Status</th><th>Contato</th><th>Interesse</th><th>Plano</th><th>Responsável</th><th>Cadastro</th></tr></thead>
             <tbody>{list.map((p) => (
               <tr key={p.id} className="border-t border-line">
-                <td className="p-3"><a href={linkFor(p.id)} className="font-semibold hover:underline">{p.name}</a>{p.isDemo && <span className="ml-2 chip text-[10px]">exemplo</span>}<div className="text-xs text-mist/50">{p.tiktok ?? ''}</div></td>
+                <td className="p-3"><a href={linkFor(p.id)} className="font-semibold hover:underline">{p.name}</a>{p.isDemo && <span className="ml-2 chip text-xs">exemplo</span>}<div className="text-xs text-mist/50">{p.tiktok ?? ''}</div></td>
                 <td><StatusChip status={p.status} /></td>
                 <td className="text-xs">{p.email}<br />{p.whatsapp ?? ''}</td>
                 <td className="text-xs">{labelOf(INTERESTS, p.interest)}</td>
@@ -60,11 +60,11 @@ export function ParticipantsBoard({ list, summary, linkFor, toolbar, view = 'qua
               <p className="flex justify-between text-xs font-semibold uppercase tracking-wider text-mist/70"><span>{l}</span><span>{items.length}</span></p>
               <div className="mt-3 space-y-2">{items.map((p) => (
                 <a key={p.id} href={linkFor(p.id)} className="block rounded-xl border border-line bg-night p-3 text-sm transition hover:border-lilac">
-                  <p className="flex items-center justify-between gap-2 font-semibold"><span className="truncate">{p.name}</span>{p.isDemo && <span className="chip text-[10px]">exemplo</span>}</p>
+                  <p className="flex items-center justify-between gap-2 font-semibold"><span className="truncate">{p.name}</span>{p.isDemo && <span className="chip text-xs">exemplo</span>}</p>
                   <p className="mt-1 truncate text-xs text-mist/60">{p.tiktok ? `${p.tiktok} · ` : ''}{labelOf(GOALS, p.goal)}</p>
                   {p.status === 'cliente_ativo' && <p className="mt-1 text-xs text-sun">{p.plan}{p.cohort ? ` · ${p.cohort}` : ''} · desde {d(p.startDate)}</p>}
                   {p.nextStep && <p className="mt-1 text-xs text-lilac">→ {p.nextStep}{p.nextStepAt ? ` · ${d(p.nextStepAt)}` : ''}</p>}
-                  <p className="mt-1 text-[11px] text-mist/40">{p.owner ? `Com ${p.owner} · ` : ''}cadastro {d(p.createdAt)}</p>
+                  <p className="mt-1 text-xs text-mist/40">{p.owner ? `Com ${p.owner} · ` : ''}cadastro {d(p.createdAt)}</p>
                 </a>))}
                 {!items.length && <p className="px-1 text-xs text-mist/40">—</p>}
               </div>

@@ -60,7 +60,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
   }, [api]);
 
   async function begin(restart = false) {
-    setPhase('loading'); setErr('');
+    setPhase('loading'); setErr(''); window.scrollTo({ top: 0 });
     try {
       const s = await api.start(restart);
       setAnswers(s.answers ?? {}); setCursor(null); setPhase('quiz');
@@ -89,7 +89,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
   }
 
   async function finish() {
-    setPhase('sending'); setErr('');
+    setPhase('sending'); setErr(''); window.scrollTo({ top: 0 });
     try {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       await api.save(answers); await api.finish();
@@ -189,7 +189,7 @@ export function Wizard({ api, onDone }: { api: DiagnosticApi; onDone: () => void
         <div className="mt-6"><Field key={q.id} q={q} value={answers[q.id]} onAnswer={answer} /></div>
         {err && <p role="alert" className="mt-4 text-sm text-sun">{err}</p>}
         <div className="mt-8 flex items-center justify-between">
-          <button className="text-sm text-mist/70 underline disabled:opacity-30" onClick={back} disabled={idx <= 0}>← Voltar</button>
+          <button className="inline-flex min-h-11 items-center px-1 text-sm text-mist/70 underline disabled:opacity-30" onClick={back} disabled={idx <= 0}>← Voltar</button>
           {(q.optional || q.followUp) && <button className="text-sm text-lilac underline" onClick={() => answer(null)}>Pular</button>}
         </div>
       </div>
@@ -232,7 +232,7 @@ function Field({ q, value, onAnswer }: { q: Question; value: AnswerValue | undef
         {SCALE.map((l, i) => (
           <button key={l} role="radio" aria-checked={value === i || picked === String(i)} onClick={() => { setPicked(String(i)); setTimeout(() => onAnswer(i), 160); }}
             className={`flex flex-col items-center gap-1 rounded-xl border px-1 py-3 text-center transition ${(picked ? picked === String(i) : value === i) ? 'border-sun bg-sun/10' : 'border-line bg-night/50 hover:border-lilac'}`}>
-            <span className="text-xl font-bold">{i}</span><span className="text-[11px] leading-tight text-mist/70">{l}</span>
+            <span className="text-xl font-bold">{i}</span><span className="text-xs leading-tight text-mist/70">{l}</span>
           </button>
         ))}
         <button role="radio" aria-checked={value === null} onClick={() => onAnswer(null)}

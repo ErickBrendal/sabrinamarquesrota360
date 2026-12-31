@@ -115,7 +115,7 @@ export function RadarEditor({ id, workflow, summary, routes }: { id: number; wor
   return (
     <div className="mt-3 grid gap-2 rounded-xl border border-line p-3">
       <textarea id={`rad-sum-${id}`} className="field min-h-16 text-sm" placeholder="Resumo da alteração (obrigatório para aprovar)" value={sum} onChange={(e) => setSum(e.target.value)} />
-      <div className="flex flex-wrap gap-1" aria-label="Rotas impactadas">{RT.map((r) => <button type="button" key={r} aria-pressed={rs.includes(r)} onClick={() => setRs((x) => x.includes(r) ? x.filter((y) => y !== r) : [...x, r])} className={`rounded-full border px-2 py-0.5 text-[11px] ${rs.includes(r) ? 'border-sun bg-sun/10' : 'border-line'}`}>{r}</button>)}</div>
+      <div className="flex flex-wrap gap-1" aria-label="Rotas impactadas">{RT.map((r) => <button type="button" key={r} aria-pressed={rs.includes(r)} onClick={() => setRs((x) => x.includes(r) ? x.filter((y) => y !== r) : [...x, r])} className={`rounded-full border px-2 py-0.5 text-xs ${rs.includes(r) ? 'border-sun bg-sun/10' : 'border-line'}`}>{r}</button>)}</div>
       <div className="flex flex-wrap items-center gap-2">
         <select className="rounded-lg border border-line bg-night px-2 py-1 text-xs" value={wf} onChange={(e) => setWf(e.target.value)} aria-label="Etapa editorial">{WF.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
         <Button onClick={async () => { const r = await patchRadar(id, { workflow: wf, summary: sum || undefined, routesImpacted: rs }); setMsg(r.ok ? 'Salvo' : r.error); }}>Salvar</Button>

@@ -45,7 +45,7 @@ export function DraftView({ d, model }: { d: AiDraft; model: string | null }) {
   const L = ({ t, items }: { t: string; items: string[] }) => <div><p className="text-xs uppercase tracking-wider text-mist/50">{t}</p><ul className="mt-1 space-y-1 text-sm">{items.map((x) => <li key={x}>• {x}</li>)}</ul></div>;
   return (
     <div className="card grid gap-4 border-lilac/40">
-      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Rascunho da ROTA IA</h2><span className="chip text-[10px]">{model ?? 'IA'} · revisar antes de enviar</span></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Rascunho da ROTA IA</h2><span className="chip text-xs">{model ?? 'IA'} · revisar antes de enviar</span></div>
       <p className="text-sm">{d.resumo}</p>
       <div className="grid gap-3 sm:grid-cols-3 text-sm">
         <div><p className="text-xs uppercase tracking-wider text-mist/50">Nicho sugerido</p><p className="font-semibold">{d.nicho_sugerido}</p></div>
@@ -113,7 +113,7 @@ export function TierEditor({ t }: { t: MentorshipTier }) {
         <label className="grid gap-1 sm:col-span-2"><span className="text-xs text-mist/60">Valor-hora de referência</span><select className="field" value={ref} onChange={(e) => setRef(e.target.value as MentorshipTier['hourlyRef'])}>{Object.entries(HOURLY_REFS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}</select></label>
       </div>
       <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-line bg-night/60 p-3">
-        <div><p className="text-xs text-mist/50">Preço médio de referência</p><p className="text-2xl font-bold text-sun">{brl(sug)}</p><p className="text-[11px] text-mist/50">{h} h × {brl(HOURLY_REFS[ref].value)}</p></div>
+        <div><p className="text-xs text-mist/50">Preço médio de referência</p><p className="text-2xl font-bold text-sun">{brl(sug)}</p><p className="text-xs text-mist/50">{h} h × {brl(HOURLY_REFS[ref].value)}</p></div>
         <label className="grid gap-1"><span className="text-xs text-mist/60">Preço final (definido por vocês)</span><input className="field !w-40" inputMode="decimal" placeholder="sob consulta" value={fp} onChange={(e) => setFp(e.target.value)} /></label>
       </div>
       <div className="flex items-center gap-3"><button className="btn-ghost" disabled={pending}>Salvar</button><Msg /></div>

@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
@@ -10,6 +10,8 @@ import { StickyCta } from '@/components/shell/HeaderClient';
 import { RotaIA } from '@/components/consultoria/RotaIA';
 import { Footer } from '@/components/shell/Footer';
 import { SITE } from '@/config/site';
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#16112C', colorScheme: 'dark' };
 
 export const metadata: Metadata = {
   title: { default: `${SITE.name} · Método ROTA`, template: `%s · ${SITE.name}` },

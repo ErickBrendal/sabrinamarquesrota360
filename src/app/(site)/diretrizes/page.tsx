@@ -93,7 +93,7 @@ export default async function Page() {
           </div>
           <details className="card self-start" open>
             <summary className="cursor-pointer font-semibold">Páginas oficiais monitoradas ({sources.length})</summary>
-            <ul className="mt-3 grid gap-1.5 text-sm">{sources.map((s) => <li key={s.id}><a className="text-mist/70 hover:text-mist hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.titulo}</a></li>)}</ul>
+            <ul className="mt-3 grid gap-1.5 text-sm">{sources.map((s) => <li key={s.id}><a className="block py-2.5 text-mist/70 hover:text-mist hover:underline" href={s.url} target="_blank" rel="noopener noreferrer">{s.titulo}</a></li>)}</ul>
           </details>
         </div>
         <p className="mt-10 text-xs text-mist/45">A Rota do Criador 360° é independente, sem vínculo ou endosso do TikTok. A fonte de verdade é sempre a página oficial.</p>

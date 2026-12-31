@@ -40,15 +40,15 @@ export function RotaIA() {
   return (
     <>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Fechar ROTA IA' : 'Abrir ROTA IA, assistente do site'}
-        className="fixed bottom-24 right-4 z-40 flex items-center gap-2 rounded-full border border-lilac/50 bg-deep/95 py-2 pl-2 pr-4 text-sm font-semibold shadow-2xl shadow-lilac/20 backdrop-blur transition hover:border-sun md:bottom-6">
+        className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-3 z-40 flex items-center gap-2 rounded-full border border-lilac/50 bg-deep/95 p-1.5 text-sm font-semibold shadow-2xl shadow-lilac/20 backdrop-blur transition hover:border-sun sm:right-4 sm:py-2 sm:pl-2 sm:pr-4 lg:bottom-6">
         <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-night"><Compass size={26} /><span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-sun" /></span>
-        {open ? 'Fechar' : 'ROTA IA'}
+        <span className="hidden sm:inline">{open ? 'Fechar' : 'ROTA IA'}</span>
       </button>
       {open && (
-        <div role="dialog" aria-label="ROTA IA" className="fixed inset-x-3 bottom-40 z-50 flex max-h-[70vh] flex-col overflow-hidden rounded-3xl border border-line bg-night shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:w-[24rem]">
+        <div role="dialog" aria-label="ROTA IA" className="fixed inset-x-3 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] z-50 flex max-h-[min(70dvh,36rem)] flex-col overflow-hidden rounded-3xl border border-line bg-night shadow-2xl md:inset-x-auto md:right-6 lg:bottom-24 md:w-[24rem]">
           <div className="flex items-center gap-3 border-b border-line bg-deep px-4 py-3">
             <Compass size={30} />
-            <div className="flex-1"><p className="text-sm font-bold">ROTA IA</p><p className="text-[11px] text-mist/60">Assistente do Método ROTA · Sabrina & Erick</p></div>
+            <div className="flex-1"><p className="text-sm font-bold">ROTA IA</p><p className="text-xs text-mist/60">Assistente do Método ROTA · Sabrina & Erick</p></div>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
             <div className="rounded-2xl rounded-tl-sm bg-deep p-3">Oi! Eu sou a ROTA IA. Te ajudo a entender o método, escolher por onde começar e encontrar o material certo. O que você quer saber?</div>
@@ -66,7 +66,7 @@ export function RotaIA() {
             <input className="field flex-1 !py-2 text-sm" maxLength={600} placeholder="Pergunte sobre o método…" value={text} onChange={(e) => setText(e.target.value)} aria-label="Sua pergunta" />
             <button className="btn-sun !px-4 !py-2" disabled={busy || !text.trim()}>Enviar</button>
           </form>
-          <p className="px-4 pb-3 text-[10px] text-mist/40">IA pode errar. Não envie dados pessoais. Regras do TikTok mudam: confirme no app.</p>
+          <p className="px-4 pb-3 text-xs text-mist/40">IA pode errar. Não envie dados pessoais. Regras do TikTok mudam: confirme no app.</p>
         </div>
       )}
     </>
